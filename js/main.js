@@ -3,6 +3,7 @@ import * as store from './store.js';
 import * as router from './router.js';
 import * as settings from './settings.js';
 import { loadIndex } from './scenarios.js';
+import * as audio from './audio/audio.js';
 
 import * as home from './ui/home.js';
 import * as settingsScreen from './ui/settings.js';
@@ -17,6 +18,7 @@ const SCREENS = { home, settings: settingsScreen, intro, auction, judge, roundRe
 async function boot() {
   const root = document.getElementById('app');
   store.set({ settings: settings.load() });
+  audio.init();
   router.configure(root, SCREENS);
 
   try {

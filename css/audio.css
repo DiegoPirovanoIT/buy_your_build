@@ -1,1 +1,25 @@
-/* Placeholder: implemented by task T9 (see docs/ROADMAP.md). */
+/* Mute button (js/audio/audio.js): fixed in the top-right corner, always visible, never over the game controls. */
+.audio-toggle {
+  position: fixed;
+  top: max(var(--sp-2), env(safe-area-inset-top));
+  right: max(var(--sp-2), env(safe-area-inset-right));
+  z-index: 120; /* above the modal overlay (100) so that it can always be reached */
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0.9;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.audio-toggle:hover { border-color: var(--accent); opacity: 1; }
+.audio-toggle:active { transform: scale(0.94); }
+.audio-toggle--muted { color: var(--neg); border-color: var(--neg); background: var(--surface); }
+.audio-toggle svg { display: block; }
+
+/* Keep the button clear of the top bar of the game screens (its right-hand status text) on narrow viewports. */
+@media (max-width: 600px) {
+  .game-bar { padding-right: 2.9rem; }
+}
