@@ -395,7 +395,7 @@ test('checkImageUrls: sends a generic User-Agent, follows redirects and dedupes 
   assert.ok(seen[0].signal);
 });
 
-test('checkImageUrls: never more than 4 requests in flight', async () => {
+test('checkImageUrls: never more than `concurrency` requests in flight (default 2)', async () => {
   let inFlight = 0;
   let max = 0;
   const fetchImpl = async () => {
@@ -406,9 +406,33 @@ test('checkImageUrls: never more than 4 requests in flight', async () => {
     return imageResponse();
   };
   const urls = Array.from({ length: 20 }, (_, i) => `https://a.test/${i}.png`);
-  const failures = await checkImageUrls(urls, { fetchImpl });
-  assert.equal(failures.size, 0);
+  assert.equal((await checkImageUrls(urls, { fetchImpl })).size, 0);
+  assert.equal(max, 2);
+  max = 0;
+  assert.equal((await checkImageUrls(urls, { fetchImpl, concurrency: 4 })).size, 0);
   assert.equal(max, 4);
+});
+
+test('checkImageUrls: retries 429 honoring Retry-After, then exponential backoff', async () => {
+  const waits = [];
+  const sleep = async (ms) => { waits.push(ms); };
+  let n = 0;
+  const fetchImpl = async () => {
+    n++;
+    if (n === 1) return new Response(null, { status: 429, headers: { 'retry-after': '3' } });
+    if (n === 2) return imageResponse(429);
+    return imageResponse();
+  };
+  const failures = await checkImageUrls(['https://a.test/1.png'], { fetchImpl, sleep, backoffMs: 100 });
+  assert.equal(failures.size, 0);
+  assert.deepEqual(waits, [3000, 200]);
+});
+
+test('checkImageUrls: gives up on persistent 429 with a clear message', async () => {
+  const sleep = async () => {};
+  const fetchImpl = async () => imageResponse(429);
+  const failures = await checkImageUrls(['https://a.test/1.png'], { fetchImpl, sleep, retries: 2 });
+  assert.match(failures.get('https://a.test/1.png'), /HTTP 429 \(rate limited, gave up after 2 retries\)/);
 });
 
 // --- real scenarios ---
