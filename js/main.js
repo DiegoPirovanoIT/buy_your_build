@@ -5,6 +5,7 @@ import * as settings from './settings.js';
 import * as events from './events.js';
 import { confirmLeave } from './ui/components.js';
 import { loadIndex } from './scenarios.js';
+import * as audio from './audio/audio.js';
 
 import * as home from './ui/home.js';
 import * as settingsScreen from './ui/settings.js';
@@ -48,6 +49,7 @@ function guardBackButton() {
 async function boot() {
   const root = document.getElementById('app');
   store.set({ settings: settings.load() });
+  audio.init();
   router.configure(root, SCREENS);
   guardBackButton();
 

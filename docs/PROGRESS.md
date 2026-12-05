@@ -17,7 +17,7 @@
 | T6 | Flusso del round (intro, asta, giudice, risultato) | ✅ | task/T6-T7-game-screens | unito a main |
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
 | T8 | Grafica e animazioni | 🟡 | task/T8-visuals | in corso |
-| T9 | Audio | 🟡 | task/T9-audio | in corso |
+| T9 | Audio | ✅ (da ascoltare) | task/T9-audio | tutto sintetizzato; non ascoltato da nessuno, verificato solo a livello di eventi/errori |
 | T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
 | T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
 | T12 | Pacchetto scenari temi 12–19 | 🟡 | task/T12-scenarios | in corso |
@@ -62,3 +62,10 @@ Scenari pubblicati: **3 / 50**
 
 ## Problemi aperti / domande per l'utente
 - Nessuno ha ancora ascoltato l'audio né provato il gioco su un telefono vero: serve una prova umana.
+
+## Note T9 (audio)
+- `js/audio/` (audio.js, sfx.js, music.js), `css/audio.css`, `CREDITS.md`; `main.js` chiama `audio.init()`. Nessun file audio.
+- Eventi: click, round:start, item:reveal, offer:made (tensione cresce con l'importo; regalo = suono diverso), turn:change (ping, acuto per p2, non all'apertura), offer:accepted, item:assigned (martelletto + oggetto, o trappola regalata se `gift`), money:change (cassa), judge:drumroll (rullo; `judge:verdict` lo suona solo se manca il drumroll), judge:reveal (crash + pop), round:end (fine round o pareggio se winner non e' p1/p2; rullo breve in auto), game:end (fanfara o pareggio).
+- Muto = sfxOn e musicOn insieme, persistito. Anteprima in tempo reale nelle impostazioni. `?audiodebug` espone `window.__bybAudio` / `__bybAudioLog`.
+- Bug trovato: ricostruire l'icona del pulsante muto durante il pointerdown annullava il click; corretto.
+- Da ascoltare: bilanciamento volumi, gradevolezza dopo 30 minuti, musica, rullo e fanfara.
