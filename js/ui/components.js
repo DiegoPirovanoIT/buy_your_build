@@ -5,6 +5,7 @@
 import { emit } from '../events.js';
 import { pop } from '../fx/util.js';
 import { setStageAccent } from '../fx/transitions.js';
+import { icon } from './icons.js';
 
 /** Tiny DOM helper: el('div', { class: 'x', 'aria-label': 'y' }, child, 'text', ...). */
 export function el(tag, attrs = {}, ...children) {
@@ -42,16 +43,17 @@ export function createButton(label, { onClick, kind = 'primary', block = false, 
 }
 
 /**
- * Item image with emoji fallback. item = { image?, emoji, name }.
- * Returns a wrapper (.item-media) that always contains the emoji (.item-emoji) as the bottom layer; the <img> is
- * stacked above it and fades in only once it has loaded. So the emoji is what you see while the image is loading,
- * never loads, or fails (a pending or blocked request fires no `error` event, which used to leave an empty box).
+ * Item image with a generic fallback. item = { image?, name } (the item emoji of the scenario is not drawn).
+ * Returns a wrapper (.item-media) that always contains the fallback (.item-fallback: hatched label + tag icon) as the
+ * bottom layer; the <img> is stacked above it and fades in only once it has loaded. So the label is what you see while
+ * the image is loading, never loads, or fails (a pending or blocked request fires no `error` event, which used to
+ * leave an empty box).
  * On error the <img> is removed.
  * @returns {HTMLElement}
  */
 export function createItemImage(item) {
-  const emoji = el('span', { class: 'item-emoji', role: 'img', 'aria-label': item.name || '' }, item.emoji || '❓');
-  const wrapper = el('span', { class: 'item-media' }, emoji);
+  const fallback = el('span', { class: 'item-fallback', role: 'img', 'aria-label': item.name || '' }, icon('tag'));
+  const wrapper = el('span', { class: 'item-media' }, fallback);
   if (!item.image) return wrapper;
   const img = el('img', {
     class: 'item-img', src: item.image, alt: '', 'aria-hidden': 'true',
@@ -242,7 +244,7 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tab
  */
 export function createModal({ title, content, onClose, mount = false } = {}) {
   const titleId = `modal-title-${Math.random().toString(36).slice(2, 8)}`;
-  const closeBtn = createButton('✕', { kind: 'secondary', icon: true, ariaLabel: 'Chiudi' });
+  const closeBtn = createButton(icon('x'), { kind: 'secondary', icon: true, ariaLabel: 'Chiudi' });
   const box = el('div', { class: 'modal__box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId },
     el('div', { class: 'modal__head' }, el('h2', { id: titleId }, title || ''), closeBtn),
     el('div', { class: 'modal__body' }, content));
@@ -491,7 +493,7 @@ export function scenarioAccent(scenario) {
 export function applyScenarioTheme(container, scenario) {
   const accent = scenarioAccent(scenario);
   container.style.setProperty('--accent', accent);
-  container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#12081f' : '#ffffff');
+  container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#1d140c' : '#ffffff');
   setStageAccent(accent); // tint the background lights
 }
 
@@ -534,7 +536,7 @@ export function confirmLeave(ctx) {
 }
 
 export function createLeaveButton(ctx, { label = 'Esci' } = {}) {
-  const btn = createButton(`✕ ${label}`, {
+  const btn = createButton([icon('x'), label], {
     kind: 'secondary',
     ariaLabel: 'Abbandona la partita',
     onClick: () => confirmLeave(ctx),

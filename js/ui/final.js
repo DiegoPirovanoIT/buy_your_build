@@ -5,6 +5,7 @@ import { createGame, gameSummary } from '../engine/game.js';
 import { createRng } from '../engine/rng.js';
 import { effectiveScenarioIds } from '../settings.js';
 import { loadScenario } from '../scenarios.js';
+import { icon } from './icons.js';
 import { playFinale } from '../fx/finale.js';
 
 export default { mount, unmount };
@@ -66,7 +67,7 @@ function run(screen, scenarios, ctx, isCurrent) {
     const sc = scenarios[i];
     const verdictText = r.winner ? `${names[r.winner]}${human ? ' (scelto dal giudice)' : ''}` : 'Pari';
     return el('li', { class: 'final__round' },
-      el('span', { class: 'final__round-title' }, `${i + 1}. ${sc.emoji} ${sc.shortTitle}`),
+      el('span', { class: 'final__round-title' }, `${i + 1}. ${sc.shortTitle}`),
       el('span', { class: `final__round-winner${r.winner ? ` final__round-winner--${r.winner}` : ''}` }, verdictText),
       el('span', { class: 'final__round-scores muted' }, `${r.scores.p1} – ${r.scores.p2}`));
   }));
@@ -82,7 +83,7 @@ function run(screen, scenarios, ctx, isCurrent) {
         summary.rounds.map((r, i) => {
           const sc = scenarios[i];
           return el('section', { class: 'final__detail-round' },
-            el('h3', {}, `Round ${i + 1}: ${sc.emoji} ${sc.title}`),
+            el('h3', {}, `Round ${i + 1}: ${sc.title}`),
             el('p', { class: 'muted' }, human
               ? (r.winner ? `Il giudice ha scelto: ${names[r.winner]}.` : '')
               : (r.winner ? `Vince ${names[r.winner]}${r.tieBreak === 'money' ? ' (a parità di punteggio, più soldi avanzati)' : ''}.` : 'Round pari.')),
@@ -118,13 +119,13 @@ function run(screen, scenarios, ctx, isCurrent) {
   };
 
   const message = el('p', { class: 'screen__message', role: 'alert', hidden: true });
-  const detailsBtn = createButton('Come sono stati calcolati i punteggi', { kind: 'secondary', block: true, onClick: openDetails });
+  const detailsBtn = createButton([icon('list-checks'), 'Come sono stati calcolati i punteggi'], { kind: 'secondary', block: true, onClick: openDetails });
   detailsBtn.dataset.stage = '3';
 
   screen.replaceChildren(
     el('div', { class: `final__hero${summary.winner ? ` final__hero--${summary.winner}` : ''}` },
       el('p', { class: 'final__suspense', 'aria-hidden': 'true' }, 'E il vincitore è…'),
-      el('p', { class: 'final__trophy', 'aria-hidden': 'true', 'data-stage': '1' }, summary.winner ? '🏆' : '🤝'),
+      el('p', { class: 'final__trophy', 'aria-hidden': 'true', 'data-stage': '1' }, icon(summary.winner ? 'trophy' : 'handshake')),
       el('h1', { class: 'final__title', 'data-stage': '1' }, outcome.title),
       el('p', { class: 'muted final__reason', 'data-stage': '2' }, outcome.reason)),
     el('div', { class: 'final__cards' }, card('p1'), card('p2')),
@@ -134,8 +135,8 @@ function run(screen, scenarios, ctx, isCurrent) {
     message,
     detailsBtn,
     el('div', { class: 'final__actions', 'data-stage': '3' },
-      createButton('Rivincita', { onClick: rematch }),
-      createButton('Home', { kind: 'secondary', onClick: home })));
+      createButton([icon('rotate-ccw'), 'Rivincita'], { onClick: rematch }),
+      createButton([icon('house'), 'Home'], { kind: 'secondary', onClick: home })));
 
   // Staged reveal (fx/finale.js): suspense, winner, counters, confetti. A tap skips it.
   cleanup.push(playFinale(screen, { totals: summary.totalScore, scoreValues, hasWinner: !!summary.winner, isCurrent }));

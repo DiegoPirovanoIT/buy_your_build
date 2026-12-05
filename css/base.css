@@ -13,10 +13,13 @@ body {
   background: var(--bg); /* the stage lights live in .stage (css/fx.css): a fixed gradient background repaints on scroll */
 }
 
-h1, h2, h3 { font-family: var(--font-display); margin: 0 0 var(--sp-2); line-height: 1.15; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; margin: 0 0 var(--sp-2); line-height: 1.15; letter-spacing: 0.005em; }
 h1 { font-size: var(--fs-xl); }
 h2 { font-size: var(--fs-lg); }
 h3 { font-size: var(--fs-md); }
+h4 { font-size: var(--fs-md); }
+b, strong { font-weight: 700; }
+.icon { flex: none; width: 1.25em; height: 1.25em; vertical-align: -0.2em; }
 p { margin: 0 0 var(--sp-2); }
 
 img { max-width: 100%; display: block; }

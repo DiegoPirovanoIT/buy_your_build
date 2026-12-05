@@ -4,6 +4,7 @@ import {
 } from './components.js';
 import { gameSummary, isGameOver } from '../engine/game.js';
 import { loadScenario } from '../scenarios.js';
+import { icon } from './icons.js';
 
 export default { mount, unmount };
 
@@ -59,7 +60,7 @@ function run(root, screen, scenario, ctx) {
   const openDetails = () => {
     const content = el('div', {},
       human ? el('p', { class: 'muted' }, 'Il punteggio automatico è solo informativo: ha deciso il giudice.') : null,
-      el('p', { class: 'muted' }, `${scenario.emoji} ${scenario.title}`),
+      el('p', { class: 'muted' }, scenario.title),
       createRoundBreakdown(scenario, verdict.breakdown, names));
     openModal = createModal({ title: 'Come sono stati calcolati i punteggi', content, mount: true });
   };
@@ -93,9 +94,9 @@ function run(root, screen, scenario, ctx) {
   curiosity.hidden = !human;
 
   screen.append(
-    createGameBar(ctx, { title: `${scenario.shortTitle} ${scenario.emoji}`, meta: `Round ${roundNo} di ${game.roundScenarioIds.length}` }),
+    createGameBar(ctx, { title: scenario.shortTitle, meta: `Round ${roundNo} di ${game.roundScenarioIds.length}` }),
     el('div', { class: 'result__hero' },
-      el('p', { class: 'result__trophy', 'aria-hidden': 'true' }, winner ? '🏆' : '🤝'),
+      el('p', { class: 'result__trophy', 'aria-hidden': 'true' }, icon(winner ? 'trophy' : 'handshake')),
       headline,
       sub ? el('p', { class: 'muted' }, sub) : null),
     el('div', { class: 'panel result__rounds' },

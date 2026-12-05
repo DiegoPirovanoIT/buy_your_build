@@ -4,6 +4,7 @@
 // Nothing here blocks input: every effect is an overlay with pointer-events: none.
 import { on } from '../events.js';
 import { countUp } from './countUp.js';
+import { icon } from '../ui/icons.js';
 import { animate, pop, afterRender, make, createTimers, EASE, EASE_BACK } from './util.js';
 
 const timers = createTimers();
@@ -47,7 +48,8 @@ function turnChanged({ player }) {
 function gavel() {
   const box = make('div', 'fx-gavel');
   box.setAttribute('aria-hidden', 'true');
-  const hammer = make('span', 'fx-gavel__hammer', '🔨');
+  const hammer = make('span', 'fx-gavel__hammer');
+  hammer.append(icon('gavel'));
   const text = make('span', 'fx-gavel__text', 'Aggiudicato!');
   box.append(hammer, text);
   track(box);

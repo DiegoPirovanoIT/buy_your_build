@@ -1,7 +1,7 @@
 // Simple confetti on a full-screen canvas. Skipped with prefers-reduced-motion.
 import { prefersReducedMotion } from './countUp.js';
 
-const COLORS = ['#ff7a3d', '#3dc5ff', '#ffcf4a', '#3ddc84', '#b388ff', '#ff5a6a'];
+const COLORS = ['#ff6a3d', '#7cc7f4', '#f2b83c', '#f2e7c9', '#86e08f', '#ff8080'];
 
 /**
  * launchConfetti({ duration = 3500, count = 140 }) -> stop()

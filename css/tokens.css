@@ -1,31 +1,57 @@
-/* Design tokens: every color, font and duration used by the game lives here. */
+/* Design tokens: every color, font and duration used by the game lives here.
+   Direction (GAME_DESIGN 8.7): a TV studio dressed like an auction house. Green baize, ivory lot tickets, brass bulbs,
+   amber scoreboard digits. Surfaces are flat, outlines are hard, shadows are solid (no blur, no glow). */
+
+/* Fonts are self-hosted (assets/fonts, SIL OFL, see CREDITS.md). Latin subset only. */
+@font-face {
+  font-family: "Alfa Slab One"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/alfa-slab-one-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../assets/fonts/atkinson-hyperlegible-latin-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../assets/fonts/atkinson-hyperlegible-latin-700.woff2") format("woff2");
+}
+
 :root {
   /* Players */
-  --p1: #ff7a3d;
-  --p1-soft: #3a2218;
-  --p2: #3dc5ff;
-  --p2-soft: #14303d;
-  --on-p1: #1a0c04;
-  --on-p2: #04141c;
+  --p1-lit: #ff6a3d;   /* vermilion; --p1 is darkened inside paper surfaces, the -lit values never change */
+  --p2-lit: #7cc7f4;   /* powder blue */
+  --p1: var(--p1-lit);
+  --p1-soft: #4a2316;
+  --p2: var(--p2-lit);
+  --p2-soft: #17384a;
+  --on-p1: #2a0d03;
+  --on-p2: #06202e;
 
   /* Semantic */
-  --gold: #ffcf4a;
-  --gold-deep: #c98a00;
-  --pos: #3ddc84;
-  --neg: #ff5a6a;
-  --accent: #b388ff; /* overridden per scenario via style="--accent: ..." */
-  --on-accent: #12081f;
+  --brass: #f2b83c;    /* brass: money, bulbs, winners */
+  --brass-deep: #9a6a14;
+  --gold: var(--brass); /* text use; darker on paper, see below */
+  --gold-deep: var(--brass-deep);
+  --pos: #86e08f;
+  --neg: #ff8080;
+  --accent: #f2b83c;   /* overridden per scenario via style="--accent: ..." */
+  --on-accent: #1d140c;
 
-  /* Surfaces and text */
-  --bg: #0e0f1a;
-  --bg-glow: #1b1636;
-  --surface: #181a2b;
-  --surface-2: #232640;
-  --border: #33375a;
-  --overlay: rgba(5, 6, 14, 0.78);
-  --text: #f4f4fb;
-  --text-dim: #a9acc8;
+  /* Surfaces and text. Green baize (the table) and ivory paper (tickets, dialogs). */
+  --bg: #0b2824;
+  --bg-glow: #12413a;
+  --surface: #11362f;
+  --surface-2: #0a1f1b;  /* recessed: inputs, scoreboards */
+  --border: #2f6a5e;
+  --edge: #04120f;       /* the hard outline and shadow color of everything */
+  --overlay: rgba(3, 14, 12, 0.82);
+  --text: #f6eedb;
+  --text-dim: #a6c4b8;
   --focus: #ffffff;
+  --paper: #f2e7c9;
+  --paper-2: #e3d4aa;
+  --ink: #1d140c;
+  --ink-dim: #5d4b36;
 
   /* Spacing */
   --sp-1: 0.25rem;
@@ -35,16 +61,17 @@
   --sp-5: 1.5rem;
   --sp-6: 2rem;
 
-  /* Radii and shadow */
-  --radius-sm: 0.5rem;
-  --radius: 0.875rem;
-  --radius-lg: 1.25rem;
+  /* Radii and shadow: small and square, like cut cardboard and enamel signs */
+  --radius-sm: 3px;
+  --radius: 6px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow: 0 4px 0 var(--edge);
+  --shadow-lg: 0 6px 0 var(--edge);
 
-  /* Fonts: system only, nothing is downloaded */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Arial Black", "Avenir Next Condensed", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  /* Fonts: two families, both self-hosted */
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Alfa Slab One", "Rockwell", "Georgia", serif;
   --fs-sm: 0.875rem;
   --fs-md: 1rem;
   --fs-lg: 1.25rem;
@@ -62,6 +89,22 @@
   --tap: 3rem; /* minimum touch target */
   --thumb: 3.25rem;
   --content-w: 40rem;
+}
+
+/* Paper surfaces (lot tickets, dialogs): the same tokens, redefined for dark ink on ivory. */
+.paper, .item-card, .build, .modal__box, .intro__body, .auction__result {
+  --text: var(--ink);
+  --text-dim: var(--ink-dim);
+  --p1: #b53a12;
+  --p2: #17608f;
+  --pos: #1d6f33;
+  --neg: #a8221b;
+  --gold: #8a5a06;
+  --border: #c9b88b;
+  --surface: var(--paper);
+  --surface-2: var(--paper-2);
+  --focus: #1d140c;
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

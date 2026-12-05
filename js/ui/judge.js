@@ -128,7 +128,7 @@ function run(root, screen, scenario, ctx) {
   }
 
   screen.append(
-    createGameBar(ctx, { title: `${scenario.shortTitle} ${scenario.emoji}`, meta: 'Giudizio' }),
+    createGameBar(ctx, { title: scenario.shortTitle, meta: 'Giudizio' }),
     el('h1', { class: 'judge__title' }, 'Quale build è migliore?'),
     el('p', { class: 'muted judge__sub' }, shuffle
       ? 'Le build sono anonime: scegli senza sapere di chi sono.'
