@@ -19,11 +19,11 @@
 | T8 | Grafica e animazioni | ✅ | task/T8-visuals | unito a main; resta da provare su telefono vero e Lighthouse |
 | T9 | Audio | ✅ (da ascoltare) | task/T9-audio | unito a main; tutto sintetizzato, non ascoltato da nessuno |
 | T10 | QA e rilascio | 🟡 | task/T10-qa | in corso |
-| T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
-| T12 | Pacchetto scenari temi 12–19 | 🟡 | task/T12-scenarios | in corso |
+| T11 | Pacchetto scenari temi 4–11 | ✅ | task/T11-scenarios | 8 scenari, unito a main |
+| T12 | Pacchetto scenari temi 12–19 | ✅ | task/T12-scenarios | 8 scenari, unito a main |
 | T13+ | Altri pacchetti fino a 50 | ⬜ | | |
 
-Scenari pubblicati: **3 / 50**
+Scenari pubblicati: **19 / 50**
 
 ## Diario delle sessioni
 

@@ -1,0 +1,158 @@
+{
+  "id": "matrimonio",
+  "title": "Il matrimonio perfetto",
+  "shortTitle": "Matrimonio",
+  "emoji": "💍",
+  "description": "Il grande giorno si avvicina. Chi organizza il ricevimento che tutti ricorderanno (nel bene)?",
+  "theme": {
+    "accent": "#b5838d"
+  },
+  "items": [
+    {
+      "id": "torta",
+      "name": "Torta nuziale a tre piani",
+      "description": "Panna, fragole e un gran bel taglio con la spada.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wedding_Cake_-_White_and_Blue.jpg?width=400",
+      "emoji": "🎂",
+      "score": 7
+    },
+    {
+      "id": "fedi",
+      "name": "Le fedi",
+      "description": "Senza non si può nemmeno cominciare. Attenzione a non perderle.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wedding_band.jpg?width=400",
+      "emoji": "💍",
+      "score": 8
+    },
+    {
+      "id": "abito",
+      "name": "Abito da sposa",
+      "description": "Bianco, lungo, con lo strascico che pulisce il pavimento.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White_wedding_dress_worn_by_unidentified_female_model.jpg?width=400",
+      "emoji": "👰",
+      "score": 8
+    },
+    {
+      "id": "bouquet",
+      "name": "Bouquet di fiori",
+      "description": "Profuma l'aria e finisce volando in mano a una single.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bridal_bouquet_white_pink_rose_stephanotis.jpg?width=400",
+      "emoji": "💐",
+      "score": 5
+    },
+    {
+      "id": "fotografo",
+      "name": "Fotografo professionista",
+      "description": "Cattura ogni sguardo, ogni lacrima e ogni zio addormentato.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wedding_photographer_at_work.jpg?width=400",
+      "emoji": "📸",
+      "score": 6
+    },
+    {
+      "id": "dj",
+      "name": "DJ con consolle",
+      "description": "Il primo ballo e tutto il resto della serata.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/DJ_AnthonyB._at_the_turntables.jpg?width=400",
+      "emoji": "🎧",
+      "score": 4
+    },
+    {
+      "id": "limousine",
+      "name": "Limousine bianca",
+      "description": "Arrivo in grande stile, parcheggio in doppia fila.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lincoln_Town_Car_limousine_in_Ukraine_01.jpg?width=400",
+      "emoji": "🚘",
+      "score": 4
+    },
+    {
+      "id": "fisarmonica",
+      "name": "Cognato con la fisarmonica",
+      "description": "Ha detto che suona solo una canzone. Ne suona dodici.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Accordion_MET_DP105215.jpg?width=400",
+      "emoji": "🪗",
+      "score": -3
+    },
+    {
+      "id": "vuvuzela",
+      "name": "Vuvuzela del tifoso",
+      "description": "Per festeggiare come ai Mondiali. Gli invitati hanno altre idee.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vuvuzela-DD.jpg?width=400",
+      "emoji": "📯",
+      "score": -4
+    },
+    {
+      "id": "fuochi",
+      "name": "Fuochi d'artificio",
+      "description": "Un gran finale, se nessuno si avvicina troppo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bratislava_New_Year_Fireworks.jpg?width=400",
+      "emoji": "🎆",
+      "score": 3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "fotografo",
+        "abito",
+        "bouquet"
+      ],
+      "score": 8,
+      "label": "Album perfetto",
+      "description": "Abito, bouquet e fotografo: l'album avrà foto da copertina e la suocera smetterà di lamentarsi."
+    },
+    {
+      "items": [
+        "fedi",
+        "abito"
+      ],
+      "score": 5,
+      "label": "Il grande sì",
+      "description": "Con l'abito addosso e le fedi in tasca non ci sono più scuse: il sì può davvero partire."
+    },
+    {
+      "items": [
+        "torta",
+        "fuochi"
+      ],
+      "score": 4,
+      "label": "Torta scintillante",
+      "description": "La torta portata in sala con le stelline scintillanti è il momento che tutti fotografano."
+    },
+    {
+      "items": [
+        "limousine",
+        "abito"
+      ],
+      "score": -3,
+      "label": "Strascico incastrato",
+      "description": "Lo strascico dell'abito non entra nella limousine: metà vestito resta fuori dalla portiera."
+    },
+    {
+      "items": [
+        "dj",
+        "fisarmonica"
+      ],
+      "score": -5,
+      "label": "Guerra di playlist",
+      "description": "Il DJ mette la techno e il cognato risponde con la fisarmonica: gli invitati scappano in giardino."
+    },
+    {
+      "items": [
+        "dj",
+        "vuvuzela"
+      ],
+      "score": -4,
+      "label": "Ritmo disturbato",
+      "description": "La vuvuzela copre tutte le canzoni del DJ: il primo ballo diventa un concerto di calabroni."
+    },
+    {
+      "items": [
+        "fisarmonica",
+        "vuvuzela"
+      ],
+      "score": -3,
+      "label": "Doppio frastuono",
+      "description": "Due strumenti rumorosissimi e ingestibili: il brindisi del testimone non si sente più."
+    }
+  ]
+}

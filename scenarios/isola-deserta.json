@@ -1,0 +1,158 @@
+{
+  "id": "isola-deserta",
+  "title": "Sopravvivi su un'isola deserta",
+  "shortTitle": "Isola deserta",
+  "emoji": "🏝️",
+  "description": "Naufragio in mezzo al nulla. Quello che porti con te decide se torni a casa.",
+  "theme": {
+    "accent": "#1b998b"
+  },
+  "items": [
+    {
+      "id": "filtro-acqua",
+      "name": "Filtro per l'acqua",
+      "description": "Trasforma una pozzanghera in acqua da bere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LifeStraw_personal_water_filter_-_DPLA_-_374dc5584ddc70a738ffbc414260a3bd.jpg?width=400",
+      "emoji": "💧",
+      "score": 9
+    },
+    {
+      "id": "acciarino",
+      "name": "Acciarino al magnesio",
+      "description": "Scintille anche da bagnato, per fuoco e segnali di fumo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferrocerium.jpg?width=400",
+      "emoji": "🔥",
+      "score": 8
+    },
+    {
+      "id": "coltello",
+      "name": "Coltello da sopravvivenza",
+      "description": "Taglia, scava, intaglia e apre anche le noci di cocco.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fixed_Blade_Full_Tang_Survival_Knife.png?width=400",
+      "emoji": "🔪",
+      "score": 7
+    },
+    {
+      "id": "tenda",
+      "name": "Tenda con telo impermeabile",
+      "description": "Un tetto contro sole e tempeste tropicali.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Camping_tent_on_tarp.jpg?width=400",
+      "emoji": "⛺",
+      "score": 6
+    },
+    {
+      "id": "razzo",
+      "name": "Razzo di segnalazione",
+      "description": "Un colpo solo: meglio sparare quando passa la nave.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/26.5mm_Flare_Gun.jpg?width=400",
+      "emoji": "🚀",
+      "score": 6
+    },
+    {
+      "id": "canna",
+      "name": "Canna da pesca",
+      "description": "Il pranzo è là sotto, basta avere pazienza.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fisherman_in_the_lake_with_fishing_rod.jpg?width=400",
+      "emoji": "🎣",
+      "score": 5
+    },
+    {
+      "id": "amaca",
+      "name": "Amaca",
+      "description": "Si dorme sospesi, lontano da granchi e formiche.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hammock_in_the_wild.jpg?width=400",
+      "emoji": "🛏️",
+      "score": 2
+    },
+    {
+      "id": "smartphone",
+      "name": "Smartphone",
+      "description": "Nessuna rete, batteria al 12%. Almeno fa una bella torcia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Smartphone_display_screen.jpg?width=400",
+      "emoji": "📱",
+      "score": -3
+    },
+    {
+      "id": "tacchi",
+      "name": "Scarpe con i tacchi",
+      "description": "Eleganti, ma sulla sabbia sprofondano a ogni passo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_high-heeled_shoe_with_ankle_strap_(20220801131755).jpg?width=400",
+      "emoji": "👠",
+      "score": -4
+    },
+    {
+      "id": "pianoforte",
+      "name": "Pianoforte a coda",
+      "description": "Pesa 500 chili e la spiaggia non ha l'accordatore.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Steinway_%26_Sons_concert_grand_piano%2C_model_D-274%2C_manufactured_at_Steinway's_factory_in_Hamburg%2C_Germany.png?width=400",
+      "emoji": "🎹",
+      "score": -5
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "acciarino",
+        "canna"
+      ],
+      "score": 5,
+      "label": "Pesce alla brace",
+      "description": "Il pesce appena pescato e il fuoco acceso sulla spiaggia: cena vera, niente più cocco."
+    },
+    {
+      "items": [
+        "acciarino",
+        "coltello"
+      ],
+      "score": 4,
+      "label": "Esca e scintilla",
+      "description": "Il coltello ricava trucioli secchi e l'acciarino ci accende subito un bel fuoco."
+    },
+    {
+      "items": [
+        "tenda",
+        "coltello",
+        "acciarino"
+      ],
+      "score": 7,
+      "label": "Campo base",
+      "description": "Riparo, fuoco e lama: hai tutto per organizzare un vero campo e aspettare i soccorsi."
+    },
+    {
+      "items": [
+        "filtro-acqua",
+        "canna"
+      ],
+      "score": 3,
+      "label": "Pesca e bevi",
+      "description": "Acqua sicura e pesce fresco: le due cose che ti tengono in vita più a lungo."
+    },
+    {
+      "items": [
+        "tenda",
+        "amaca"
+      ],
+      "score": -3,
+      "label": "Doppio letto",
+      "description": "Tenda e amaca servono entrambe a dormire: una delle due resta inutilizzata."
+    },
+    {
+      "items": [
+        "smartphone",
+        "razzo"
+      ],
+      "score": -3,
+      "label": "Doppio SOS",
+      "description": "Senza campo il telefono è solo una torcia, e il razzo chiama già i soccorsi."
+    },
+    {
+      "items": [
+        "tacchi",
+        "pianoforte"
+      ],
+      "score": -4,
+      "label": "Concerto per gabbiani",
+      "description": "Suoni sulla spiaggia con i tacchi che affondano: ti ascoltano solo i gabbiani."
+    }
+  ]
+}

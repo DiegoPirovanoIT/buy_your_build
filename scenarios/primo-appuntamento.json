@@ -1,0 +1,158 @@
+{
+  "id": "primo-appuntamento",
+  "title": "Il primo appuntamento",
+  "shortTitle": "Primo appuntamento",
+  "emoji": "💘",
+  "description": "Una sera, due persone, zero margine d'errore. Cosa metti in borsa per fare colpo?",
+  "theme": {
+    "accent": "#e5989b"
+  },
+  "items": [
+    {
+      "id": "cena",
+      "name": "Cena a lume di candela",
+      "description": "Tavolo per due, luci basse e camerieri discreti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Candlelight_Dinner_-_Earth_Hour_-1_(2370211677).jpg?width=400",
+      "emoji": "🕯️",
+      "score": 8
+    },
+    {
+      "id": "giacca",
+      "name": "Smoking elegante",
+      "description": "Ti fa sembrare un agente segreto, o almeno un cameriere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Men_in_black_tie.jpg?width=400",
+      "emoji": "🤵",
+      "score": 7
+    },
+    {
+      "id": "rose",
+      "name": "Rose rosse",
+      "description": "Il classico che funziona sempre, anche se è un cliché.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_rose_with_black_background.jpg?width=400",
+      "emoji": "🌹",
+      "score": 5
+    },
+    {
+      "id": "profumo",
+      "name": "Profumo di classe",
+      "description": "Una spruzzata: più di tre e sei una nuvola.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Czech_Glass_Perfume_Bottle-1.jpg?width=400",
+      "emoji": "🌸",
+      "score": 4
+    },
+    {
+      "id": "cioccolatini",
+      "name": "Scatola di cioccolatini",
+      "description": "Dolci e facili da condividere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rocky_Mountain_chocolates.jpg?width=400",
+      "emoji": "🍫",
+      "score": 4
+    },
+    {
+      "id": "vino",
+      "name": "Calice di vino rosso",
+      "description": "Scioglie la tensione e rende tutti più simpatici.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_Wine_Glass.jpg?width=400",
+      "emoji": "🍷",
+      "score": 4
+    },
+    {
+      "id": "cinema",
+      "name": "Serata al cinema",
+      "description": "Al buio ci si avvicina, ma non si parla.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Commodore_Cinema%2C_Stanley_Road.jpg?width=400",
+      "emoji": "🎬",
+      "score": 4
+    },
+    {
+      "id": "popcorn",
+      "name": "Secchiello di popcorn",
+      "description": "Si mangia in due, ma attenzione alle mani.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Popcorn_9.jpg?width=400",
+      "emoji": "🍿",
+      "score": 2
+    },
+    {
+      "id": "selfie",
+      "name": "Bastone per selfie",
+      "description": "Con lui ci sei solo tu. Ma anche lei, controvoglia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Completely_expanded_Selfie_Stick.jpg?width=400",
+      "emoji": "🤳",
+      "score": -3
+    },
+    {
+      "id": "aglio",
+      "name": "Bruschetta all'aglio",
+      "description": "Buonissima, ma il bacio finale è a rischio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garlic_bulbs_and_cloves.jpg?width=400",
+      "emoji": "🧄",
+      "score": -5
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "rose",
+        "cena",
+        "vino"
+      ],
+      "score": 7,
+      "label": "Serata romantica",
+      "description": "Fiori sul tavolo, candela e un calice: il copione perfetto per un primo appuntamento."
+    },
+    {
+      "items": [
+        "giacca",
+        "profumo"
+      ],
+      "score": 4,
+      "label": "Effetto wow",
+      "description": "Elegante e profumato: appena ti vede capisce che ci hai tenuto."
+    },
+    {
+      "items": [
+        "cinema",
+        "popcorn"
+      ],
+      "score": 4,
+      "label": "Classico del cinema",
+      "description": "Il secchiello da dividere è una scusa perfetta per sfiorarsi le mani nel buio."
+    },
+    {
+      "items": [
+        "rose",
+        "cioccolatini"
+      ],
+      "score": -3,
+      "label": "Troppo scontato",
+      "description": "Fiori e cioccolatini insieme sono il regalo da distributore: sembra un copione già visto."
+    },
+    {
+      "items": [
+        "cena",
+        "aglio"
+      ],
+      "score": -6,
+      "label": "Alito da vampiro",
+      "description": "L'aglio a cena rovina il bacio finale: la serata finisce con una stretta di mano."
+    },
+    {
+      "items": [
+        "selfie",
+        "cena"
+      ],
+      "score": -4,
+      "label": "Cena social",
+      "description": "Mezz'ora per trovare l'angolazione giusta e il risotto si fredda: nessuno guarda l'altro."
+    },
+    {
+      "items": [
+        "aglio",
+        "profumo"
+      ],
+      "score": -3,
+      "label": "Nuvola tossica",
+      "description": "Profumo e aglio non si coprono a vicenda: si mescolano in una nuvola che fa lacrimare."
+    }
+  ]
+}

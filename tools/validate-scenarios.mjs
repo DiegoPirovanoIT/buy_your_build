@@ -231,9 +231,11 @@ export function validateIndex(index, { files = [], scenarios = {} } = {}) {
 /**
  * Check that every URL answers 200 with an image/* content-type.
  * HEAD first, GET as fallback. Follows redirects, has a timeout, at most `concurrency` requests in flight.
+ * HTTP 429/503 (rate limit, e.g. Wikimedia Commons) is retried up to `retries` times, waiting Retry-After
+ * seconds when given, otherwise an exponential backoff starting at `backoffMs`.
  * @returns {Promise<Map<string,string>>} url -> error message (only failures)
  */
-export async function checkImageUrls(urls, { fetchImpl = fetch, concurrency = 4, timeoutMs = 15000, userAgent = 'scenario-validator/1.0' } = {}) {
+export async function checkImageUrls(urls, { fetchImpl = fetch, concurrency = 2, timeoutMs = 15000, userAgent = 'scenario-validator/1.0', retries = 4, backoffMs = 2000, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const unique = [...new Set(urls)];
   const failures = new Map();
   const attempt = async (url, method) => {
@@ -244,16 +246,26 @@ export async function checkImageUrls(urls, { fetchImpl = fetch, concurrency = 4,
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (method === 'GET') await res.body?.cancel?.().catch(() => {});
+    if (res.status === 429 || res.status === 503) {
+      const after = Number(res.headers.get('retry-after'));
+      return { retryAfterMs: Number.isFinite(after) && after > 0 ? after * 1000 : null, message: `HTTP ${res.status}` };
+    }
     if (res.status !== 200) return `HTTP ${res.status}`;
     const type = res.headers.get('content-type') ?? '';
     if (!/^image\//i.test(type)) return `content-type "${type}" is not image/*`;
     return null;
   };
   const tryOnce = async (url, method) => {
-    try {
-      return await attempt(url, method);
-    } catch (e) {
-      return `${e.name}: ${e.message}`;
+    for (let i = 0; ; i++) {
+      let problem;
+      try {
+        problem = await attempt(url, method);
+      } catch (e) {
+        return `${e.name}: ${e.message}`;
+      }
+      if (!problem || typeof problem === 'string') return problem;
+      if (i >= retries) return `${problem.message} (rate limited, gave up after ${retries} retries)`;
+      await sleep(problem.retryAfterMs ?? backoffMs * 2 ** i);
     }
   };
   const check = async (url) => {

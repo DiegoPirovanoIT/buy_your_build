@@ -1,0 +1,167 @@
+{
+  "id": "auto-di-lusso",
+  "title": "La tua auto di lusso",
+  "shortTitle": "Auto di lusso",
+  "emoji": "🏎️",
+  "description": "Budget illimitato (quasi). Costruisci l'auto che farà girare tutte le teste.",
+  "theme": {
+    "accent": "#b8860b"
+  },
+  "items": [
+    {
+      "id": "v12",
+      "name": "Motore V12",
+      "description": "Dodici cilindri che cantano come un'opera lirica.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rolls_Royce_Ghost_Black_Badge_V12_Engine.jpg?width=400",
+      "emoji": "⚙️",
+      "score": 9
+    },
+    {
+      "id": "pneumatici",
+      "name": "Pneumatici sportivi",
+      "description": "L'unico contatto tra tutti quei cavalli e l'asfalto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Car_tires.jpg?width=400",
+      "emoji": "🛞",
+      "score": 7
+    },
+    {
+      "id": "freni",
+      "name": "Freni carboceramici",
+      "description": "Fermano una supercar da 300 all'ora senza sudare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_ceramic_brake_surface_detail_2014_01.jpg?width=400",
+      "emoji": "🛑",
+      "score": 7
+    },
+    {
+      "id": "sedili",
+      "name": "Sedili in pelle pieno fiore",
+      "description": "Morbidi, profumati e col riscaldamento incluso.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Car_front_seats.jpg?width=400",
+      "emoji": "💺",
+      "score": 6
+    },
+    {
+      "id": "cerchi",
+      "name": "Cerchi in lega da 21 pollici",
+      "description": "Fanno scena al semaforo e si pagano in rate.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wheel%2C_IAA_2017%2C_Frankfurt_(1Y7A2858).jpg?width=400",
+      "emoji": "🛞",
+      "score": 4
+    },
+    {
+      "id": "audio",
+      "name": "Impianto audio premium",
+      "description": "Sedici altoparlanti e un subwoofer che fa tremare i vetri.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Car_stereo_display.jpg?width=400",
+      "emoji": "🔊",
+      "score": 4
+    },
+    {
+      "id": "navigatore",
+      "name": "Navigatore integrato",
+      "description": "Ti dice di girare a destra, quando ormai è tardi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Automotive_navigation_system_Navigon_NVG7100-1073.jpg?width=400",
+      "emoji": "🧭",
+      "score": 3
+    },
+    {
+      "id": "tettuccio",
+      "name": "Tettuccio apribile",
+      "description": "Un po' di cielo sopra la testa, finché non piove.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dual_Sunroof_-2_-_2014_Jaguar_XJL_Supercharged_(15554392046).jpg?width=400",
+      "emoji": "🌤️",
+      "score": 3
+    },
+    {
+      "id": "alettone",
+      "name": "Alettone gigante",
+      "description": "Enorme, rumoroso e inutile sotto i 250 all'ora.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spoiler_(4463356933).jpg?width=400",
+      "emoji": "🪽",
+      "score": -3
+    },
+    {
+      "id": "dadi",
+      "name": "Dadi di peluche allo specchietto",
+      "description": "Il tocco di classe che vale la rivendita dimezzata.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fuzzy_dice_2.jpg?width=400",
+      "emoji": "🎲",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "v12",
+        "freni"
+      ],
+      "score": 6,
+      "label": "Potenza sotto controllo",
+      "description": "Tutti quei cavalli senza freni all'altezza sono solo un modo veloce per cambiare auto."
+    },
+    {
+      "items": [
+        "v12",
+        "pneumatici",
+        "freni"
+      ],
+      "score": 8,
+      "label": "Pacchetto pista",
+      "description": "Motore, gomme e freni lavorano in squadra: giri veloci e ritorni a casa tutto intero."
+    },
+    {
+      "items": [
+        "pneumatici",
+        "cerchi"
+      ],
+      "score": 4,
+      "label": "Grip e stile",
+      "description": "Gomme basse montate su cerchi larghi: tengono la curva e fanno girare i passanti."
+    },
+    {
+      "items": [
+        "sedili",
+        "audio"
+      ],
+      "score": 4,
+      "label": "Salotto a 200 all'ora",
+      "description": "Pelle morbida e impianto da concerto: il viaggio diventa un'esperienza da sala VIP."
+    },
+    {
+      "items": [
+        "audio",
+        "navigatore"
+      ],
+      "score": -3,
+      "label": "Doppio schermo",
+      "description": "Due schermi si litigano il cruscotto e la voce del navigatore copre la musica."
+    },
+    {
+      "items": [
+        "alettone",
+        "dadi"
+      ],
+      "score": -5,
+      "label": "Effetto tamarro",
+      "description": "Alettone enorme e dadi di peluche: l'auto di lusso sembra uscita da un raduno di quartiere."
+    },
+    {
+      "items": [
+        "v12",
+        "alettone"
+      ],
+      "score": -3,
+      "label": "Troppa resistenza",
+      "description": "L'alettone gigante frena l'aria e il V12 spreca i suoi cavalli a spingere un muro."
+    },
+    {
+      "items": [
+        "sedili",
+        "tettuccio"
+      ],
+      "score": -3,
+      "label": "Pelle al sole",
+      "description": "Col tettuccio aperto il sole cuoce la pelle: i sedili diventano una piastra bollente."
+    }
+  ]
+}
