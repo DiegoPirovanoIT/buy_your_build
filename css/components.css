@@ -1,7 +1,7 @@
 /* ---------- Button: a flat key with a hard edge, it sinks when pressed ---------- */
 .btn {
-  --btn-bg: var(--accent);
-  --btn-fg: var(--on-accent);
+  --btn-bg: var(--brass); /* primary keys are always brass: the scenario accent can be any hue, brass is always readable */
+  --btn-fg: var(--ink);
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
   min-height: var(--tap); padding: var(--sp-2) var(--sp-4);
   border: 2px solid var(--edge); border-radius: var(--radius);
@@ -12,7 +12,12 @@
 }
 .btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 5px 0 var(--edge); }
 .btn:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 1px 0 var(--edge); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: 0 2px 0 var(--edge); }
+/* Disabled: a flat, hatched, dashed-outline blank key. No hue, no depth, never confusable with an active (even grey) button. */
+.btn:disabled, .btn.btn--p1:disabled, .btn.btn--p2:disabled, .btn.btn--secondary:disabled {
+  background: repeating-linear-gradient(135deg, #1b2e2a 0 6px, #223a35 6px 12px);
+  color: #7f9a90; border: 2px dashed #4a6a60; box-shadow: none; transform: translateY(2px);
+  cursor: not-allowed; text-shadow: none;
+}
 .btn--p1 { --btn-bg: var(--p1-lit); --btn-fg: var(--on-p1); }
 .btn--p2 { --btn-bg: var(--p2-lit); --btn-fg: var(--on-p2); }
 .btn--secondary { --btn-bg: var(--surface-2); --btn-fg: var(--text); border-color: var(--border); box-shadow: 0 4px 0 var(--edge); }

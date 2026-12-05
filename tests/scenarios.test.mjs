@@ -556,3 +556,30 @@ test('directory: warnings are reported separately and never counted as errors', 
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test('lintScenario: dark, grey or pale accents warn (never an error); a saturated mid-tone does not', () => {
+  for (const accent of ['#6c757d', '#2b2d42', '#2d6a4f', '#f8f0d0']) {
+    const s = wellWritten();
+    s.theme = { accent };
+    hasWarning(lintScenario(s), 'theme.accent');
+    assert.deepEqual(errorsOf(s), []);
+  }
+  for (const accent of ['#e63946', '#00a6b8', '#f4a261']) {
+    const s = wellWritten();
+    s.theme = { accent };
+    assert.deepEqual(lintScenario(s), []);
+  }
+});
+
+test('legibleAccent: always colorful, light enough, with AA text, hue kept', async () => {
+  const { legibleAccent, accentNeedsFix, contrast, rgbToHsl, hexToRgb } = await import('../js/ui/accent.js');
+  for (const raw of ['#6c757d', '#2b2d42', '#2d6a4f', '#000000', '#ffffff', '#7b2cbf', '#b8860b', '#e5989b']) {
+    const { accent, onAccent } = legibleAccent(raw);
+    assert.equal(accentNeedsFix(accent), false, raw + ' -> ' + accent);
+    assert.ok(contrast(accent, onAccent) >= 4.5, raw + ' text contrast');
+    assert.ok(contrast(accent, '#0d302b') >= 2.4, raw + ' vs baize');
+  }
+  assert.equal(legibleAccent('#e63946').accent, '#e63946');
+  const hue = (c) => rgbToHsl(hexToRgb(c)).h;
+  assert.ok(Math.abs(hue(legibleAccent('#2b2d42').accent) - hue('#2b2d42')) < 3);
+});

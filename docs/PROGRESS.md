@@ -83,6 +83,9 @@ Scenari pubblicati: **19 / 50**
 ### 2026-12-05 — T10 QA (branch task/T10-qa, non unito)
 Vedi "Note T10" in fondo.
 
+### 2026-12-05 — Leggibilita' degli accenti (branch task/accent-legibility, non unito)
+- `js/ui/accent.js` (nuovo, puro): `legibleAccent(hex)` -> `{ accent, onAccent }`; `applyScenarioTheme` lo usa per `--accent`, `--on-accent` e la fascia. Pulsanti `.btn` sempre ottone (`css/components.css`); stato disabilitato tratteggiato e piatto. Lint del validatore: avviso `theme.accent` fuori fascia (mai errore), con test in `tests/scenarios.test.mjs`. JSON degli scenari non toccati (9 avvisi su 19, solo informativi). Doc: GAME_DESIGN 8.7, ARCHITECTURE 'Presentazione'.
+
 ## Problemi aperti / domande per l'utente
 - Nessuno ha ancora ascoltato l'audio né provato il gioco su un telefono vero: serve una prova umana.
 

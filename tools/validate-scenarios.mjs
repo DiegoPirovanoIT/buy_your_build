@@ -2,6 +2,7 @@
 // Pure functions are exported for tests; the CLI part runs only when this file is executed directly.
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { accentNeedsFix, legibleAccent } from '../js/ui/accent.js';
 
 const KEBAB = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
@@ -179,6 +180,10 @@ export function lintScenario(scenario) {
         warnings.push(`items[${i}].image: not a Wikimedia Commons URL (expected https://commons.wikimedia.org/wiki/Special:FilePath/...)`);
       }
     });
+  }
+  const accent = scenario.theme?.accent;
+  if (typeof accent === 'string' && HEX_COLOR.test(accent) && accentNeedsFix(accent)) {
+    warnings.push(`theme.accent: ${accent} is too dark, pale or grey for the green table; the game shows ${legibleAccent(accent).accent} instead (prefer a saturated mid-tone)`);
   }
   if (Array.isArray(scenario.combos) && (scenario.combos.length < COMBO_COUNT_MIN || scenario.combos.length > COMBO_COUNT_MAX)) {
     warnings.push(`combos: ${scenario.combos.length} combo(s) (guideline: ${COMBO_COUNT_MIN}-${COMBO_COUNT_MAX})`);
