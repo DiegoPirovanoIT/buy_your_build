@@ -129,17 +129,17 @@ compareBuilds(scenario, { p1: ids, p2: ids }, money: { p1, p2 }) → {
 ```js
 createGame({ settings, scenarioIds, rng }) → GameState
 // scenarioIds = scenari abilitati. Sceglie `settings.rounds` scenari senza ripetizioni (lancia se sono meno),
-// il primo apritore a caso e un `seed` salvato nello stato. Valida gli argomenti: rounds intero ≥ 1, budget intero ≥ 0,
+// e un `seed` salvato nello stato. Valida gli argomenti: rounds intero ≥ 1, budget intero ≥ 0,
 // judgeMode "auto" | "human", scenarioIds array.
 startRound(state, scenario) → GameState                 // scenario.id deve essere roundScenarioIds[roundIndex]
                                                         // mescola gli oggetti (rng derivato da seed + roundIndex,
                                                         // così lo stato resta serializzabile e la firma senza rng),
-                                                        // resetta il budget, apre la prima asta con currentOpener
+                                                        // resetta il budget, apre la prima asta (apritore: p1 nei round dispari, p2 nei pari)
 currentAuction(state) → AuctionState | null             // asta fresca ("awaiting-open") dell'oggetto corrente
 applyAuction(state, auctionState) → GameState           // auction "done" e *quella attesa*: stesso oggetto, stesso apritore e
                                                         // stessi soldi dell'asta restituita da currentAuction (altrimenti
                                                         // AUCTION_MISMATCH). Paga l'ultimo offerente, assegna l'oggetto,
-                                                        // alterna currentOpener, apre l'asta successiva (null dopo il 10°)
+                                                        // apre l'asta successiva (null dopo il 10°)
 isRoundOver(state), isGameOver(state)                   // round: tutti gli oggetti assegnati; game: results.length === rounds
 roundBreakdown(state, scenario) → compareBuilds(...)    // breakdown automatico del round corrente; la UI lo usa anche col
                                                         // giudice umano per il punteggio "per curiosità" dopo il verdetto
@@ -171,8 +171,8 @@ GameState = {
   seed,                              // per derivare l'ordine degli oggetti di ogni round
   roundScenarioIds: [id],
   roundIndex,                        // round corrente; incrementato da finishRound
-  currentOpener: "p1" | "p2",        // apritore dell'asta corrente; se non ce n'è una in corso (tra un round e l'altro,
-                                     // o a round finito) è quello della prossima asta. L'alternanza continua tra i round
+  // nessun campo "apritore": il primo apritore di ogni round dipende solo da roundIndex (pari → p1, dispari → p2, con
+  // roundIndex 0-based) e dentro il round si alterna oggetto per oggetto (l'apritore è in `round.auction.opener`)
   round: {
     scenarioId, itemOrder: [id], itemIndex,
     money: { p1, p2 },

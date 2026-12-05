@@ -53,6 +53,8 @@ Scenari pubblicati: **3 / 50**
 - T5 (ossatura, home, impostazioni) e T6+T7 (intro, asta, giudice, risultato, finale) uniti a main: la partita completa è giocabile e pubblicata. 146 test.
 - In corso: revisione delle Fasi 2–3 (code-reviewer) e T9 (audio). T8 (grafica) parte dopo le correzioni della revisione.
 
+### 2026-12-05 — Alternanza dell'apritore (D16)
+- Su richiesta dell'utente il primo apritore non è più sorteggiato: round dispari → G1, pari → G2, alternanza oggetto per oggetto dentro il round, rivincita da G1. Rimosso `currentOpener` da GameState (ARCHITECTURE §4.4 aggiornato); l'apritore corrente è `round.auction.opener`. La UI non usava il campo.
+
 ## Problemi aperti / domande per l'utente
-- Con 10 oggetti per round e l'alternanza continua, il primo oggetto di ogni round lo apre sempre lo stesso giocatore. Segnalato all'utente; in attesa di un suo eventuale parere.
 - Nessuno ha ancora ascoltato l'audio né provato il gioco su un telefono vero: serve una prova umana.

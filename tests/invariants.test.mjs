@@ -79,14 +79,14 @@ test('fuzz: complete games keep the money, ownership and opener invariants', () 
     const budget = rng.int(0, 30);
     const judgeMode = seed % 2 ? 'auto' : 'human';
     let s = createGame({ settings: { budget, rounds: 3, judgeMode }, scenarioIds: Object.keys(scenarios), rng });
-    let expectedOpener = s.currentOpener;
     while (!isGameOver(s)) {
       const sc = scenarios[s.roundScenarioIds[s.roundIndex]];
       s = startRound(s, sc);
+      let expectedOpener = s.roundIndex % 2 === 0 ? 'p1' : 'p2';
       const paidBy = { p1: 0, p2: 0 };
       while (!isRoundOver(s)) {
         const fresh = currentAuction(s);
-        assert.equal(fresh.opener, expectedOpener, 'opener alternates item after item and across rounds');
+        assert.equal(fresh.opener, expectedOpener, 'opener alternates item by item, round 1 starts p1, round 2 p2...');
         expectedOpener = other(expectedOpener);
         const done = playAuction(fresh, rng);
         checkAuction(done);
