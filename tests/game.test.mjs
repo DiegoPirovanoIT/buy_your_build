@@ -87,20 +87,18 @@ test('createGame: validates arguments with GameError', () => {
   assert.ok(newGame({ judgeMode: 'human' }));
 });
 
-test('createGame: first opener is random (both players occur) and deterministic per seed', () => {
-  const openers = new Set();
-  for (let seed = 0; seed < 40; seed++) openers.add(newGame({}, seed).currentOpener);
-  assert.deepEqual([...openers].sort(), ['p1', 'p2']);
+test('createGame: deterministic per seed, no opener stored in the state (D16)', () => {
   assert.deepEqual(newGame({}, 5), newGame({}, 5));
+  assert.equal('currentOpener' in newGame({}, 5), false);
 });
 
-test('startRound: items shuffled (permutation), budget set, first auction opened by nextOpener', () => {
+test('startRound: items shuffled (permutation), budget set, first auction opened by p1', () => {
   const g = newGame({ budget: 12 }, 9);
   const s = startRound(g, scenarios[g.roundScenarioIds[0]]);
   assert.deepEqual([...s.round.itemOrder].sort(), scenarios[g.roundScenarioIds[0]].items.map((i) => i.id).sort());
   assert.deepEqual(s.round.money, { p1: 12, p2: 12 });
   const a = currentAuction(s);
-  assert.equal(a.opener, g.currentOpener);
+  assert.equal(a.opener, 'p1');
   assert.equal(a.itemId, s.round.itemOrder[0]);
   assert.equal(a.status, 'awaiting-open');
 });
@@ -126,8 +124,8 @@ test('startRound: wrong scenario or unfinished round throws', () => {
 test('applyAuction: payer pays only the last bid, owner gets the item, opener alternates', () => {
   const g = newGame({}, 2);
   let s = startRound(g, scenarios[g.roundScenarioIds[0]]);
-  const first = s.currentOpener;
-  const second = first === 'p1' ? 'p2' : 'p1';
+  const first = 'p1';
+  const second = 'p2';
   let a = currentAuction(s);
   const item = a.itemId;
   a = offer(a, { to: first, amount: 0 });
@@ -180,26 +178,38 @@ test('applyAuction: the next auction starts with the money left; a stale one is 
   throwsGame(() => applyAuction(s, handmade(s, { money: { p1: 20, p2: 20 } })), 'AUCTION_MISMATCH');
 });
 
-test('opener alternates item after item and continues across rounds without restarting', () => {
+test('opener: round 1 starts p1, round 2 p2, round 3 p1; alternates item by item inside each round (D16)', () => {
   let s = newGame({ rounds: 3 }, 11);
-  const first = s.currentOpener;
-  const openers = [];
+  const perRound = [];
   for (let r = 0; r < 3; r++) {
     s = startRound(s, scenarios[s.roundScenarioIds[s.roundIndex]]);
+    const openers = [];
     while (!isRoundOver(s)) {
       let a = currentAuction(s);
       openers.push(a.opener);
       a = accept(offer(a, { to: a.opener, amount: 0 }));
       s = applyAuction(s, a);
     }
+    perRound.push(openers);
     s = finishRound(s, scenarioOf(s));
   }
-  assert.equal(openers.length, 30);
-  openers.forEach((o, i) => {
-    const expected = i % 2 === 0 ? first : first === 'p1' ? 'p2' : 'p1';
-    assert.equal(o, expected, `item ${i}`);
+  const expectedFirst = ['p1', 'p2', 'p1'];
+  perRound.forEach((openers, r) => {
+    assert.equal(openers.length, 10);
+    openers.forEach((o, i) => {
+      const other = expectedFirst[r] === 'p1' ? 'p2' : 'p1';
+      assert.equal(o, i % 2 === 0 ? expectedFirst[r] : other, `round ${r + 1} item ${i + 1}`);
+    });
   });
   assert.ok(isGameOver(s));
+});
+
+test('opener: a rematch (new game) starts again from p1, whatever the seed', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const g = newGame({ rounds: 2 }, seed);
+    const s = startRound(g, scenarios[g.roundScenarioIds[0]]);
+    assert.equal(currentAuction(s).opener, 'p1');
+  }
 });
 
 test('budget is reset at every round', () => {
@@ -307,7 +317,7 @@ test('human rounds: summary tieBreak is null, breakdown keeps the automatic tie-
 /** Plays one round of the flat scenario (all scores 0). `bidFirst` = what the first opener pays to keep item 1. */
 function playFlat({ bidFirst = 0 } = {}) {
   let s = createGame({ settings: settings({ rounds: 1 }), scenarioIds: ['flat'], rng: createRng(5) });
-  const first = s.currentOpener;
+  const first = 'p1';
   s = startRound(s, flatScenario);
   while (!isRoundOver(s)) {
     let a = currentAuction(s);

@@ -10,7 +10,7 @@ import { loadScenario } from '../scenarios.js';
 
 export default { mount, unmount };
 
-let alive = false;
+let mountId = 0; // bumped by every mount() and unmount(): a late async callback compares it with its own
 const TAP_LOCK_MS = 300;
 
 const other = (p) => (p === 'p1' ? 'p2' : 'p1');
@@ -32,14 +32,14 @@ export function describeOutcome(result, itemName, names) {
 }
 
 export function mount(root, params, ctx) {
-  alive = true;
+  const id = ++mountId;
   const { store, router } = ctx;
   const game0 = store.get().game;
   if (!game0 || !game0.round) { router.showScreen('home'); return; }
   const screen = el('section', { class: 'screen screen--auction' });
   root.append(screen);
   const scenarioPromise = params?.scenario ? Promise.resolve(params.scenario) : loadScenario(game0.round.scenarioId);
-  scenarioPromise.then((scenario) => { if (alive) run(root, screen, scenario, ctx); })
+  scenarioPromise.then((scenario) => { if (id === mountId) run(root, screen, scenario, ctx); })
     .catch((error) => {
       console.error('auction: cannot load the scenario', error);
       screen.replaceChildren(
@@ -100,6 +100,7 @@ function run(root, screen, scenario, ctx) {
     itemSlot.replaceChildren(createItemCard(item));
     events.emit('item:reveal', { item, index: lastIndex, opener: a.opener });
     renderTurn();
+    events.emit('turn:change', { player: a.turn, index: lastIndex, opening: true });
   }
 
   function renderTurn() {
@@ -143,6 +144,7 @@ function run(root, screen, scenario, ctx) {
         conclude();
       } else {
         renderTurn();
+        events.emit('turn:change', { player: a.turn, index: lastIndex, opening: false });
       }
     } catch (error) { recover(error); }
   }
@@ -164,7 +166,7 @@ function run(root, screen, scenario, ctx) {
       const { owner, payer, paid, auto } = a.result;
       const moneyBefore = game().round.money[payer];
       store.update((s) => ({ ...s, game: applyAuction(s.game, a) }));
-      events.emit('item:assigned', { item, owner, payer, paid, auto, index: lastIndex });
+      events.emit('item:assigned', { item, owner, payer, paid, auto, index: lastIndex, gift: owner !== payer });
       if (paid > 0) events.emit('money:change', { player: payer, from: moneyBefore, to: moneyBefore - paid });
       renderDone();
     } catch (error) {
@@ -216,5 +218,5 @@ function run(root, screen, scenario, ctx) {
 }
 
 export function unmount() {
-  alive = false;
+  mountId += 1;
 }

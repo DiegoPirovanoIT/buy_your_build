@@ -10,11 +10,11 @@ import { launchConfetti } from '../fx/confetti.js';
 
 export default { mount, unmount };
 
-let alive = false;
+let mountId = 0; // bumped by every mount() and unmount(): a late async callback compares it with its own
 let cleanup = [];
 
 export function mount(root, params, ctx) {
-  alive = true;
+  const id = ++mountId;
   cleanup = [];
   const { store, router } = ctx;
   const game0 = store.get().game;
@@ -22,7 +22,7 @@ export function mount(root, params, ctx) {
   const screen = el('section', { class: 'screen screen--final' }, el('p', { class: 'muted', role: 'status' }, 'Calcolo il risultato…'));
   root.append(screen);
   Promise.all(game0.results.map((r) => loadScenario(r.scenarioId)))
-    .then((scenarios) => { if (alive) run(screen, scenarios, ctx); })
+    .then((scenarios) => { if (id === mountId) run(screen, scenarios, ctx, () => id === mountId); })
     .catch((error) => {
       console.error('final: cannot load the scenarios', error);
       screen.replaceChildren(
@@ -43,7 +43,7 @@ export function describeOutcome(summary, names, judgeMode) {
   return { title: `${names[summary.winner]} vince la partita!`, reason };
 }
 
-function run(screen, scenarios, ctx) {
+function run(screen, scenarios, ctx, isCurrent) {
   const { store, router, events } = ctx;
   const game = store.get().game;
   const names = playerNames(game);
@@ -72,8 +72,10 @@ function run(screen, scenarios, ctx) {
       el('span', { class: 'final__round-scores muted' }, `${r.scores.p1} – ${r.scores.p2}`));
   }));
 
+  let detailsModal = null;
   const openDetails = () => {
-    const modal = createModal({
+    if (detailsModal) detailsModal.close();
+    detailsModal = createModal({
       title: 'Come sono stati calcolati i punteggi',
       content: el('div', { class: 'final__details' },
         human ? el('p', { class: 'muted' },
@@ -91,15 +93,16 @@ function run(screen, scenarios, ctx) {
         el('p', { class: 'final__total' }, `Totale: ${names.p1} ${summary.totalScore.p1} – ${names.p2} ${summary.totalScore.p2}`)),
       mount: true,
     });
-    cleanup.push(() => modal.close());
+    cleanup.push(() => detailsModal.close());
   };
 
   const rematch = () => {
-    const { settings, scenarioIndex } = store.get();
+    // One single source: the settings the finished game was played with (same scenario pool, budget, rounds, judge).
+    const { scenarioIndex } = store.get();
     try {
       const fresh = createGame({
         settings: game.settings,
-        scenarioIds: effectiveScenarioIds(settings, scenarioIndex.map((s) => s.id)),
+        scenarioIds: effectiveScenarioIds(game.settings, scenarioIndex.map((s) => s.id)),
         rng: createRng(),
       });
       store.update((s) => ({ ...s, game: fresh }));
@@ -136,7 +139,7 @@ function run(screen, scenarios, ctx) {
   let pending = 2;
   const done = () => {
     pending -= 1;
-    if (pending === 0 && summary.winner && alive) cleanup.push(launchConfetti());
+    if (pending === 0 && summary.winner && isCurrent()) cleanup.push(launchConfetti());
   };
   for (const id of ['p1', 'p2']) {
     cleanup.push(countUp(scoreValues[id], 0, summary.totalScore[id], { onDone: done }));
@@ -145,7 +148,7 @@ function run(screen, scenarios, ctx) {
 }
 
 export function unmount() {
-  alive = false;
+  mountId += 1;
   for (const fn of cleanup) fn();
   cleanup = [];
 }
