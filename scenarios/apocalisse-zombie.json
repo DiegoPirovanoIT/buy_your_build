@@ -1,0 +1,149 @@
+{
+  "id": "apocalisse-zombie",
+  "title": "Kit per l'apocalisse zombie",
+  "shortTitle": "Apocalisse zombie",
+  "emoji": "🧟",
+  "description": "Gli zombie sono per strada. Scegli bene l'attrezzatura, o diventi la loro colazione.",
+  "theme": {
+    "accent": "#6a994e"
+  },
+  "items": [
+    {
+      "id": "pickup",
+      "name": "Pick-up rinforzato",
+      "description": "Quattro ruote, tanta lamiera e un cassone per le scorte.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chevy_Pickup_1956.jpg?width=400",
+      "emoji": "🛻",
+      "score": 8
+    },
+    {
+      "id": "balestra",
+      "name": "Balestra",
+      "description": "Silenziosa, precisa e le frecce si recuperano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Crossbow-BHM_585-P6141209-white.jpg?width=400",
+      "emoji": "🏹",
+      "score": 7
+    },
+    {
+      "id": "pronto-soccorso",
+      "name": "Kit di pronto soccorso",
+      "description": "Cerotti, bende e disinfettante per ogni graffio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_Kit_(Frankfurt_am_Main%2C_18.02.2012).jpg?width=400",
+      "emoji": "🩹",
+      "score": 7
+    },
+    {
+      "id": "mazza",
+      "name": "Mazza da baseball",
+      "description": "Sempre carica, mai silenziosa del tutto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Custom_wood_bat_02.webp?width=400",
+      "emoji": "🏏",
+      "score": 6
+    },
+    {
+      "id": "torcia",
+      "name": "Torcia tattica",
+      "description": "Per vedere nel buio. E farsi vedere, ma questo è un problema.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flashlight.jpg?width=400",
+      "emoji": "🔦",
+      "score": 5
+    },
+    {
+      "id": "scatolette",
+      "name": "Scatolette di cibo",
+      "description": "Fagioli e tonno: non gourmet, ma durano anni.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tin_cans.jpg?width=400",
+      "emoji": "🥫",
+      "score": 5
+    },
+    {
+      "id": "walkie",
+      "name": "Walkie-talkie",
+      "description": "Per trovare altri sopravvissuti, se ne esistono ancora.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Recreational_Walkie_Talkies.jpg?width=400",
+      "emoji": "📻",
+      "score": 4
+    },
+    {
+      "id": "motosega",
+      "name": "Motosega",
+      "description": "Spettacolare, ma consuma benzina e si sente a chilometri.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chainsaw.JPG?width=400",
+      "emoji": "🪚",
+      "score": 3
+    },
+    {
+      "id": "vuvuzela",
+      "name": "Vuvuzela",
+      "description": "Fa un rumore che si sente da tutto il continente.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vuvuzela-DD.jpg?width=400",
+      "emoji": "📯",
+      "score": -5
+    },
+    {
+      "id": "campanaccio",
+      "name": "Campanaccio da mucca",
+      "description": "Ogni passo annuncia al mondo che sei qui, buffet aperto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cowbell-2.jpg?width=400",
+      "emoji": "🔔",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "pickup",
+        "scatolette",
+        "pronto-soccorso"
+      ],
+      "score": 8,
+      "label": "Rifugio su ruote",
+      "description": "Cibo, medicine e un mezzo per scappare: una base mobile che nessuno può assediare."
+    },
+    {
+      "items": [
+        "balestra",
+        "torcia"
+      ],
+      "score": 4,
+      "label": "Mira nel buio",
+      "description": "Con la torcia puntata sul bersaglio, la balestra colpisce di notte senza sprecare frecce."
+    },
+    {
+      "items": [
+        "walkie",
+        "pickup"
+      ],
+      "score": 4,
+      "label": "Convoglio radio",
+      "description": "Via radio avvisi gli altri sopravvissuti e il pick-up vi porta via prima che arrivino."
+    },
+    {
+      "items": [
+        "mazza",
+        "motosega"
+      ],
+      "score": -3,
+      "label": "Doppione da mischia",
+      "description": "Due armi per il corpo a corpo: una delle due sarà solo peso da trascinare."
+    },
+    {
+      "items": [
+        "vuvuzela",
+        "motosega"
+      ],
+      "score": -5,
+      "label": "Campanello della cena",
+      "description": "Motosega e vuvuzela fanno un baccano che chiama zombie da tre quartieri di distanza."
+    },
+    {
+      "items": [
+        "campanaccio",
+        "vuvuzela"
+      ],
+      "score": -4,
+      "label": "Orchestra per zombie",
+      "description": "Campanaccio e vuvuzela insieme sono un concerto: i non morti arrivano in prima fila."
+    }
+  ]
+}

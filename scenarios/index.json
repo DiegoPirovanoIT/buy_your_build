@@ -65,6 +65,54 @@
       "file": "setup-gaming.json",
       "title": "La postazione gaming",
       "emoji": "🎮"
+    },
+    {
+      "id": "auto-di-lusso",
+      "file": "auto-di-lusso.json",
+      "title": "La tua auto di lusso",
+      "emoji": "🏎️"
+    },
+    {
+      "id": "isola-deserta",
+      "file": "isola-deserta.json",
+      "title": "Sopravvivi su un'isola deserta",
+      "emoji": "🏝️"
+    },
+    {
+      "id": "apocalisse-zombie",
+      "file": "apocalisse-zombie.json",
+      "title": "Kit per l'apocalisse zombie",
+      "emoji": "🧟"
+    },
+    {
+      "id": "festa-di-compleanno",
+      "file": "festa-di-compleanno.json",
+      "title": "La festa di compleanno perfetta",
+      "emoji": "🎂"
+    },
+    {
+      "id": "panino-definitivo",
+      "file": "panino-definitivo.json",
+      "title": "Il panino definitivo",
+      "emoji": "🥪"
+    },
+    {
+      "id": "primo-appuntamento",
+      "file": "primo-appuntamento.json",
+      "title": "Il primo appuntamento",
+      "emoji": "💘"
+    },
+    {
+      "id": "casa-dei-sogni",
+      "file": "casa-dei-sogni.json",
+      "title": "La casa dei sogni",
+      "emoji": "🏡"
+    },
+    {
+      "id": "squadra-di-calcio",
+      "file": "squadra-di-calcio.json",
+      "title": "La squadra di calcio 5 contro 5",
+      "emoji": "⚽"
     }
   ]
 }
