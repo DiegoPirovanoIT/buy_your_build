@@ -22,10 +22,10 @@
 | T11 | Pacchetto scenari temi 4–11 | ✅ | task/T11-scenarios | 8 scenari, unito a main |
 | T12 | Pacchetto scenari temi 12–19 | ✅ | task/T12-scenarios | 8 scenari, unito a main |
 | T13 | Pacchetto scenari temi 20–29 | ✅ | task/T13-scenarios | unito a main |
-| T14 | Pacchetto scenari temi 30–39 | 🟡 | task/T14-scenarios | in corso |
+| T14 | Pacchetto scenari temi 30–39 | ✅ | task/T14-scenarios | unito a main |
 | T15+ | Altri pacchetti | ⬜ | | |
 
-Scenari pubblicati: **29 / 50**
+Scenari pubblicati: **39 / 50**
 
 ## Diario delle sessioni
 

@@ -34,16 +34,16 @@
 | 27 | palestra | La palestra in casa 🏋️ | ✅ | T13 |
 | 28 | cocktail-party | Il cocktail party 🍸 | ✅ | T13 |
 | 29 | giardino | Il giardino perfetto 🌻 | ✅ | T13 |
-| 30 | mago | Il kit del mago 🧙 | 🟡 | T14 |
-| 31 | ufficio | L'ufficio ideale 💼 | 🟡 | T14 |
-| 32 | settimana-bianca | Settimana bianca ⛷️ | 🟡 | T14 |
-| 33 | burger | L'hamburger gourmet 🍔 | 🟡 | T14 |
-| 34 | sopravvivenza-giungla | Sopravvivi nella giungla 🌴 | 🟡 | T14 |
-| 35 | spia-segreta | L'equipaggiamento della spia 🕵️ | 🟡 | T14 |
-| 36 | parco-divertimenti | Il parco divertimenti 🎢 | 🟡 | T14 |
-| 37 | cena-di-natale | La cena di Natale 🎄 | 🟡 | T14 |
-| 38 | zaino-scuola | Lo zaino per la scuola 🎒 | 🟡 | T14 |
-| 39 | startup | Fonda una startup 🚀 | 🟡 | T14 |
+| 30 | mago | Il kit del mago 🧙 | ✅ | T14 |
+| 31 | ufficio | L'ufficio ideale 💼 | ✅ | T14 |
+| 32 | settimana-bianca | Settimana bianca ⛷️ | ✅ | T14 |
+| 33 | burger | L'hamburger gourmet 🍔 | ✅ | T14 |
+| 34 | sopravvivenza-giungla | Sopravvivi nella giungla 🌴 | ✅ | T14 |
+| 35 | spia-segreta | L'equipaggiamento della spia 🕵️ | ✅ | T14 |
+| 36 | parco-divertimenti | Il parco divertimenti 🎢 | ✅ | T14 |
+| 37 | cena-di-natale | La cena di Natale 🎄 | ✅ | T14 |
+| 38 | zaino-scuola | Lo zaino per la scuola 🎒 | ✅ | T14 |
+| 39 | startup | Fonda una startup 🚀 | ✅ | T14 |
 | 40 | yacht | Lo yacht di lusso 🛥️ | ⬜ | |
 | 41 | halloween | La festa di Halloween 🎃 | ⬜ | |
 | 42 | robot | Costruisci un robot 🤖 | ⬜ | |

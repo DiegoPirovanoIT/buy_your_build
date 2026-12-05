@@ -1,0 +1,149 @@
+{
+  "id": "parco-divertimenti",
+  "title": "Il parco divertimenti",
+  "shortTitle": "Parco",
+  "emoji": "🎢",
+  "description": "Sei il direttore del parco. Scegli le attrazioni per far sorridere (e urlare) il pubblico.",
+  "theme": {
+    "accent": "#e63946"
+  },
+  "items": [
+    {
+      "id": "montagne-russe",
+      "name": "Montagne russe",
+      "description": "Il mostro di acciaio: loop, discese e urla garantite.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Roller_Coaster_Ride.jpg?width=400",
+      "emoji": "🎢",
+      "score": 9
+    },
+    {
+      "id": "ruota-panoramica",
+      "name": "Ruota panoramica",
+      "description": "Vista sul parco e sul tramonto, senza fretta.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferris-wheel.jpg?width=400",
+      "emoji": "🎡",
+      "score": 7
+    },
+    {
+      "id": "autoscontro",
+      "name": "Autoscontro",
+      "description": "Tamponare gli amici è legale, qui.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bumper_Cars.jpg?width=400",
+      "emoji": "🚗",
+      "score": 6
+    },
+    {
+      "id": "zucchero-filato",
+      "name": "Zucchero filato",
+      "description": "Una nuvola rosa che si scioglie in bocca.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cotton_candy_in_pastel_pink,_Shimla_India.jpg?width=400",
+      "emoji": "🍬",
+      "score": 5
+    },
+    {
+      "id": "labirinto",
+      "name": "Labirinto di siepi",
+      "description": "Ti perdi tra le siepi e ritrovi la strada solo per caso.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Longleat_,_Hedge_Maze_-_geograph.org.uk_-_1225441.jpg?width=400",
+      "emoji": "🌳",
+      "score": 4
+    },
+    {
+      "id": "giostra-cavalli",
+      "name": "Giostra dei cavalli",
+      "description": "Il classico per i più piccoli e per i nostalgici.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carousel_La_Belle.jpg?width=400",
+      "emoji": "🎠",
+      "score": 4
+    },
+    {
+      "id": "tiro-a-segno",
+      "name": "Tiro a segno",
+      "description": "Colpisci il bersaglio e vinci un peluche gigante.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/DSCF0650_Evening_at_the_fair_kids_line_up_at_the_carnival_shooting_gallery_aiming_for_rows_of_colorful_rubber_ducks_and_plush_prizes.jpg?width=400",
+      "emoji": "🎯",
+      "score": 3
+    },
+    {
+      "id": "bagno-chimico",
+      "name": "Bagno chimico",
+      "description": "Quando serve, serve: ma nessuno lo vuole.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portable_toilet.jpg?width=400",
+      "emoji": "🚽",
+      "score": -4
+    },
+    {
+      "id": "lavori-in-corso",
+      "name": "Cartello lavori in corso",
+      "description": "Attrazione chiusa per manutenzione: lavori eterni.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Road_works_sign_-_geograph.org.uk_-_2960699.jpg?width=400",
+      "emoji": "🚧",
+      "score": -5
+    },
+    {
+      "id": "fila-infinita",
+      "name": "Fila di tre ore",
+      "description": "La coda più lunga del parco: ti serve solo pazienza.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Queue_of_Taipei_Children's_Amusement_Park_20150221.jpg?width=400",
+      "emoji": "⏳",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "montagne-russe",
+        "autoscontro",
+        "ruota-panoramica"
+      ],
+      "score": 8,
+      "label": "Biglietto adrenalina",
+      "description": "Tre attrazioni forti: il pubblico passa la giornata a correre dall'una all'altra."
+    },
+    {
+      "items": [
+        "giostra-cavalli",
+        "zucchero-filato"
+      ],
+      "score": 4,
+      "label": "Giornata dei bimbi",
+      "description": "Cavallo di legno e zucchero filato fanno felici i più piccoli: le famiglie restano ore."
+    },
+    {
+      "items": [
+        "tiro-a-segno",
+        "ruota-panoramica"
+      ],
+      "score": 3,
+      "label": "Romanticismo",
+      "description": "Vinci il peluche al tiro a segno e lo regali in cima alla ruota: il classico appuntamento da fiera."
+    },
+    {
+      "items": [
+        "montagne-russe",
+        "zucchero-filato"
+      ],
+      "score": -6,
+      "label": "Giro di stomaco",
+      "description": "Zucchero filato prima dei loop delle montagne russe: lo stomaco non regge e il parco lo ricorda."
+    },
+    {
+      "items": [
+        "montagne-russe",
+        "lavori-in-corso"
+      ],
+      "score": -5,
+      "label": "Star chiusa",
+      "description": "L'attrazione principale è chiusa per manutenzione: il pubblico chiede il rimborso."
+    },
+    {
+      "items": [
+        "bagno-chimico",
+        "labirinto"
+      ],
+      "score": -3,
+      "label": "Labirinto in fuga",
+      "description": "Nel labirinto cerchi il bagno e giri a vuoto tra le siepi: non arrivi in tempo."
+    }
+  ]
+}

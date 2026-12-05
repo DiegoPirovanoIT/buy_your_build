@@ -1,0 +1,149 @@
+{
+  "id": "ufficio",
+  "title": "L'ufficio ideale",
+  "shortTitle": "Ufficio",
+  "emoji": "💼",
+  "description": "Lunedì mattina, nuova sede: arreda l'ufficio dove tutti vorranno lavorare (quasi).",
+  "theme": {
+    "accent": "#3a86a8"
+  },
+  "items": [
+    {
+      "id": "sedia-ergonomica",
+      "name": "Sedia ergonomica",
+      "description": "Sostiene la schiena per otto ore, anche durante le riunioni.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Steelcase_Leap_V2_office_chair_with_headrest.jpg?width=400",
+      "emoji": "💺",
+      "score": 8
+    },
+    {
+      "id": "macchina-caffe",
+      "name": "Macchina del caffè",
+      "description": "Il vero motore dell'azienda: senza, il lunedì non parte.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Espresso_machine_running.jpg?width=400",
+      "emoji": "☕",
+      "score": 8
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor grande",
+      "description": "Tanto spazio per fogli di calcolo e finestre mai chiuse.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Code_on_computer_monitor_(Unsplash).jpg?width=400",
+      "emoji": "🖥️",
+      "score": 7
+    },
+    {
+      "id": "cuffie",
+      "name": "Cuffie antirumore",
+      "description": "Silenzio assoluto anche vicino alla fotocopiatrice.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Headphones_1.jpg?width=400",
+      "emoji": "🎧",
+      "score": 6
+    },
+    {
+      "id": "pianta",
+      "name": "Pianta da ufficio",
+      "description": "Purifica l'aria e fa finta di non sentire le riunioni.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potted_plant_in_the_office_hallway.jpg?width=400",
+      "emoji": "🪴",
+      "score": 4
+    },
+    {
+      "id": "distributore",
+      "name": "Distributore automatico",
+      "description": "Snack e bibite alle quattro, quando la pausa serve davvero.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sanyo_SVM-GSP203-E04-24_beverage_vending_machine_of_AGV_in_Taiwan_(edited,_no_background).jpg?width=400",
+      "emoji": "🍫",
+      "score": 5
+    },
+    {
+      "id": "ping-pong",
+      "name": "Tavolo da ping pong",
+      "description": "Il team building, ma con la pallina.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Table_tennis_table.jpg?width=400",
+      "emoji": "🏓",
+      "score": 3
+    },
+    {
+      "id": "lavagna",
+      "name": "Lavagna a fogli mobili",
+      "description": "Per spiegare il piano a colpi di freccette e pennarelli.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Afterworkshop-Flipchart_gnu1742.jpg?width=400",
+      "emoji": "📊",
+      "score": 2
+    },
+    {
+      "id": "stampante",
+      "name": "Stampante",
+      "description": "Si inceppa sempre ma solo quando hai fretta.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canon_imageRUNNER_ADVANCE_DX_C5860_Color_Laser_Multifunction_Printer_&_Canon_imageRUNNER_ADVANCE_DX_C7770_Color_Laser_Multifunction_Printer.jpg?width=400",
+      "emoji": "🖨️",
+      "score": -3
+    },
+    {
+      "id": "fax",
+      "name": "Fax",
+      "description": "Una reliquia che squilla ogni tanto per ricordare il passato.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fax_machine.JPG?width=400",
+      "emoji": "📠",
+      "score": -5
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "sedia-ergonomica",
+        "monitor",
+        "cuffie"
+      ],
+      "score": 7,
+      "label": "Postazione da concentrazione",
+      "description": "Schiena dritta, schermo ampio e silenzio: la tripletta per finire il lavoro prima delle cinque."
+    },
+    {
+      "items": [
+        "macchina-caffe",
+        "ping-pong"
+      ],
+      "score": 5,
+      "label": "Pausa caffè",
+      "description": "Un espresso e una partita veloce a ping pong: il team si ricarica e le idee migliori arrivano subito."
+    },
+    {
+      "items": [
+        "pianta",
+        "lavagna"
+      ],
+      "score": 3,
+      "label": "Sala creativa",
+      "description": "La pianta rende accogliente l'angolo riunioni e la lavagna trasforma un'idea vaga in un piano."
+    },
+    {
+      "items": [
+        "stampante",
+        "fax"
+      ],
+      "score": -4,
+      "label": "Museo delle macchine",
+      "description": "Due apparecchi che si inceppano, fanno rumore e nessuno sa riparare: il tecnico costa il doppio."
+    },
+    {
+      "items": [
+        "ping-pong",
+        "cuffie"
+      ],
+      "score": -4,
+      "label": "Rumore bianco",
+      "description": "Chi lavora con le cuffie non sente la pallina, e chi gioca rimbomba nelle orecchie di chi lavora."
+    },
+    {
+      "items": [
+        "macchina-caffe",
+        "distributore"
+      ],
+      "score": -4,
+      "label": "Doppio caffè",
+      "description": "Due fonti di caffè nella stessa stanza: la seconda resta spenta e nessuno la usa."
+    }
+  ]
+}

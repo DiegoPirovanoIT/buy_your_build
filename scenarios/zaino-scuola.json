@@ -1,0 +1,149 @@
+{
+  "id": "zaino-scuola",
+  "title": "Lo zaino per la scuola",
+  "shortTitle": "Zaino",
+  "emoji": "🎒",
+  "description": "Suona la campanella tra cinque minuti: cosa infili nello zaino prima di uscire di casa?",
+  "theme": {
+    "accent": "#2a9d8f"
+  },
+  "items": [
+    {
+      "id": "zaino",
+      "name": "Zaino robusto",
+      "description": "Largo, con tante tasche e cerniere che non cedono.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/School_bag_backpack.jpg?width=400",
+      "emoji": "🎒",
+      "score": 8
+    },
+    {
+      "id": "quaderni",
+      "name": "Quaderni a righe",
+      "description": "Pagine pulite per appunti, esercizi e disegni di nascosto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Notebook_writing.jpg?width=400",
+      "emoji": "📓",
+      "score": 7
+    },
+    {
+      "id": "astuccio",
+      "name": "Astuccio completo",
+      "description": "Penne, matite, gomma e temperino: tutto in ordine.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/School_pencil_cases.jpg?width=400",
+      "emoji": "✏️",
+      "score": 6
+    },
+    {
+      "id": "merenda",
+      "name": "Merenda con panino",
+      "description": "Il momento più atteso della mattinata.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sandwich_on_a_cutting_board.jpg?width=400",
+      "emoji": "🥪",
+      "score": 6
+    },
+    {
+      "id": "diario",
+      "name": "Diario",
+      "description": "Ci scrivi i compiti e ci sbuffi sopra.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Elektrostal._School_No_13._Homework_diaries_1978_year._img_05.jpg?width=400",
+      "emoji": "📔",
+      "score": 5
+    },
+    {
+      "id": "calcolatrice",
+      "name": "Calcolatrice",
+      "description": "Il salvataggio della verifica di matematica.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Citizen_SLD-100NR_calculator.jpg?width=400",
+      "emoji": "🧮",
+      "score": 5
+    },
+    {
+      "id": "borraccia",
+      "name": "Borraccia",
+      "description": "Acqua fresca per tutto il giorno, se non perde.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Metal_water_bottle.jpg?width=400",
+      "emoji": "🚰",
+      "score": 4
+    },
+    {
+      "id": "compasso",
+      "name": "Compasso e righello",
+      "description": "Per disegnare cerchi e angoli perfetti a geometria.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Compass_(drawing_tool).jpg?width=400",
+      "emoji": "📐",
+      "score": 3
+    },
+    {
+      "id": "console",
+      "name": "Console portatile",
+      "description": "Divertente, ma il professore la sequestra subito.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Game-Boy-Original.jpg?width=400",
+      "emoji": "🎮",
+      "score": -5
+    },
+    {
+      "id": "pallone",
+      "name": "Pallone da calcio",
+      "description": "Rompe vetri e viene confiscato al primo intervallo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_ball_on_grass.jpg?width=400",
+      "emoji": "⚽",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "zaino",
+        "quaderni",
+        "astuccio"
+      ],
+      "score": 7,
+      "label": "Studente pronto",
+      "description": "Zaino, quaderni e astuccio: hai tutto per seguire ogni lezione senza chiedere nulla al compagno."
+    },
+    {
+      "items": [
+        "merenda",
+        "borraccia"
+      ],
+      "score": 4,
+      "label": "Intervallo perfetto",
+      "description": "Panino e acqua fresca: arrivi a ricreazione con lo stomaco pieno e la gola sazia."
+    },
+    {
+      "items": [
+        "calcolatrice",
+        "compasso"
+      ],
+      "score": 4,
+      "label": "Kit di matematica",
+      "description": "Compasso per le figure e calcolatrice per i numeri: geometria e algebra diventano più facili."
+    },
+    {
+      "items": [
+        "console",
+        "quaderni"
+      ],
+      "score": -5,
+      "label": "Compiti dimenticati",
+      "description": "Con la console in mano nessuno apre i quaderni: la verifica arriva e il voto crolla."
+    },
+    {
+      "items": [
+        "borraccia",
+        "quaderni"
+      ],
+      "score": -4,
+      "label": "Acqua sul quaderno",
+      "description": "Se la borraccia perde l'acqua inzuppa i quaderni e gli appunti diventano macchie di inchiostro."
+    },
+    {
+      "items": [
+        "pallone",
+        "zaino"
+      ],
+      "score": -3,
+      "label": "Zaino sfondato",
+      "description": "Il pallone sporca il fondo dello zaino: terra, fango e cerniera sotto sforzo."
+    }
+  ]
+}
