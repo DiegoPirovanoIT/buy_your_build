@@ -8,22 +8,22 @@
 | 1 | bunker-nucleare | Costruisci il tuo bunker nucleare ☢️ | ✅ | T3b |
 | 2 | pizza-perfetta | La pizza perfetta 🍕 | ✅ | T3b |
 | 3 | vacanza-dei-sogni | La vacanza dei sogni 🏝️ | ✅ | T3b |
-| 4 | auto-di-lusso | La tua auto di lusso 🏎️ | ⬜ | |
-| 5 | isola-deserta | Sopravvivi su un'isola deserta 🏝️ | ⬜ | |
-| 6 | apocalisse-zombie | Kit per l'apocalisse zombie 🧟 | ⬜ | |
-| 7 | festa-di-compleanno | La festa di compleanno perfetta 🎂 | ⬜ | |
-| 8 | panino-definitivo | Il panino definitivo 🥪 | ⬜ | |
-| 9 | primo-appuntamento | Il primo appuntamento 💘 | ⬜ | |
-| 10 | casa-dei-sogni | La casa dei sogni 🏡 | ⬜ | |
-| 11 | squadra-di-calcio | La squadra di calcio 5 contro 5 ⚽ | ⬜ | |
-| 12 | supereroe | Crea il tuo supereroe 🦸 | ⬜ | |
-| 13 | rapina-in-banca | Il colpo in banca 💰 | ⬜ | |
-| 14 | campeggio | Weekend in campeggio ⛺ | ⬜ | |
-| 15 | matrimonio | Il matrimonio perfetto 💍 | ⬜ | |
-| 16 | gelato | La coppa gelato 🍨 | ⬜ | |
-| 17 | stazione-spaziale | Missione su Marte 🚀 | ⬜ | |
-| 18 | castello-medievale | Difendi il castello 🏰 | ⬜ | |
-| 19 | setup-gaming | La postazione gaming 🎮 | ⬜ | |
+| 4 | auto-di-lusso | La tua auto di lusso 🏎️ | 🟡 | T11 |
+| 5 | isola-deserta | Sopravvivi su un'isola deserta 🏝️ | 🟡 | T11 |
+| 6 | apocalisse-zombie | Kit per l'apocalisse zombie 🧟 | 🟡 | T11 |
+| 7 | festa-di-compleanno | La festa di compleanno perfetta 🎂 | 🟡 | T11 |
+| 8 | panino-definitivo | Il panino definitivo 🥪 | 🟡 | T11 |
+| 9 | primo-appuntamento | Il primo appuntamento 💘 | 🟡 | T11 |
+| 10 | casa-dei-sogni | La casa dei sogni 🏡 | 🟡 | T11 |
+| 11 | squadra-di-calcio | La squadra di calcio 5 contro 5 ⚽ | 🟡 | T11 |
+| 12 | supereroe | Crea il tuo supereroe 🦸 | 🟡 | T12 |
+| 13 | rapina-in-banca | Il colpo in banca 💰 | 🟡 | T12 |
+| 14 | campeggio | Weekend in campeggio ⛺ | 🟡 | T12 |
+| 15 | matrimonio | Il matrimonio perfetto 💍 | 🟡 | T12 |
+| 16 | gelato | La coppa gelato 🍨 | 🟡 | T12 |
+| 17 | stazione-spaziale | Missione su Marte 🚀 | 🟡 | T12 |
+| 18 | castello-medievale | Difendi il castello 🏰 | 🟡 | T12 |
+| 19 | setup-gaming | La postazione gaming 🎮 | 🟡 | T12 |
 | 20 | ristorante | Apri il tuo ristorante 🍽️ | ⬜ | |
 | 21 | band-musicale | Forma una band rock 🎸 | ⬜ | |
 | 22 | colazione | La colazione dei campioni 🥞 | ⬜ | |
