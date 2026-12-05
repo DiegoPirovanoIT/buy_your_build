@@ -1,0 +1,167 @@
+{
+  "id": "squadra-di-calcio",
+  "title": "La squadra di calcio 5 contro 5",
+  "shortTitle": "Calcio a 5",
+  "emoji": "⚽",
+  "description": "Partita decisiva al campetto. Scegli l'attrezzatura giusta per vincere il torneo.",
+  "theme": {
+    "accent": "#2d6a4f"
+  },
+  "items": [
+    {
+      "id": "pallone",
+      "name": "Pallone da calcio",
+      "description": "Rotondo, leggero e senza di lui non si gioca.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Just_a_soccer_ball_(34782492153).jpg?width=400",
+      "emoji": "⚽",
+      "score": 9
+    },
+    {
+      "id": "guanti",
+      "name": "Guanti da portiere",
+      "description": "Presa sicura anche sul tiro più cattivo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Football_goalkeeper_gloves_Force_1000.jpg?width=400",
+      "emoji": "🧤",
+      "score": 8
+    },
+    {
+      "id": "scarpini",
+      "name": "Scarpini con tacchetti",
+      "description": "Ti tengono in piedi quando tutti scivolano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gola_Speedster_soccer_shoes_20200501_001.jpg?width=400",
+      "emoji": "👟",
+      "score": 7
+    },
+    {
+      "id": "porte",
+      "name": "Porte regolamentari",
+      "description": "Due pali, una traversa e una rete che si gonfia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Football_goal_20050521.jpg?width=400",
+      "emoji": "🥅",
+      "score": 6
+    },
+    {
+      "id": "campo",
+      "name": "Campo in erba sintetica",
+      "description": "Palla veloce e rimbalzi regolari, anche sotto la pioggia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kaukaj%C3%A4rvi_artificial_turf_pitch.jpg?width=400",
+      "emoji": "🟩",
+      "score": 6
+    },
+    {
+      "id": "fischietto",
+      "name": "Fischietto dell'arbitro",
+      "description": "Mette fine alle liti, almeno per cinque secondi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/1992_Referee_whistles_for_football_Laslovarga_(8).jpg?width=400",
+      "emoji": "📣",
+      "score": 4
+    },
+    {
+      "id": "maglie",
+      "name": "Maglie coordinate",
+      "description": "Si riconosce subito chi è dei tuoi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Soccer_Jersey_Yellow-Black_(stripes).png?width=400",
+      "emoji": "👕",
+      "score": 3
+    },
+    {
+      "id": "borraccia",
+      "name": "Borraccia sportiva",
+      "description": "L'acqua salva il secondo tempo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sport_bottle.jpg?width=400",
+      "emoji": "🧴",
+      "score": 2
+    },
+    {
+      "id": "ovale",
+      "name": "Pallone da rugby",
+      "description": "Ovale, rimbalza storto e si tira con le mani.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sceptre_Rugby_Ball.jpg?width=400",
+      "emoji": "🏉",
+      "score": -3
+    },
+    {
+      "id": "infradito",
+      "name": "Infradito da spiaggia",
+      "description": "Perfette per il mare, un disastro sul sintetico.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Green_flip_flops_on_red_background.jpg?width=400",
+      "emoji": "🩴",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "pallone",
+        "porte",
+        "campo"
+      ],
+      "score": 8,
+      "label": "Partita vera",
+      "description": "Pallone, porte e campo regolare: finalmente si gioca davvero, non si improvvisa."
+    },
+    {
+      "items": [
+        "guanti",
+        "porte"
+      ],
+      "score": 3,
+      "label": "Portiere in azione",
+      "description": "I guanti servono davvero solo con una porta da difendere: ora il portiere può volare."
+    },
+    {
+      "items": [
+        "scarpini",
+        "campo"
+      ],
+      "score": 3,
+      "label": "Grip sul sintetico",
+      "description": "I tacchetti fanno presa sul sintetico e ti permettono cambi di direzione fulminei."
+    },
+    {
+      "items": [
+        "maglie",
+        "scarpini"
+      ],
+      "score": 3,
+      "label": "Tenuta completa",
+      "description": "Maglia coordinata e scarpini giusti: la squadra sembra già professionista prima del fischio."
+    },
+    {
+      "items": [
+        "pallone",
+        "ovale"
+      ],
+      "score": -4,
+      "label": "Che palla è?",
+      "description": "Due palloni in campo: nessuno sa quale calciare e il gioco si ferma per le discussioni."
+    },
+    {
+      "items": [
+        "infradito",
+        "scarpini"
+      ],
+      "score": -4,
+      "label": "Scarpa spaiata",
+      "description": "Metà squadra in scarpini e metà in infradito: si scivola e ci si fa male alle caviglie."
+    },
+    {
+      "items": [
+        "fischietto",
+        "ovale"
+      ],
+      "score": -3,
+      "label": "Regole sbagliate",
+      "description": "L'arbitro fischia falli di rugby in una partita di calcio: tutti protestano per ore."
+    },
+    {
+      "items": [
+        "ovale",
+        "porte"
+      ],
+      "score": -3,
+      "label": "Porta sbagliata",
+      "description": "Il pallone ovale rimbalza storto e non entra mai pulito in porta: ogni tiro è un'incognita."
+    }
+  ]
+}

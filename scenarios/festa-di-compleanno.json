@@ -1,0 +1,158 @@
+{
+  "id": "festa-di-compleanno",
+  "title": "La festa di compleanno perfetta",
+  "shortTitle": "Compleanno",
+  "emoji": "🎂",
+  "description": "Gli invitati stanno arrivando. Metti insieme la festa che tutti ricorderanno.",
+  "theme": {
+    "accent": "#e63946"
+  },
+  "items": [
+    {
+      "id": "torta",
+      "name": "Torta di compleanno",
+      "description": "Tre strati di crema e una panna da record.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_birthday_cake_2.jpg?width=400",
+      "emoji": "🎂",
+      "score": 9
+    },
+    {
+      "id": "casse",
+      "name": "Casse Bluetooth",
+      "description": "Musica a volume da pista da ballo, vicini permettendo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/JBL_Flip_3_bluetooth_speaker_(DSCF2653).jpg?width=400",
+      "emoji": "🔊",
+      "score": 7
+    },
+    {
+      "id": "pinata",
+      "name": "Piñata",
+      "description": "Si picchia, si rompe e piovono caramelle.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PI%C3%91ATA.jpg?width=400",
+      "emoji": "🪅",
+      "score": 6
+    },
+    {
+      "id": "palloncini",
+      "name": "Palloncini colorati",
+      "description": "Gonfi di aria e di allegria, finché non scoppiano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Balloon_on_a_children's_birthday_party.jpg?width=400",
+      "emoji": "🎈",
+      "score": 5
+    },
+    {
+      "id": "regali",
+      "name": "Pacchi regalo",
+      "description": "Il cuore della festa: carta colorata e fiocchi enormi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gift_box.jpg?width=400",
+      "emoji": "🎁",
+      "score": 5
+    },
+    {
+      "id": "candeline",
+      "name": "Candeline",
+      "description": "Si spengono con un desiderio (e un po' di saliva).",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Italy_-_birthday_cake_with_candles_4.jpg?width=400",
+      "emoji": "🕯️",
+      "score": 4
+    },
+    {
+      "id": "polaroid",
+      "name": "Fotocamera istantanea",
+      "description": "Le foto escono subito e vanno appese al muro.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Polaroid_636_Close_Up_instant_camera.jpg?width=400",
+      "emoji": "📸",
+      "score": 4
+    },
+    {
+      "id": "cappellini",
+      "name": "Cappellini a cono",
+      "description": "Elastico sotto il mento e dignità a zero.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Partyhat.JPG?width=400",
+      "emoji": "🥳",
+      "score": 2
+    },
+    {
+      "id": "broccoli",
+      "name": "Vassoio di broccoli lessi",
+      "description": "Sano, verde e quasi mai finito.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_and_cross_section_edit.jpg?width=400",
+      "emoji": "🥦",
+      "score": -3
+    },
+    {
+      "id": "sveglia",
+      "name": "Sveglia",
+      "description": "Suona sempre quando la festa sta decollando.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Classic_alarm_clock_20180513.jpg?width=400",
+      "emoji": "⏰",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "torta",
+        "candeline"
+      ],
+      "score": 6,
+      "label": "Desiderio esaudito",
+      "description": "Senza candeline la torta è solo un dolce: con la fiamma diventa il momento del desiderio."
+    },
+    {
+      "items": [
+        "cappellini",
+        "polaroid",
+        "palloncini"
+      ],
+      "score": 7,
+      "label": "Angolo photo booth",
+      "description": "Cappellini, palloncini e istantanee: ogni invitato esce con una foto ridicola da attaccare al frigo."
+    },
+    {
+      "items": [
+        "casse",
+        "pinata"
+      ],
+      "score": 4,
+      "label": "Ritmo e mazzate",
+      "description": "Musica a tutto volume mentre si colpisce la piñata: tutti ballano e tifano."
+    },
+    {
+      "items": [
+        "palloncini",
+        "candeline"
+      ],
+      "score": -4,
+      "label": "Boom",
+      "description": "Un palloncino vicino a una fiamma scoppia: addio festa, benvenuta ambulanza."
+    },
+    {
+      "items": [
+        "broccoli",
+        "torta"
+      ],
+      "score": -5,
+      "label": "Dolce tradito",
+      "description": "Tra una fetta di torta e un broccolo lesso, nessuno sceglie il secondo: sprechi spazio."
+    },
+    {
+      "items": [
+        "sveglia",
+        "casse"
+      ],
+      "score": -4,
+      "label": "Stop al ballo",
+      "description": "La sveglia suona a metà brano e tutti pensano sia già ora di tornare a casa."
+    },
+    {
+      "items": [
+        "regali",
+        "pinata"
+      ],
+      "score": -3,
+      "label": "Overdose di sorprese",
+      "description": "Tra regali e caramelle della piñata, il festeggiato ha già abbastanza roba e ringrazia a malapena."
+    }
+  ]
+}

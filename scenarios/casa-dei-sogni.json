@@ -1,0 +1,167 @@
+{
+  "id": "casa-dei-sogni",
+  "title": "La casa dei sogni",
+  "shortTitle": "Casa dei sogni",
+  "emoji": "🏡",
+  "description": "Compra, arreda, vivi. Chi costruisce la casa che tutti vorrebbero?",
+  "theme": {
+    "accent": "#2a9d8f"
+  },
+  "items": [
+    {
+      "id": "piscina",
+      "name": "Piscina in giardino",
+      "description": "Tuffi a ogni ora e invitati sempre in coda.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Swimming_pool%2C_Tran_Le_Xuan_Villa_01.jpg?width=400",
+      "emoji": "🏊",
+      "score": 8
+    },
+    {
+      "id": "pannelli",
+      "name": "Pannelli solari",
+      "description": "Bolletta quasi a zero e vicini che ti invidiano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Solar_panels_on_house_roof.jpg?width=400",
+      "emoji": "☀️",
+      "score": 7
+    },
+    {
+      "id": "home-cinema",
+      "name": "Sala home cinema",
+      "description": "Schermo gigante, divani reclinabili e silenzio assoluto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dedicated_home_theater.jpg?width=400",
+      "emoji": "🎬",
+      "score": 5
+    },
+    {
+      "id": "router",
+      "name": "Fibra ottica e router wifi",
+      "description": "Segnale pieno in ogni stanza, anche in bagno.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Netgear_N300_wireless_router_n01.jpg?width=400",
+      "emoji": "📶",
+      "score": 5
+    },
+    {
+      "id": "jacuzzi",
+      "name": "Vasca idromassaggio",
+      "description": "Bolle calde e il rumore dell'acqua che rilassa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jacuzzi_hot_tub.jpg?width=400",
+      "emoji": "🛁",
+      "score": 4
+    },
+    {
+      "id": "camino",
+      "name": "Camino in salotto",
+      "description": "Crepita, scalda e fa subito atmosfera.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Culloden_Tower_living_room_fireplace_01.jpg?width=400",
+      "emoji": "🔥",
+      "score": 4
+    },
+    {
+      "id": "garage",
+      "name": "Garage doppio",
+      "description": "Due auto al sicuro e un angolo per gli attrezzi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Two-Car_Garage.jpg?width=400",
+      "emoji": "🚗",
+      "score": 4
+    },
+    {
+      "id": "biblioteca",
+      "name": "Biblioteca personale",
+      "description": "Libri dal pavimento al soffitto e una poltrona.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/GX-230_-_Cozy_library_with_bookshelves_wooden_desk_striped_armchairs_and_warm_lighting_creating_a_serene_reading_nook.jpg?width=400",
+      "emoji": "📚",
+      "score": 3
+    },
+    {
+      "id": "gnomo",
+      "name": "Nano da giardino",
+      "description": "Ti guarda dal prato, fisso e con un sorriso inquietante.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/German_garden_gnome.jpg?width=400",
+      "emoji": "🧙",
+      "score": -3
+    },
+    {
+      "id": "muffa",
+      "name": "Muffa nelle pareti",
+      "description": "Compare dopo il primo temporale e non se ne va più.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_mold_in_a_building.JPG?width=400",
+      "emoji": "🦠",
+      "score": -6
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "pannelli",
+        "garage"
+      ],
+      "score": 4,
+      "label": "Pieno dal sole",
+      "description": "I pannelli solari ricaricano l'auto elettrica nel garage a costo zero."
+    },
+    {
+      "items": [
+        "router",
+        "home-cinema"
+      ],
+      "score": 4,
+      "label": "Streaming senza scatti",
+      "description": "La fibra fa viaggiare film in 4K sul grande schermo senza un solo buffering."
+    },
+    {
+      "items": [
+        "camino",
+        "biblioteca"
+      ],
+      "score": 4,
+      "label": "Angolo lettura",
+      "description": "Un libro, una poltrona e il fuoco che crepita: la serata ideale per leggere."
+    },
+    {
+      "items": [
+        "piscina",
+        "pannelli",
+        "jacuzzi"
+      ],
+      "score": 7,
+      "label": "Spa a costo zero",
+      "description": "Il sole alimenta pompa e riscaldamento: piscina e idromassaggio caldi tutto l'anno."
+    },
+    {
+      "items": [
+        "piscina",
+        "jacuzzi"
+      ],
+      "score": -4,
+      "label": "Doppio specchio d'acqua",
+      "description": "Due vasche d'acqua in giardino: una finisce sempre per restare vuota."
+    },
+    {
+      "items": [
+        "muffa",
+        "biblioteca"
+      ],
+      "score": -5,
+      "label": "Libri rovinati",
+      "description": "L'umidità fa gonfiare la carta e riempie i libri di macchie nere."
+    },
+    {
+      "items": [
+        "muffa",
+        "home-cinema"
+      ],
+      "score": -3,
+      "label": "Schermo ammuffito",
+      "description": "L'umidità attacca gli apparecchi e l'impianto della sala si rovina in pochi mesi."
+    },
+    {
+      "items": [
+        "gnomo",
+        "piscina"
+      ],
+      "score": -3,
+      "label": "Nano a mollo",
+      "description": "Il nano da giardino ci cade dentro e il filtro della piscina si intasa di vernice."
+    }
+  ]
+}

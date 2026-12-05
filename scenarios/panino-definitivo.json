@@ -1,0 +1,158 @@
+{
+  "id": "panino-definitivo",
+  "title": "Il panino definitivo",
+  "shortTitle": "Panino",
+  "emoji": "🥪",
+  "description": "Un solo panino, tante opinioni. Chi costruisce quello che mette tutti d'accordo?",
+  "theme": {
+    "accent": "#f4a261"
+  },
+  "items": [
+    {
+      "id": "mortadella",
+      "name": "Mortadella di Bologna",
+      "description": "Rosa, profumata e tagliata sottile come un velo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mortadella.jpg?width=400",
+      "emoji": "🥩",
+      "score": 8
+    },
+    {
+      "id": "ciabatta",
+      "name": "Ciabatta croccante",
+      "description": "Crosta che scrocchia e mollica piena di buchi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ciabatta_Bread.jpg?width=400",
+      "emoji": "🥖",
+      "score": 7
+    },
+    {
+      "id": "prosciutto",
+      "name": "Prosciutto crudo di Parma",
+      "description": "Dolce, salato e si scioglie in bocca.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parma_Ham_Prosciutto_01.jpg?width=400",
+      "emoji": "🍖",
+      "score": 7
+    },
+    {
+      "id": "mozzarella",
+      "name": "Mozzarella fresca",
+      "description": "Latte puro, morbida e un po' acquosa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mozzarella_cheese.jpg?width=400",
+      "emoji": "🧀",
+      "score": 6
+    },
+    {
+      "id": "pomodoro",
+      "name": "Pomodoro maturo",
+      "description": "Una fetta dà freschezza, ma troppa inzuppa il pane.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomatoes_plain_and_sliced.jpg?width=400",
+      "emoji": "🍅",
+      "score": 5
+    },
+    {
+      "id": "rucola",
+      "name": "Rucola",
+      "description": "Un ciuffo amarognolo che sveglia il palato.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eruca_sativa_1.JPG?width=400",
+      "emoji": "🥬",
+      "score": 4
+    },
+    {
+      "id": "maionese",
+      "name": "Maionese",
+      "description": "Cremosa e onnipresente: ne bastano due dita.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mayonnaise_(1).jpg?width=400",
+      "emoji": "🥚",
+      "score": 3
+    },
+    {
+      "id": "acciughe",
+      "name": "Acciughe sotto sale",
+      "description": "Intense e salatissime, o le ami o le eviti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anchovy_closeup.jpg?width=400",
+      "emoji": "🐟",
+      "score": -3
+    },
+    {
+      "id": "marmellata",
+      "name": "Marmellata di fragole",
+      "description": "Ottima a colazione, sospetta in mezzo a un panino.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Strawberry_jam_on_a_dish.JPG?width=400",
+      "emoji": "🍓",
+      "score": -3
+    },
+    {
+      "id": "ananas",
+      "name": "Ananas",
+      "description": "Dolce e acido: tra due fette di pane sembra uno scherzo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AnanasComosusOnPlant.jpg?width=400",
+      "emoji": "🍍",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "mozzarella",
+        "pomodoro",
+        "rucola"
+      ],
+      "score": 7,
+      "label": "Tris caprese",
+      "description": "Latte, pomodoro e rucola amara fanno una freschezza che sa di estate in riviera."
+    },
+    {
+      "items": [
+        "mortadella",
+        "ciabatta"
+      ],
+      "score": 5,
+      "label": "Classico emiliano",
+      "description": "La mortadella calda sulla ciabatta croccante: più semplice di così non si può."
+    },
+    {
+      "items": [
+        "prosciutto",
+        "mozzarella"
+      ],
+      "score": 4,
+      "label": "Dolce e lattiginoso",
+      "description": "Il prosciutto sapido e la mozzarella dolce si bilanciano a vicenda."
+    },
+    {
+      "items": [
+        "prosciutto",
+        "mortadella"
+      ],
+      "score": -3,
+      "label": "Doppio salume",
+      "description": "Due salumi grassi nello stesso panino: si sovrappongono i sapori e il secondo si perde."
+    },
+    {
+      "items": [
+        "ananas",
+        "acciughe"
+      ],
+      "score": -6,
+      "label": "Scontro tropicale",
+      "description": "Dolcezza tropicale contro acciuga salata: ogni morso sembra un errore alimentare."
+    },
+    {
+      "items": [
+        "marmellata",
+        "mortadella"
+      ],
+      "score": -5,
+      "label": "Colazione confusa",
+      "description": "Fragole dolcissime sulla mortadella: la bocca non sa se è pranzo o merenda."
+    },
+    {
+      "items": [
+        "maionese",
+        "mozzarella"
+      ],
+      "score": -3,
+      "label": "Troppo cremoso",
+      "description": "Maionese sulla mozzarella: due cremosità che si impastano e coprono ogni altro sapore."
+    }
+  ]
+}
