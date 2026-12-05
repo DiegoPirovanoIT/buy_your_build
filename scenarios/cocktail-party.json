@@ -1,0 +1,167 @@
+{
+  "id": "cocktail-party",
+  "title": "Il cocktail party",
+  "shortTitle": "Cocktail party",
+  "emoji": "🍸",
+  "description": "Gli ospiti arrivano alle otto e il bar è vuoto. Cosa metti dietro il bancone?",
+  "theme": {
+    "accent": "#e91e63"
+  },
+  "items": [
+    {
+      "id": "barman",
+      "name": "Barman professionista",
+      "description": "Fa roteare le bottiglie e sa quanto metterne.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bartender_at_Sylvarum_cocktail_bar,_Alicante.jpg?width=400",
+      "emoji": "🧑‍🍳",
+      "score": 8
+    },
+    {
+      "id": "shaker",
+      "name": "Shaker d'acciaio",
+      "description": "Una scossa e il drink è pronto. Se non scivola dalle mani.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cocktail_shaker_set.JPG?width=400",
+      "emoji": "🍹",
+      "score": 8
+    },
+    {
+      "id": "ghiaccio",
+      "name": "Ghiaccio a cubetti",
+      "description": "Fresco, trasparente e sempre finito sul più bello.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ice_cubes_openphoto.jpg?width=400",
+      "emoji": "🧊",
+      "score": 7
+    },
+    {
+      "id": "calici",
+      "name": "Calici da cocktail",
+      "description": "Eleganti, a stelo e facilissimi da rovesciare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cocktail_glasses_with_ice_cubes_(18495239248).jpg?width=400",
+      "emoji": "🍸",
+      "score": 6
+    },
+    {
+      "id": "limoni",
+      "name": "Limoni freschi",
+      "description": "Succo e scorza: il sapore che sveglia ogni drink.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lemon_-_whole_and_split.jpg?width=400",
+      "emoji": "🍋",
+      "score": 5
+    },
+    {
+      "id": "canape",
+      "name": "Vassoio di canapè",
+      "description": "Bocconi piccoli per ospiti con tanta fame.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canape_tray.jpg?width=400",
+      "emoji": "🥪",
+      "score": 5
+    },
+    {
+      "id": "menta",
+      "name": "Mazzetto di menta",
+      "description": "Profuma tutto e fa subito estate.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mint_leaves_(Mentha_spicata).jpg?width=400",
+      "emoji": "🌿",
+      "score": 4
+    },
+    {
+      "id": "olive",
+      "name": "Olive",
+      "description": "Un'oliva nel bicchiere fa elegante, e due pure.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olives_in_bowl.jpg?width=400",
+      "emoji": "🫒",
+      "score": 3
+    },
+    {
+      "id": "latte",
+      "name": "Bicchiere di latte",
+      "description": "Ottimo per la colazione, un po' meno per un party.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Glass_of_Milk_(33657535532).jpg?width=400",
+      "emoji": "🥛",
+      "score": -5
+    },
+    {
+      "id": "ketchup",
+      "name": "Ketchup",
+      "description": "Rosso, denso e fuori posto in qualsiasi cocktail.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ketchup_20160918_181342.jpg?width=400",
+      "emoji": "🍅",
+      "score": -6
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "shaker",
+        "ghiaccio"
+      ],
+      "score": 6,
+      "label": "Shakerata gelata",
+      "description": "Senza ghiaccio lo shaker mescola e basta: con il ghiaccio il drink diventa gelido."
+    },
+    {
+      "items": [
+        "barman",
+        "shaker",
+        "calici"
+      ],
+      "score": 8,
+      "label": "Bar da film",
+      "description": "Il barman agita lo shaker e serve nei calici giusti: gli ospiti applaudono."
+    },
+    {
+      "items": [
+        "limoni",
+        "menta"
+      ],
+      "score": 5,
+      "label": "Profumo d'estate",
+      "description": "Limone e menta insieme danno al drink una freschezza che resta in gola."
+    },
+    {
+      "items": [
+        "canape",
+        "olive"
+      ],
+      "score": 4,
+      "label": "Aperitivo completo",
+      "description": "Olive e canapè fanno compagnia ai drink e tengono gli ospiti sazi più a lungo."
+    },
+    {
+      "items": [
+        "latte",
+        "limoni"
+      ],
+      "score": -6,
+      "label": "Cagliata nel bicchiere",
+      "description": "Il limone fa cagliare il latte: nel calice appaiono grumi poco festosi."
+    },
+    {
+      "items": [
+        "ketchup",
+        "canape"
+      ],
+      "score": -5,
+      "label": "Salsa fuori posto",
+      "description": "Il ketchup sui canapè sporca le dita e rovina l'aspetto raffinato del vassoio."
+    },
+    {
+      "items": [
+        "ketchup",
+        "shaker"
+      ],
+      "score": -4,
+      "label": "Shaker rosso",
+      "description": "Il ketchup nello shaker si incolla alle pareti: serve mezz'ora per pulirlo."
+    },
+    {
+      "items": [
+        "limoni",
+        "olive"
+      ],
+      "score": -3,
+      "label": "Doppia guarnizione",
+      "description": "Limone e oliva nello stesso bicchiere: il cocktail diventa un'insalata."
+    }
+  ]
+}

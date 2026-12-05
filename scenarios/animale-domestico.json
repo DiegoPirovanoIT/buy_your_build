@@ -1,0 +1,149 @@
+{
+  "id": "animale-domestico",
+  "title": "L'animale domestico ideale",
+  "shortTitle": "Animale domestico",
+  "emoji": "🐶",
+  "description": "Casa piccola, cuore grande, nessuna idea di cosa ti aspetta. Quale animale entra in famiglia?",
+  "theme": {
+    "accent": "#16a085"
+  },
+  "items": [
+    {
+      "id": "cane",
+      "name": "Cane golden retriever",
+      "description": "Fedele, affettuoso e convinto che tu sia un dio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Callie_the_golden_retriever_puppy.jpg?width=400",
+      "emoji": "🐶",
+      "score": 8
+    },
+    {
+      "id": "gatto",
+      "name": "Gatto di casa",
+      "description": "Ti ignora per ore, poi ti regala le fusa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cat_November_2010-1a.jpg?width=400",
+      "emoji": "🐱",
+      "score": 7
+    },
+    {
+      "id": "coniglio",
+      "name": "Coniglio nano",
+      "description": "Morbido come un cuscino, mangia solo carote e cavi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Conejo_com%C3%BAn_(Oryctolagus_cuniculus),_Tierpark_Hellabrunn,_M%C3%BAnich,_Alemania,_2012-06-17,_DD_01.JPG?width=400",
+      "emoji": "🐰",
+      "score": 5
+    },
+    {
+      "id": "tartaruga",
+      "name": "Tartaruga di terra",
+      "description": "Vivrà più di te, ma non ti chiederà mai di uscire.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Testudo_hermanni_Boettgeri_-_01.jpg?width=400",
+      "emoji": "🐢",
+      "score": 4
+    },
+    {
+      "id": "pappagallino",
+      "name": "Pappagallino ondulato",
+      "description": "Canta alle sei del mattino senza chiedere il permesso.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Melopsittacus_undulatus_-_Vogelpark_Steinen_01.jpg?width=400",
+      "emoji": "🦜",
+      "score": 4
+    },
+    {
+      "id": "pesce-rosso",
+      "name": "Pesce rosso",
+      "description": "Un compagno silenzioso con memoria da tre secondi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Carassius_auratus_auratus_(goldfish)_1.jpg?width=400",
+      "emoji": "🐟",
+      "score": 3
+    },
+    {
+      "id": "criceto",
+      "name": "Criceto",
+      "description": "Corre tutta notte su una ruota senza arrivare da nessuna parte.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peach_the_pet_hamster.jpg?width=400",
+      "emoji": "🐹",
+      "score": 3
+    },
+    {
+      "id": "cavallo",
+      "name": "Cavallo",
+      "description": "Meraviglioso. Un po' meno in un bilocale al terzo piano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Horse_December_2014-1.jpg?width=400",
+      "emoji": "🐴",
+      "score": -3
+    },
+    {
+      "id": "tarantola",
+      "name": "Tarantola",
+      "description": "Elegante e pelosa: sul cuscino non è il massimo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brachypelma_edit.jpg?width=400",
+      "emoji": "🕷️",
+      "score": -4
+    },
+    {
+      "id": "alligatore",
+      "name": "Alligatore",
+      "description": "Cresce, ha fame e ti guarda male dalla vasca.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Alligator_mississippiensis_yawn.jpg?width=400",
+      "emoji": "🐊",
+      "score": -8
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "cane",
+        "gatto",
+        "coniglio"
+      ],
+      "score": 8,
+      "label": "Famiglia allargata",
+      "description": "Cresciuti insieme, i tre si accoccolano sullo stesso divano e la casa diventa un presepe."
+    },
+    {
+      "items": [
+        "tartaruga",
+        "pesce-rosso"
+      ],
+      "score": 4,
+      "label": "Laghetto in giardino",
+      "description": "Tartaruga e pesce rosso convivono nel laghetto e si guardano senza litigare."
+    },
+    {
+      "items": [
+        "coniglio",
+        "tartaruga"
+      ],
+      "score": 4,
+      "label": "Gara leggendaria",
+      "description": "Lepre e tartaruga: la gara della favola si ripete ogni sera in corridoio."
+    },
+    {
+      "items": [
+        "gatto",
+        "pesce-rosso"
+      ],
+      "score": -6,
+      "label": "Sushi a domicilio",
+      "description": "Il gatto guarda l'acquario come un buffet: il pesce rosso non dorme più."
+    },
+    {
+      "items": [
+        "gatto",
+        "pappagallino"
+      ],
+      "score": -5,
+      "label": "Sguardo da cacciatore",
+      "description": "Il gatto fissa il pappagallino dalla mattina: l'uccellino ha il cuore a mille."
+    },
+    {
+      "items": [
+        "alligatore",
+        "cane"
+      ],
+      "score": -7,
+      "label": "Fine del cane",
+      "description": "Il cane scambia l'alligatore per un tronco e va a salutarlo. Non finisce bene."
+    }
+  ]
+}

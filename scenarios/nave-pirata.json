@@ -1,0 +1,158 @@
+{
+  "id": "nave-pirata",
+  "title": "La nave pirata",
+  "shortTitle": "Nave pirata",
+  "emoji": "🏴‍☠️",
+  "description": "I sette mari ti aspettano, il tesoro pure. Cosa serve alla tua ciurma per salpare?",
+  "theme": {
+    "accent": "#2c3e50"
+  },
+  "items": [
+    {
+      "id": "galeone",
+      "name": "Galeone a tre alberi",
+      "description": "Veloce, robusto e abbastanza grande per tutta la ciurma.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Esp%C3%ADritu_Santo_replica.jpg?width=400",
+      "emoji": "⛵",
+      "score": 9
+    },
+    {
+      "id": "cannone",
+      "name": "Cannone di bordo",
+      "description": "Per dire \"buongiorno\" alle navi nemiche.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cannons_from_the_ship_Kronan_01.JPG?width=400",
+      "emoji": "💥",
+      "score": 8
+    },
+    {
+      "id": "mappa",
+      "name": "Mappa del tesoro",
+      "description": "Una X rossa e tanta fiducia nel tuo cartografo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mappa_del_tesoro.png?width=400",
+      "emoji": "🗺️",
+      "score": 7
+    },
+    {
+      "id": "bussola",
+      "name": "Bussola",
+      "description": "Senza di lei sei solo un'imbarcazione smarrita.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Compass_FRG.jpg?width=400",
+      "emoji": "🧭",
+      "score": 6
+    },
+    {
+      "id": "bandiera",
+      "name": "Jolly Roger",
+      "description": "Bandiera nera con teschio: serve per farsi temere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jolly_Roger_pirate_flag_of_Charles_Harris.png?width=400",
+      "emoji": "🏴‍☠️",
+      "score": 5
+    },
+    {
+      "id": "rum",
+      "name": "Barili di rum",
+      "description": "Il carburante della ciurma. E il motivo di mille risse.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rum_Barrels_(3210040173).jpg?width=400",
+      "emoji": "🛢️",
+      "score": 5
+    },
+    {
+      "id": "pappagallo",
+      "name": "Pappagallo",
+      "description": "Ripete tutto, soprattutto i tuoi segreti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red-and-green_macaw_(Ara_chloropterus)_juvenile.JPG?width=400",
+      "emoji": "🦜",
+      "score": 4
+    },
+    {
+      "id": "cannocchiale",
+      "name": "Cannocchiale di ottone",
+      "description": "Per vedere la nave nemica prima che veda te.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Small_folding_telescope_YORCM_DA7311.JPG?width=400",
+      "emoji": "🔭",
+      "score": 4
+    },
+    {
+      "id": "ratto",
+      "name": "Ratto di stiva",
+      "description": "Mangia le scorte e non paga l'ingaggio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brown_rat_brighton.jpg?width=400",
+      "emoji": "🐀",
+      "score": -5
+    },
+    {
+      "id": "papera",
+      "name": "Papera gonfiabile",
+      "description": "Un pirata serio non si presenta con questa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rubber_duck_in_glass_bowl_crop.jpg?width=400",
+      "emoji": "🦆",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "mappa",
+        "bussola"
+      ],
+      "score": 6,
+      "label": "Rotta sicura",
+      "description": "La mappa dice dove, la bussola dice da che parte: il tesoro è tuo."
+    },
+    {
+      "items": [
+        "galeone",
+        "cannone",
+        "bandiera"
+      ],
+      "score": 9,
+      "label": "Terrore dei mari",
+      "description": "Galeone, cannoni e bandiera nera: le navi mercantili si arrendono alla vista."
+    },
+    {
+      "items": [
+        "rum",
+        "pappagallo"
+      ],
+      "score": 3,
+      "label": "Canto di bordo",
+      "description": "Il pappagallo impara le canzoni da taverna e la ciurma canta con lui."
+    },
+    {
+      "items": [
+        "cannocchiale",
+        "bussola"
+      ],
+      "score": -3,
+      "label": "Doppione da navigazione",
+      "description": "Due strumenti per orientarsi: la ciurma passa il tempo a litigare su quale usare."
+    },
+    {
+      "items": [
+        "ratto",
+        "galeone"
+      ],
+      "score": -5,
+      "label": "Stiva rosicchiata",
+      "description": "Il ratto rode le assi e le scorte: il galeone fa acqua e i viveri finiscono."
+    },
+    {
+      "items": [
+        "ratto",
+        "mappa"
+      ],
+      "score": -4,
+      "label": "Mappa mangiata",
+      "description": "Il ratto scambia la mappa per cena: il tesoro si perde in tre bocconi."
+    },
+    {
+      "items": [
+        "papera",
+        "bandiera"
+      ],
+      "score": -3,
+      "label": "Paura zero",
+      "description": "Una papera gialla sotto la Jolly Roger: nessuno ti prende sul serio."
+    }
+  ]
+}

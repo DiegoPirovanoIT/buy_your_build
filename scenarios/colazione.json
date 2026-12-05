@@ -1,0 +1,166 @@
+{
+  "id": "colazione",
+  "title": "La colazione dei campioni",
+  "shortTitle": "Colazione",
+  "emoji": "🥞",
+  "description": "La sveglia ha suonato e il tavolo è vuoto. Che colazione ti serve per affrontare la giornata?",
+  "theme": {
+    "accent": "#f39c12"
+  },
+  "items": [
+    {
+      "id": "pancake",
+      "name": "Pancake",
+      "description": "Soffici, alti e pronti per un fiume di sciroppo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pancakes_on_table_2.jpg?width=400",
+      "emoji": "🥞",
+      "score": 8
+    },
+    {
+      "id": "caffe",
+      "name": "Tazza di caffè",
+      "description": "Senza di lui la mattina non esiste proprio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_small_cup_of_coffee.JPG?width=400",
+      "emoji": "☕",
+      "score": 8
+    },
+    {
+      "id": "cornetto",
+      "name": "Cornetto caldo",
+      "description": "Burroso e sfogliato, lascia briciole ovunque.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Croissants_au_beurre_(18953292873).jpg?width=400",
+      "emoji": "🥐",
+      "score": 7
+    },
+    {
+      "id": "uova-bacon",
+      "name": "Uova e bacon",
+      "description": "Colazione da camionista, pranzo già risolto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eggs_and_bacon.jpg?width=400",
+      "emoji": "🍳",
+      "score": 6
+    },
+    {
+      "id": "spremuta",
+      "name": "Spremuta d'arancia",
+      "description": "Vitamina C da bere prima che il sole sorga del tutto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Orange_juice_1_edit1.jpg?width=400",
+      "emoji": "🍊",
+      "score": 5
+    },
+    {
+      "id": "yogurt",
+      "name": "Yogurt con frutta",
+      "description": "Leggero, fresco e da persone che vanno a correre.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yogurt_fruit_bowl.jpg?width=400",
+      "emoji": "🥣",
+      "score": 4
+    },
+    {
+      "id": "cereali",
+      "name": "Ciotola di cereali",
+      "description": "Croccanti finché non fai l'errore di aspettare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cornflakes_in_bowl.jpg?width=400",
+      "emoji": "🥣",
+      "score": 3
+    },
+    {
+      "id": "miele",
+      "name": "Vasetto di miele",
+      "description": "Dolce, denso e capace di appiccicare qualunque cosa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dipper_stick_and_honey_in_a_jar.jpg?width=400",
+      "emoji": "🍯",
+      "score": 3
+    },
+    {
+      "id": "sardine",
+      "name": "Sardine in scatola",
+      "description": "Il profumo ti sveglia. E poi scappa tutta la casa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sardines_in_olive_oil_%26_tomato_sauce.JPG?width=400",
+      "emoji": "🐟",
+      "score": -6
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli lessi",
+      "description": "Verdi, sani e terrificanti prima delle otto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broccoli_and_cross_section_edit.jpg?width=400",
+      "emoji": "🥦",
+      "score": -5
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "pancake",
+        "miele"
+      ],
+      "score": 6,
+      "label": "Dolcezza assoluta",
+      "description": "Un filo di miele sui pancake caldi li rende lucidi, dorati e irresistibili."
+    },
+    {
+      "items": [
+        "caffe",
+        "cornetto"
+      ],
+      "score": 7,
+      "label": "Colazione al bar",
+      "description": "Il caffè amaro bilancia il cornetto dolce: la coppia perfetta da banco."
+    },
+    {
+      "items": [
+        "yogurt",
+        "cereali"
+      ],
+      "score": 4,
+      "label": "Ciotola da atleta",
+      "description": "Yogurt e cereali: croccante e cremoso insieme, e finisce subito."
+    },
+    {
+      "items": [
+        "uova-bacon",
+        "spremuta"
+      ],
+      "score": 4,
+      "label": "Colazione all'americana",
+      "description": "La spremuta fresca taglia il grasso di uova e bacon e rimette in piedi."
+    },
+    {
+      "items": [
+        "pancake",
+        "cornetto"
+      ],
+      "score": -3,
+      "label": "Doppio impasto",
+      "description": "Pancake e cornetto sono entrambi pasta dolce: il secondo non ci entra più."
+    },
+    {
+      "items": [
+        "sardine",
+        "caffe"
+      ],
+      "score": -7,
+      "label": "Gusto di porto",
+      "description": "Il caffè sa di sardina per tutta la giornata. Nemmeno il dentifricio basta."
+    },
+    {
+      "items": [
+        "sardine",
+        "broccoli"
+      ],
+      "score": -6,
+      "label": "Colazione da denuncia",
+      "description": "Sardine e broccoli insieme: i vicini chiamano il condominio per l'odore."
+    },
+    {
+      "items": [
+        "broccoli",
+        "spremuta"
+      ],
+      "score": -4,
+      "label": "Arancia verde",
+      "description": "Spremuta e broccoli lessi: dolce e di cavolo nello stesso sorso, una tortura."
+    }
+  ]
+}

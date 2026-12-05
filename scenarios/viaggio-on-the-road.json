@@ -1,0 +1,167 @@
+{
+  "id": "viaggio-on-the-road",
+  "title": "Viaggio on the road",
+  "shortTitle": "On the road",
+  "emoji": "🚐",
+  "description": "Mille chilometri di asfalto, nessun piano e pochissimo bagagliaio. Cosa carichi sul furgone?",
+  "theme": {
+    "accent": "#27ae60"
+  },
+  "items": [
+    {
+      "id": "camper",
+      "name": "Camper vintage",
+      "description": "Cucina, letto e fascino anni '70. L'unica pecca: i 60 all'ora.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen_Type_2_camper_van_-_01.jpg?width=400",
+      "emoji": "🚐",
+      "score": 9
+    },
+    {
+      "id": "tanica",
+      "name": "Tanica di benzina",
+      "description": "Il vero compagno di viaggio quando il distributore sparisce.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fuel_can.jpg?width=400",
+      "emoji": "⛽",
+      "score": 7
+    },
+    {
+      "id": "ruota-scorta",
+      "name": "Ruota di scorta",
+      "description": "Quando serve, vale il prezzo del camper.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Spare_Wheel_(49817081232).jpg?width=400",
+      "emoji": "🛞",
+      "score": 6
+    },
+    {
+      "id": "gps",
+      "name": "Navigatore GPS",
+      "description": "Ti porta ovunque. A volte in un campo di grano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Automotive_navigation_system_Navigon_NVG7100-1067.jpg?width=400",
+      "emoji": "🧭",
+      "score": 6
+    },
+    {
+      "id": "frigo",
+      "name": "Frigo portatile",
+      "description": "Birre fresche anche a mezzogiorno nel deserto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Large_cooler_box.jpg?width=400",
+      "emoji": "🧊",
+      "score": 5
+    },
+    {
+      "id": "patatine",
+      "name": "Patatine in sacchetto",
+      "description": "Il carburante emotivo del copilota.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Potato_chips_2.jpg?width=400",
+      "emoji": "🥔",
+      "score": 4
+    },
+    {
+      "id": "occhiali",
+      "name": "Occhiali da sole",
+      "description": "Per sembrare in un film e non strizzare gli occhi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2008-07-27_Sunglasses.jpg?width=400",
+      "emoji": "🕶️",
+      "score": 3
+    },
+    {
+      "id": "cartina",
+      "name": "Cartina stradale",
+      "description": "Quella di carta: perfetta per piegarla male.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/1927_Iowa_primary_road_system_map.jpg?width=400",
+      "emoji": "🗺️",
+      "score": 3
+    },
+    {
+      "id": "autovelox",
+      "name": "Autovelox",
+      "description": "Un flash e dopo due mesi arriva il ricordo a casa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Orange_Italian_Speed_Camera.jpg?width=400",
+      "emoji": "📸",
+      "score": -6
+    },
+    {
+      "id": "ruota-bucata",
+      "name": "Ruota bucata",
+      "description": "Si sgonfia nel posto più isolato possibile.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_flat_tire.jpg?width=400",
+      "emoji": "🫠",
+      "score": -7
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "camper",
+        "tanica"
+      ],
+      "score": 6,
+      "label": "Autonomia infinita",
+      "description": "Il camper beve tantissimo: con la tanica extra arrivi al prossimo paese."
+    },
+    {
+      "items": [
+        "camper",
+        "frigo",
+        "patatine"
+      ],
+      "score": 7,
+      "label": "Pic-nic su ruote",
+      "description": "Camper per la sosta, frigo per le bibite, patatine per il resto: area sosta immediata."
+    },
+    {
+      "items": [
+        "ruota-bucata",
+        "ruota-scorta"
+      ],
+      "score": 4,
+      "label": "Problema risolto",
+      "description": "La ruota di scorta rimedia alla bucata in dieci minuti e ci si fa pure un selfie."
+    },
+    {
+      "items": [
+        "gps",
+        "autovelox"
+      ],
+      "score": 3,
+      "label": "Avviso radar",
+      "description": "Il navigatore segnala l'autovelox e si rallenta in tempo."
+    },
+    {
+      "items": [
+        "gps",
+        "cartina"
+      ],
+      "score": -3,
+      "label": "Due strade diverse",
+      "description": "Navigatore e cartina propongono strade opposte e il copilota litiga con se stesso."
+    },
+    {
+      "items": [
+        "autovelox",
+        "tanica"
+      ],
+      "score": -4,
+      "label": "Piede pesante",
+      "description": "Con il pieno extra ti senti invincibile: acceleri e il flash arriva puntuale."
+    },
+    {
+      "items": [
+        "autovelox",
+        "camper"
+      ],
+      "score": -5,
+      "label": "Multa ambulante",
+      "description": "Anche a 70 all'ora un camper vecchio sfora il limite: la multa viaggia con voi."
+    },
+    {
+      "items": [
+        "occhiali",
+        "patatine"
+      ],
+      "score": -3,
+      "label": "Dita unte",
+      "description": "Patatine nel pomeriggio e occhiali sporchi di sale: non si vede più la strada."
+    }
+  ]
+}

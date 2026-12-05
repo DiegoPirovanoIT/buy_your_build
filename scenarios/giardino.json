@@ -1,0 +1,166 @@
+{
+  "id": "giardino",
+  "title": "Il giardino perfetto",
+  "shortTitle": "Giardino",
+  "emoji": "🌻",
+  "description": "Un prato spoglio e un sacco di buona volontà. Cosa ti serve per il giardino più bello del quartiere?",
+  "theme": {
+    "accent": "#2e7d32"
+  },
+  "items": [
+    {
+      "id": "rose",
+      "name": "Cespugli di rose",
+      "description": "Profumate, eleganti e piene di spine per i curiosi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red-Rose-Sitia-Crete.jpg?width=400",
+      "emoji": "🌹",
+      "score": 8
+    },
+    {
+      "id": "serra",
+      "name": "Serra di vetro",
+      "description": "Primavera tutto l'anno, anche a gennaio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kloostertuin_St-Gregor,_Missiehuis_St-Michael,_Steyl_-_kas_van_glas_%26_staal_2.jpg?width=400",
+      "emoji": "🏡",
+      "score": 8
+    },
+    {
+      "id": "compost",
+      "name": "Compostiera",
+      "description": "Terra scura e fertile fatta con gli scarti di cucina.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Compost_bin_with_compost.jpg?width=400",
+      "emoji": "♻️",
+      "score": 7
+    },
+    {
+      "id": "tosaerba",
+      "name": "Tosaerba",
+      "description": "Rumoroso il sabato mattina, elegante la domenica.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%87im_bi%C3%A7me_makinas%C4%B1.jpg?width=400",
+      "emoji": "🚜",
+      "score": 6
+    },
+    {
+      "id": "annaffiatoio",
+      "name": "Annaffiatoio di metallo",
+      "description": "Dà da bere a tutto, anche a te se non stai attento.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Metal_watering_can.jpg?width=400",
+      "emoji": "🚿",
+      "score": 6
+    },
+    {
+      "id": "tulipani",
+      "name": "Aiuola di tulipani",
+      "description": "Un tappeto di colori che dura due settimane.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_and_white_tulip_at_Myddelton_House,_Enfield,_London.jpg?width=400",
+      "emoji": "🌷",
+      "score": 5
+    },
+    {
+      "id": "sdraio",
+      "name": "Sdraio a righe",
+      "description": "Per guardare il giardino senza dover lavorare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Deckchair_600.jpg?width=400",
+      "emoji": "⛱️",
+      "score": 4
+    },
+    {
+      "id": "gnomo",
+      "name": "Gnomo da giardino",
+      "description": "Kitsch, ma custodisce le aiuole meglio di un cane.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/German_garden_gnome.jpg?width=400",
+      "emoji": "🧙",
+      "score": 2
+    },
+    {
+      "id": "lumache",
+      "name": "Lumache",
+      "description": "Lente, viscide e golose di qualunque foglia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Common_snail.jpg?width=400",
+      "emoji": "🐌",
+      "score": -6
+    },
+    {
+      "id": "talpa",
+      "name": "Talpa",
+      "description": "Scava gallerie e lascia crateri nel prato.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Talpa_europaea_MHNT.jpg?width=400",
+      "emoji": "🐀",
+      "score": -7
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "annaffiatoio",
+        "compost"
+      ],
+      "score": 6,
+      "label": "Terra che beve",
+      "description": "Il compost nutre il terreno e l'annaffiatoio lo mantiene morbido: crescono tutti."
+    },
+    {
+      "items": [
+        "serra",
+        "rose"
+      ],
+      "score": 6,
+      "label": "Rose a gennaio",
+      "description": "In serra le rose fioriscono anche in pieno inverno e fanno invidia ai vicini."
+    },
+    {
+      "items": [
+        "rose",
+        "tulipani"
+      ],
+      "score": 5,
+      "label": "Aiuola da cartolina",
+      "description": "Rose e tulipani fioriscono in stagioni diverse e il giardino non è mai spoglio."
+    },
+    {
+      "items": [
+        "sdraio",
+        "tosaerba"
+      ],
+      "score": 4,
+      "label": "Prato e relax",
+      "description": "Prima si taglia l'erba, poi ci si sdraia: il giardino si gode proprio così."
+    },
+    {
+      "items": [
+        "lumache",
+        "tulipani"
+      ],
+      "score": -6,
+      "label": "Banchetto di petali",
+      "description": "Le lumache adorano i tulipani: una notte e restano solo gli steli."
+    },
+    {
+      "items": [
+        "talpa",
+        "tosaerba"
+      ],
+      "score": -6,
+      "label": "Tosaerba incastrato",
+      "description": "I cumuli della talpa fanno saltare e incastrare il tosaerba a ogni passaggio."
+    },
+    {
+      "items": [
+        "gnomo",
+        "rose"
+      ],
+      "score": -3,
+      "label": "Kitsch tra le rose",
+      "description": "Lo gnomo tra le rose rovina l'eleganza dell'aiuola e fa ridere i giardinieri."
+    },
+    {
+      "items": [
+        "lumache",
+        "serra"
+      ],
+      "score": -4,
+      "label": "Lumache al caldo",
+      "description": "Nella serra calda e umida le lumache si moltiplicano più in fretta delle piantine."
+    }
+  ]
+}

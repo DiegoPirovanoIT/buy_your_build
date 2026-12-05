@@ -113,6 +113,66 @@
       "file": "squadra-di-calcio.json",
       "title": "La squadra di calcio 5 contro 5",
       "emoji": "⚽"
+    },
+    {
+      "id": "ristorante",
+      "file": "ristorante.json",
+      "title": "Apri il tuo ristorante",
+      "emoji": "🍽️"
+    },
+    {
+      "id": "band-musicale",
+      "file": "band-musicale.json",
+      "title": "Forma una band rock",
+      "emoji": "🎸"
+    },
+    {
+      "id": "colazione",
+      "file": "colazione.json",
+      "title": "La colazione dei campioni",
+      "emoji": "🥞"
+    },
+    {
+      "id": "viaggio-on-the-road",
+      "file": "viaggio-on-the-road.json",
+      "title": "Viaggio on the road",
+      "emoji": "🚐"
+    },
+    {
+      "id": "nave-pirata",
+      "file": "nave-pirata.json",
+      "title": "La nave pirata",
+      "emoji": "🏴‍☠️"
+    },
+    {
+      "id": "animale-domestico",
+      "file": "animale-domestico.json",
+      "title": "L'animale domestico ideale",
+      "emoji": "🐶"
+    },
+    {
+      "id": "serata-film",
+      "file": "serata-film.json",
+      "title": "Serata film sul divano",
+      "emoji": "🍿"
+    },
+    {
+      "id": "palestra",
+      "file": "palestra.json",
+      "title": "La palestra in casa",
+      "emoji": "🏋️"
+    },
+    {
+      "id": "cocktail-party",
+      "file": "cocktail-party.json",
+      "title": "Il cocktail party",
+      "emoji": "🍸"
+    },
+    {
+      "id": "giardino",
+      "file": "giardino.json",
+      "title": "Il giardino perfetto",
+      "emoji": "🌻"
     }
   ]
 }
