@@ -16,7 +16,7 @@
 | T5 | Router, Home, Impostazioni | ✅ | task/T5-app-shell | unito a main |
 | T6 | Flusso del round (intro, asta, giudice, risultato) | ✅ | task/T6-T7-game-screens | unito a main |
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
-| T8 | Grafica e animazioni | ⬜ | | può partire: correzioni della revisione Fasi 2–3 pronte su `task/phase2-3-review-fixes` (da unire) |
+| T8 | Grafica e animazioni | 🟡 | task/T8-visuals | in corso |
 | T9 | Audio | 🟡 | task/T9-audio | in corso |
 | T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
 | T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
@@ -51,7 +51,7 @@ Scenari pubblicati: **3 / 50**
 - Correzioni della revisione di Fase 1 e T3b (3 scenari) uniti a main.
 - Browser per gli agenti: Playwright + Chromium headless in `/tmp/byb-pw` (vedi CLAUDE.md). Da qui in poi le schermate sono verificate con screenshot reali.
 - T5 (ossatura, home, impostazioni) e T6+T7 (intro, asta, giudice, risultato, finale) uniti a main: la partita completa è giocabile e pubblicata. 146 test.
-- In corso: revisione delle Fasi 2–3 (code-reviewer) e T9 (audio). T8 (grafica) parte dopo le correzioni della revisione.
+- Revisione Fasi 2–3: parziale (vedi docs/REVIEW_PHASE2-3.md), correzioni unite il 2026-12-05.
 
 ### 2026-12-05 — Alternanza dell'apritore (D16)
 - Su richiesta dell'utente il primo apritore non è più sorteggiato: round dispari → G1, pari → G2, alternanza oggetto per oggetto dentro il round, rivincita da G1. Rimosso `currentOpener` da GameState (ARCHITECTURE §4.4 aggiornato); l'apritore corrente è `round.auction.opener`. La UI non usava il campo.
