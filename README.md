@@ -1,5 +1,7 @@
 # Buy Your Build
 
+_Un gioco di Diego Pirovano._
+
 Gioco web per 2 giocatori sullo stesso dispositivo: scegli uno scenario (un bunker, una pizza, una vacanza…), compra all'asta gli oggetti migliori con un budget limitato (o paga per rifilare quelli peggiori all'avversario) e scopri chi ha costruito la build migliore.
 
 **Gioca subito: https://diegopirovanoit.github.io/buy_your_build/**

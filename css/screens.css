@@ -25,6 +25,11 @@
 .home__badge .icon { width: 1.9rem; height: 1.9rem; }
 .home__title { margin-bottom: var(--sp-3); }
 .home__title > span { display: block; }
+.home__byline {
+  margin: var(--sp-2) auto var(--sp-3);
+  color: var(--text-dim); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.home__byline strong { color: var(--brass); font-weight: 700; }
 .home__tagline { color: var(--text-dim); margin: 0 auto; max-width: 24rem; }
 .home__actions { display: flex; flex-direction: column; gap: var(--sp-3); }
 .home__actions .btn { min-height: 3.5rem; font-size: var(--fs-lg); }
