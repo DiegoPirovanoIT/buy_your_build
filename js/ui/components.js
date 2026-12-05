@@ -5,6 +5,7 @@
 import { emit } from '../events.js';
 import { pop } from '../fx/util.js';
 import { setStageAccent } from '../fx/transitions.js';
+import { icon } from './icons.js';
 
 /** Tiny DOM helper: el('div', { class: 'x', 'aria-label': 'y' }, child, 'text', ...). */
 export function el(tag, attrs = {}, ...children) {
@@ -42,16 +43,17 @@ export function createButton(label, { onClick, kind = 'primary', block = false, 
 }
 
 /**
- * Item image with emoji fallback. item = { image?, emoji, name }.
- * Returns a wrapper (.item-media) that always contains the emoji (.item-emoji) as the bottom layer; the <img> is
- * stacked above it and fades in only once it has loaded. So the emoji is what you see while the image is loading,
- * never loads, or fails (a pending or blocked request fires no `error` event, which used to leave an empty box).
+ * Item image with a generic fallback. item = { image?, name } (the item emoji of the scenario is not drawn).
+ * Returns a wrapper (.item-media) that always contains the fallback (.item-fallback: hatched label + tag icon) as the
+ * bottom layer; the <img> is stacked above it and fades in only once it has loaded. So the label is what you see while
+ * the image is loading, never loads, or fails (a pending or blocked request fires no `error` event, which used to
+ * leave an empty box).
  * On error the <img> is removed.
  * @returns {HTMLElement}
  */
 export function createItemImage(item) {
-  const emoji = el('span', { class: 'item-emoji', role: 'img', 'aria-label': item.name || '' }, item.emoji || '❓');
-  const wrapper = el('span', { class: 'item-media' }, emoji);
+  const fallback = el('span', { class: 'item-fallback', role: 'img', 'aria-label': item.name || '' }, icon('tag'));
+  const wrapper = el('span', { class: 'item-media' }, fallback);
   if (!item.image) return wrapper;
   const img = el('img', {
     class: 'item-img', src: item.image, alt: '', 'aria-hidden': 'true',
@@ -174,8 +176,8 @@ export function createOfferStepper(options) {
     'aria-label': "Importo dell'offerta in euro",
   });
   const field = el('div', { class: 'offer__field' }, input, el('span', { class: 'offer__unit', 'aria-hidden': 'true' }, '€'));
-  const minus = createButton('−', { icon: true, kind: 'secondary', ariaLabel: 'Meno' });
-  const plus = createButton('+', { icon: true, kind: 'secondary', ariaLabel: 'Più' });
+  const minus = createButton(icon('minus'), { icon: true, kind: 'secondary', ariaLabel: 'Meno' });
+  const plus = createButton(icon('plus'), { icon: true, kind: 'secondary', ariaLabel: 'Più' });
   minus.classList.add('offer__step');
   plus.classList.add('offer__step');
   const offerBtn = createButton('Offri', { kind: player.id, onClick: () => { commit(); const o = root.getOffer(); if (o && onOffer) onOffer(o); } });
@@ -278,8 +280,8 @@ export function createOfferStepper(options) {
     root.classList.toggle('offer--blocked', blocked);
     root.dataset.mode = blocked ? 'none' : value > 0 ? 'take' : value < 0 ? 'give' : 'free';
     summary.textContent = blocked ? 'Nessuna offerta possibile' : describeOffer(value, player.name, other.name);
-    endLeft.textContent = give ? `◄ Lo do a ${other.name}` : '';
-    endRight.textContent = take ? 'Lo prendo ►' : '';
+    endLeft.replaceChildren(...(give ? [icon('arrow-left'), `Lo do a ${other.name}`] : []));
+    endRight.replaceChildren(...(take ? ['Lo prendo', icon('arrow-right')] : []));
     minus.disabled = blocked || nearestLegalFrom(value, -1) === null;
     plus.disabled = blocked || nearestLegalFrom(value, 1) === null;
     offerBtn.disabled = blocked;
@@ -320,7 +322,7 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tab
  */
 export function createModal({ title, content, onClose, mount = false } = {}) {
   const titleId = `modal-title-${Math.random().toString(36).slice(2, 8)}`;
-  const closeBtn = createButton('✕', { kind: 'secondary', icon: true, ariaLabel: 'Chiudi' });
+  const closeBtn = createButton(icon('x'), { kind: 'secondary', icon: true, ariaLabel: 'Chiudi' });
   const box = el('div', { class: 'modal__box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': titleId },
     el('div', { class: 'modal__head' }, el('h2', { id: titleId }, title || ''), closeBtn),
     el('div', { class: 'modal__body' }, content));
@@ -457,8 +459,8 @@ export function createStepper({ label, value, min = 0, max = 100, unit, hint, on
   const input = el('input', { class: 'input stepper__input', type: 'number', inputmode: 'numeric', id, step: 1 });
   input.value = String(value);
   const read = () => (input.value.trim() === '' ? NaN : Number(input.value));
-  const minus = createButton('−', { icon: true, kind: 'secondary', ariaLabel: `${label}: meno` });
-  const plus = createButton('+', { icon: true, kind: 'secondary', ariaLabel: `${label}: più` });
+  const minus = createButton(icon('minus'), { icon: true, kind: 'secondary', ariaLabel: `${label}: meno` });
+  const plus = createButton(icon('plus'), { icon: true, kind: 'secondary', ariaLabel: `${label}: più` });
   const sync = () => {
     const v = read();
     minus.disabled = Number.isFinite(v) && v <= min;
@@ -569,7 +571,7 @@ export function scenarioAccent(scenario) {
 export function applyScenarioTheme(container, scenario) {
   const accent = scenarioAccent(scenario);
   container.style.setProperty('--accent', accent);
-  container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#12081f' : '#ffffff');
+  container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#1d140c' : '#ffffff');
   setStageAccent(accent); // tint the background lights
 }
 
@@ -612,7 +614,7 @@ export function confirmLeave(ctx) {
 }
 
 export function createLeaveButton(ctx, { label = 'Esci' } = {}) {
-  const btn = createButton(`✕ ${label}`, {
+  const btn = createButton([icon('x'), label], {
     kind: 'secondary',
     ariaLabel: 'Abbandona la partita',
     onClick: () => confirmLeave(ctx),

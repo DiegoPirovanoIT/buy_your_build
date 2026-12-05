@@ -2,6 +2,7 @@
 import { el, createButton, createGameBar, applyScenarioTheme, playerNames } from './components.js';
 import { startRound, isGameOver } from '../engine/game.js';
 import { loadScenario } from '../scenarios.js';
+import { icon } from './icons.js';
 
 export default { mount, unmount };
 
@@ -61,14 +62,13 @@ export function mount(root, params, ctx) {
       createGameBar(ctx, { title: 'Buy Your Build', meta: `Round ${current.roundIndex + 1} di ${total}` }),
       el('div', { class: 'intro__body' },
         el('p', { class: 'intro__round' }, `Round ${current.roundIndex + 1} di ${total}`),
-        el('p', { class: 'intro__emoji', 'aria-hidden': 'true' }, scenario.emoji),
         el('h1', { class: 'intro__title' }, scenario.title),
         el('p', { class: 'intro__desc' }, scenario.description),
         el('dl', { class: 'summary intro__facts' },
           el('dt', {}, 'Budget'), el('dd', {}, `${current.settings.budget} € a testa`),
           el('dt', {}, 'Oggetti'), el('dd', {}, `${scenario.items.length} all'asta`),
           el('dt', {}, 'Apre per primo'), el('dd', { class: `intro__opener intro__opener--${opener}` }, names[opener]))),
-      createButton('Inizia asta', {
+      createButton([icon('gavel'), 'Inizia asta'], {
         block: true,
         // Anti double-tap: with the scenario already cached the intro appears instantly under the finger that tapped
         // "Rivincita" / "Prossimo round", so a quick second tap must not skip it.

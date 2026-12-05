@@ -66,7 +66,7 @@ function run(root, screen, scenario, ctx) {
   const lock = () => { lockUntil = performance.now() + TAP_LOCK_MS; };
   const locked = () => performance.now() < lockUntil;
 
-  const bar = createGameBar(ctx, { title: `${scenario.shortTitle} ${scenario.emoji}`, meta: '' });
+  const bar = createGameBar(ctx, { title: scenario.shortTitle, meta: '' });
   const itemSlot = el('div', { class: 'auction__item' });
   const status = el('p', { class: 'auction__current', 'aria-live': 'polite' });
   const actionSlot = el('div', { class: 'auction__action' });

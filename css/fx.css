@@ -1,30 +1,23 @@
-/* Visual direction and animations (task T8, GAME_DESIGN §8.7): game show / auction house.
+/* Studio set and animations (tasks T8 and visual redesign, GAME_DESIGN 8.7).
    Rules: only transform and opacity are animated; every effect has a reduced-motion fallback (end of the file).
-   Per-scenario color: --accent on #app (screens) and --stage-accent on <html> (background lights). */
+   Per-scenario color: --accent on #app (screens) and --stage-accent on <html> (the valance at the top of the set). */
 
-/* ---------- Stage lights (fixed background, composited once) ---------- */
+/* ---------- The set: baize walls with curtain folds, a valance with a row of bulbs (static, painted once) ---------- */
 .stage {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
   background:
-    radial-gradient(90% 60% at 50% -8%, color-mix(in srgb, var(--stage-accent, var(--accent)) 30%, var(--bg-glow)), transparent 70%),
-    radial-gradient(120% 50% at 50% 115%, color-mix(in srgb, var(--stage-accent, var(--accent)) 14%, var(--bg)), transparent 70%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.38), transparent 32%),
+    repeating-linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.17) 26px, transparent 52px, rgba(255, 255, 255, 0.025) 78px, transparent 104px),
     var(--bg);
 }
-.stage::after { /* vignette */
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.5));
+.stage::before { /* valance */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px;
+  background: var(--stage-accent, var(--brass)); border-bottom: 3px solid var(--edge);
 }
-.stage__beam {
-  position: absolute; top: -6%; left: 50%; width: 46vmax; height: 90vmax; margin-left: -23vmax;
-  transform-origin: 50% 0; will-change: transform;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--stage-accent, var(--accent)) 40%, transparent), transparent 75%);
-  clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
-  opacity: 0.32;
+.stage::after { /* bulbs under the valance */
+  content: ""; position: absolute; top: 17px; left: 0; right: 0; height: 12px;
+  background: radial-gradient(circle at 50% 50%, #ffe7a3 0 2.5px, rgba(255, 231, 163, 0.25) 3px 4.5px, transparent 5px) 0 0 / 22px 12px repeat-x;
 }
-.stage__beam--l { transform: rotate(-26deg); animation: beam-l 9s ease-in-out infinite alternate; }
-.stage__beam--r { transform: rotate(26deg); animation: beam-r 11s ease-in-out infinite alternate; }
-@keyframes beam-l { to { transform: rotate(-16deg); } }
-@keyframes beam-r { to { transform: rotate(17deg); } }
 
 /* ---------- Screen transitions ---------- */
 .screen { animation: screen-in 340ms var(--ease) backwards; }
@@ -37,162 +30,137 @@ body[data-screen="home"][data-from="settings"] .screen { animation-name: screen-
 @keyframes pop-in { 0% { opacity: 0; transform: scale(0.4); } 100% { opacity: 1; transform: scale(1); } }
 @keyframes fade-in { from { opacity: 0; } }
 
-/* ---------- Marquee bulbs (auction sign) ---------- */
-.marquee { position: relative; }
-.marquee::before, .marquee::after {
+/* ---------- Marquee bulbs: a ring of lamps around a sign, two sets that blink in turns ---------- */
+.marquee, .home__title { position: relative; }
+.marquee::before, .marquee::after, .home__title::before, .home__title::after {
   content: ""; position: absolute; inset: -7px; padding: 7px; pointer-events: none;
-  border-radius: calc(var(--radius-lg) + 7px);
-  background: radial-gradient(circle, var(--gold) 0 2.2px, transparent 3px) 0 0 / 16px 16px;
+  border-radius: calc(var(--radius) + 7px);
+  background: radial-gradient(circle, var(--brass) 0 2.2px, transparent 3px) 0 0 / 16px 16px;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-.marquee::after { background-position: 8px 8px; opacity: 0.25; }
-.marquee::before { animation: bulbs 1.3s steps(1, end) infinite; }
-.marquee::after { animation: bulbs 1.3s steps(1, end) -0.65s infinite; }
+.marquee::after, .home__title::after { background-position: 8px 8px; opacity: 0.25; }
+.marquee::before, .home__title::before { animation: bulbs 1.3s steps(1, end) infinite; }
+.marquee::after, .home__title::after { animation: bulbs 1.3s steps(1, end) -0.65s infinite; }
 @keyframes bulbs { 0% { opacity: 1; } 50% { opacity: 0.2; } }
 .item-card { overflow: visible; margin: 7px; }
 
-/* ---------- Typography: loud, game-show ---------- */
-.home__title, .intro__title, .result__winner, .final__title, .judge__title {
-  font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+/* ---------- Typography ---------- */
+/* The sign above the door: brass slab letters on a black board, set in two lines. */
+.home__title {
+  margin: 7px 7px var(--sp-4); padding: 2.1rem var(--sp-3) var(--sp-4);
+  background: #07120f; border: 3px solid var(--edge); border-radius: var(--radius);
+  box-shadow: inset 0 0 0 2px #1f4a41, var(--shadow-lg);
+  color: var(--brass); line-height: 0.95; text-transform: uppercase; text-shadow: 0 3px 0 var(--brass-deep);
 }
-.home__title { font-size: clamp(2rem, 11vw, 3.2rem); line-height: 1; color: var(--gold); text-shadow: 0 3px 0 var(--gold-deep), 0 0 28px color-mix(in srgb, var(--gold) 45%, transparent); }
-.game-bar__title { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 900; font-size: var(--fs-sm); }
+.home__title > span:first-child { font-size: clamp(1.15rem, 6.5vw, 1.7rem); letter-spacing: 0.22em; margin-bottom: 0.2em; }
+.home__title > span:last-child { font-size: clamp(2.9rem, 17vw, 4.8rem); letter-spacing: 0.02em; }
+.intro__title, .result__winner, .final__title, .judge__title { text-transform: none; }
+.intro__title { text-shadow: none; }
+.game-bar__title { font-size: var(--fs-md); }
 /* Narrow phones (360 px): the scenario title must not be cut in the middle of a word, so the status goes to its own row. */
 @media (max-width: 420px) {
   .game-bar { grid-template-columns: auto 1fr; }
-  .game-bar__title { overflow-wrap: break-word; letter-spacing: 0.03em; }
+  .game-bar__title { overflow-wrap: break-word; font-size: var(--fs-sm); }
   .game-bar__meta { grid-column: 1 / -1; text-align: center; }
   .game-bar__meta:empty { display: none; }
 }
-.panel__title { font-weight: 900; }
-.item-card__name { letter-spacing: 0.01em; }
 
 /* ---------- Home ---------- */
-.home__emoji { display: inline-block; transform-origin: 75% 85%; animation: swing 2.6s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5)); }
-@keyframes swing { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
 .home__hero > * { animation: rise-in 520ms var(--ease) backwards; }
 .home__hero > :nth-child(2) { animation-delay: 90ms; }
 .home__hero > :nth-child(3) { animation-delay: 180ms; }
-.home__actions .btn:first-child { animation: cta 2.2s ease-in-out 1.2s infinite; }
-@keyframes cta { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
 
 /* ---------- Intro ---------- */
 .intro__body > * { animation: rise-in 520ms var(--ease) backwards; }
-.intro__body > :nth-child(1) { animation-delay: 80ms; }
-.intro__body > :nth-child(2) { animation: pop-in 640ms var(--ease-back) 180ms backwards; }
-.intro__body > :nth-child(3) { animation-delay: 340ms; }
-.intro__body > :nth-child(4) { animation-delay: 440ms; }
-.intro__body > :nth-child(5) { animation-delay: 540ms; }
-.intro__emoji { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 80%, transparent)); }
-.intro__title { color: color-mix(in srgb, var(--accent) 65%, #fff); }
-.screen--intro > .btn:last-child { animation: cta 2.2s ease-in-out 1.8s infinite; }
+.intro__body > :nth-child(2) { animation-delay: 120ms; }
+.intro__body > :nth-child(3) { animation-delay: 220ms; }
+.intro__body > :nth-child(4) { animation-delay: 320ms; }
+.intro__body > :nth-child(1) { animation: none; }
 
 /* ---------- Auction ---------- */
 .player-panel { position: relative; }
-.player-panel__money {
-  padding: 0 0.45em; border-radius: 0.4em; background: #090a14;
-  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
-  text-shadow: 0 0 10px color-mix(in srgb, var(--gold) 55%, transparent); font-variant-numeric: tabular-nums;
+.player-panel.is-turn .player-panel__turn::before { /* the "on air" lamp */
+  content: ""; display: inline-block; width: 0.6em; height: 0.6em; margin-right: 0.45em; border-radius: 50%;
+  background: var(--pc); animation: bulbs 1s steps(1, end) infinite;
 }
-.player-panel.is-turn::after { /* the turn "light": a ring that breathes outwards */
-  content: ""; position: absolute; inset: -6px; pointer-events: none; border: 2px solid var(--pc);
-  border-radius: calc(var(--radius) + 6px); animation: ring 1.6s ease-out infinite;
-}
-@keyframes ring { 0% { opacity: 0.85; transform: scale(0.985); } 100% { opacity: 0; transform: scale(1.06); } }
 .offer { transition: border-color var(--dur); }
 .offer__summary::before {
-  display: block; font-size: 0.62em; font-weight: 900; letter-spacing: 0.12em; color: var(--text-dim);
+  display: block; font-family: var(--font-display); font-size: 0.62em; font-weight: 400; letter-spacing: 0.08em; color: var(--text-dim);
 }
-.offer[data-mode="take"] .offer__summary { color: var(--gold); }
-.offer[data-mode="take"] .offer__summary::before { content: "LO PRENDO"; color: var(--gold); }
+.offer[data-mode="take"] .offer__summary { color: var(--brass); }
+.offer[data-mode="take"] .offer__summary::before { content: "Lo prendo"; color: var(--brass); }
 .offer[data-mode="give"] .offer__summary { color: var(--neg); }
-.offer[data-mode="give"] .offer__summary::before { content: "LO DO ALL'ALTRO"; color: var(--neg); }
-.offer[data-mode="free"] .offer__summary::before { content: "GRATIS"; }
-.offer[data-mode="take"] .offer__input { color: var(--gold); border-color: var(--gold); }
+.offer[data-mode="give"] .offer__summary::before { content: "Lo do all'altro"; color: var(--neg); }
+.offer[data-mode="free"] .offer__summary::before { content: "Gratis"; }
+.offer[data-mode="take"] .offer__input { color: var(--brass); border-color: var(--brass); }
 .offer[data-mode="give"] .offer__input { color: var(--neg); border-color: var(--neg); }
-.auction__result { animation: rise-in 420ms var(--ease) 240ms backwards; box-shadow: 0 0 24px color-mix(in srgb, var(--gold) 25%, transparent); }
+.auction__result { animation: rise-in 420ms var(--ease) 240ms backwards; }
 .thumb { transition: transform var(--dur-fast) var(--ease); }
 .thumb:active { transform: scale(0.92); }
 
 .fx-fly { position: fixed; z-index: 85; margin: 0; pointer-events: none; overflow: hidden; transform-origin: 0 0; will-change: transform;
-  border-radius: var(--radius); box-shadow: 0 0 0 3px var(--gold), 0 10px 26px rgba(0, 0, 0, 0.55); }
-.fx-fly--gift { box-shadow: 0 0 0 3px var(--neg), 0 0 26px var(--neg); }
-.fx-gavel { position: fixed; inset: 0; z-index: 85; display: grid; place-content: center; justify-items: center; gap: var(--sp-2); pointer-events: none; }
-.fx-gavel__hammer { display: block; font-size: 5.5rem; line-height: 1; transform-origin: 80% 90%; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6)); }
-.fx-gavel__text {
-  display: block; font-family: var(--font-display); font-weight: 900; font-size: var(--fs-2xl); text-transform: uppercase;
-  color: var(--gold); text-shadow: 0 3px 0 var(--gold-deep), 0 0 30px rgba(0, 0, 0, 0.8);
+  border-radius: var(--radius-sm); border: 2px solid var(--paper); box-shadow: 0 6px 0 var(--edge); }
+.fx-fly--gift { border-color: var(--neg); }
+.fx-gavel { position: fixed; inset: 0; z-index: 85; display: grid; place-content: center; justify-items: center; gap: var(--sp-3); pointer-events: none; }
+.fx-gavel__hammer {
+  display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; transform-origin: 80% 90%;
+  background: var(--brass); color: var(--ink); border: 4px solid var(--edge); box-shadow: 0 6px 0 var(--edge);
 }
-.fx-float { position: absolute; top: 0.3rem; right: 0.6rem; z-index: 2; pointer-events: none; font-weight: 900; color: var(--neg);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+.fx-gavel__hammer .icon { width: 3.4rem; height: 3.4rem; }
+.fx-gavel__text {
+  display: block; padding: 0.15em 0.6em; font-family: var(--font-display); font-size: var(--fs-xl);
+  color: var(--brass); background: #07120f; border: 3px solid var(--edge); border-radius: var(--radius); box-shadow: 0 5px 0 var(--edge);
+}
+.fx-float { position: absolute; top: 0.3rem; right: 0.6rem; z-index: 2; pointer-events: none; font-family: var(--font-display); color: var(--on-pc, var(--ink)); }
 
 /* ---------- Judge ---------- */
-.build { position: relative; transition: opacity var(--dur), box-shadow var(--dur), border-color var(--dur); }
-.build__item { padding-left: 3px; border-left: 3px solid transparent; border-radius: 2px; transition: background var(--dur), border-color var(--dur); }
-.build__item.is-lit--p1 { border-left-color: var(--p1); background: color-mix(in srgb, var(--p1) 20%, transparent); }
-.build__item.is-lit--p2 { border-left-color: var(--p2); background: color-mix(in srgb, var(--p2) 20%, transparent); }
-.build.is-winner::after {
-  content: "\1F451"; position: absolute; top: -1.35rem; right: 0.3rem; font-size: 1.9rem; line-height: 1;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); animation: crown 640ms var(--ease-back) 1.1s backwards;
+.build { position: relative; transition: opacity var(--dur), box-shadow var(--dur); }
+.build__item { padding-left: 3px; border-left: 4px solid transparent; transition: background var(--dur), border-color var(--dur); }
+.build__item.is-lit--p1 { border-left-color: var(--p1); background: color-mix(in srgb, var(--p1) 16%, transparent); }
+.build__item.is-lit--p2 { border-left-color: var(--p2); background: color-mix(in srgb, var(--p2) 16%, transparent); }
+.build.is-winner::after { /* the crown sits on the winning ticket */
+  content: ""; position: absolute; top: -2.1rem; right: 0.4rem; width: 2.1rem; height: 2.1rem;
+  background: var(--brass); -webkit-mask: var(--icon-crown) center / contain no-repeat; mask: var(--icon-crown) center / contain no-repeat;
+  animation: crown 640ms var(--ease-back) 1.1s backwards;
 }
 @keyframes crown { from { opacity: 0; transform: translateY(-1.6rem) rotate(-25deg) scale(0.6); } }
 .judge__verdict { animation: pop-in 520ms var(--ease-back) 200ms backwards; }
-.judge__builds { padding-top: var(--sp-3); }
+.judge__builds { padding-top: var(--sp-4); }
 
 .fx-suspense {
   position: fixed; inset: 0; z-index: 80; display: grid; place-content: center; justify-items: center; gap: var(--sp-3);
-  text-align: center; cursor: pointer; background: rgba(4, 5, 12, 0.88); overflow: hidden;
-}
-.fx-suspense__beam {
-  position: absolute; top: -10%; left: 50%; width: 80vmax; height: 120vmax; margin-left: -40vmax; transform-origin: 50% 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 38%, transparent), transparent 70%);
-  clip-path: polygon(45% 0, 55% 0, 78% 100%, 22% 100%); opacity: 0.8;
+  text-align: center; cursor: pointer; background: rgba(3, 12, 10, 0.93); overflow: hidden;
 }
 .fx-suspense__text, .fx-suspense__dots, .fx-suspense__skip { position: relative; margin: 0; }
-.fx-suspense__text { font-family: var(--font-display); font-weight: 900; font-size: var(--fs-xl); text-transform: uppercase; color: var(--gold); text-shadow: 0 3px 0 var(--gold-deep); padding: 0 var(--sp-4); animation: throb 0.5s ease-in-out infinite alternate; }
-.fx-suspense__dots { letter-spacing: 0.4em; font-size: var(--fs-lg); color: var(--text); }
+.fx-suspense__text {
+  font-family: var(--font-display); font-size: var(--fs-xl); color: var(--brass); padding: 0.4em 0.7em; margin: 0 var(--sp-4);
+  background: #07120f; border: 3px solid var(--edge); border-radius: var(--radius); box-shadow: inset 0 0 0 2px #1f4a41, 0 6px 0 var(--edge);
+  animation: throb 0.5s ease-in-out infinite alternate;
+}
+.fx-suspense__dots { width: 5.25rem; height: 1rem; background: radial-gradient(circle, var(--brass) 0 5px, transparent 6px) 0 0 / 1.75rem 1rem repeat-x; animation: bulbs 0.7s steps(1, end) infinite; }
 .fx-suspense__skip { font-size: var(--fs-sm); color: var(--text-dim); }
-@keyframes throb { to { transform: scale(1.06); } }
+@keyframes throb { to { transform: scale(1.05); } }
 
 /* ---------- Round result ---------- */
-.result__hero, .final__hero { position: relative; isolation: isolate; }
-.result__hero::before {
-  content: ""; position: absolute; z-index: -1; left: 50%; top: -0.5rem; width: 20rem; height: 20rem; margin-left: -10rem;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 26%, transparent), transparent);
-  animation: fade-in 900ms ease-out 200ms backwards;
-}
-.result__trophy { display: inline-block; animation: trophy 760ms var(--ease-back) 150ms backwards; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)); }
+.result__trophy { animation: trophy 760ms var(--ease-back) 150ms backwards; }
 @keyframes trophy { 0% { opacity: 0; transform: translateY(-3rem) scale(0.3) rotate(-20deg); } 100% { opacity: 1; transform: none; } }
 .result__winner { animation: rise-in 520ms var(--ease) 350ms backwards; }
 .result__score-row > * { animation: rise-in 480ms var(--ease) 450ms backwards; }
 .result__score-row > :nth-child(2) { animation-delay: 560ms; }
-.result__score.is-winner { box-shadow: 0 0 0 2px var(--gold), 0 0 22px color-mix(in srgb, var(--gold) 40%, transparent); }
 
 /* ---------- Final ---------- */
-.final__hero { --hc: var(--gold); padding: var(--sp-5) var(--sp-3); margin: 7px; }
-.final__hero--p1 { --hc: var(--p1); }
-.final__hero--p2 { --hc: var(--p2); }
-.final__hero::before { /* spotlight cone on the winner */
-  content: ""; position: absolute; z-index: -1; inset: -2.5rem -1rem -1rem; pointer-events: none;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--hc) 42%, transparent), transparent 85%);
-  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%); transition: opacity 800ms var(--ease);
-}
-.final__title { text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 0 26px color-mix(in srgb, var(--hc) 55%, transparent); font-size: clamp(1.5rem, 8vw, 2.2rem); }
-.final__trophy { display: inline-block; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5)); }
+.final__hero { padding: var(--sp-5) var(--sp-3); margin: 7px; }
 .final__suspense { display: none; }
-.final__card.is-winner { box-shadow: 0 0 0 3px var(--gold), 0 0 28px color-mix(in srgb, var(--gold) 45%, transparent); }
 
 /* Staged reveal: the classes are driven by js/fx/finale.js. Without them everything is simply visible. */
 .is-staging .final__suspense {
   position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; margin: 0; text-align: center; pointer-events: none;
-  font-family: var(--font-display); font-weight: 900; font-size: var(--fs-xl); text-transform: uppercase; color: var(--gold);
-  text-shadow: 0 3px 0 var(--gold-deep); transition: opacity 300ms; animation: throb 0.5s ease-in-out infinite alternate;
+  font-family: var(--font-display); font-size: var(--fs-xl); color: var(--brass);
+  transition: opacity 300ms; animation: throb 0.5s ease-in-out infinite alternate;
 }
 .is-staging:is(.stage-1, .stage-2, .stage-3) .final__suspense { opacity: 0; animation: none; }
-.is-staging .final__hero::before { opacity: 0.25; }
-.is-staging:is(.stage-1, .stage-2, .stage-3) .final__hero::before { opacity: 1; }
 .is-staging [data-stage] {
   opacity: 0; transform: translateY(18px) scale(0.92); pointer-events: none;
   transition: opacity 500ms var(--ease), transform 650ms var(--ease-back);
@@ -227,8 +195,5 @@ body[data-screen="home"][data-from="settings"] .screen { animation-name: screen-
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .screen { animation: fade-in 200ms ease-out backwards !important; }
   .modal, .modal__box { animation: fade-in 150ms ease-out backwards !important; }
-  .stage__beam--l { transform: rotate(-22deg); }
-  .stage__beam--r { transform: rotate(22deg); }
-  .player-panel.is-turn::after { opacity: 0.7; }
-  .marquee::after { opacity: 0; }
+  .marquee::after, .home__title::after { opacity: 0; }
 }

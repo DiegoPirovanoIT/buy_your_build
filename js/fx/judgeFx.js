@@ -23,7 +23,7 @@ export function playSuspense({ ms = SUSPENSE_MS, label = 'E il giudice sceglie�
     const node = make('div', 'fx-suspense');
     node.setAttribute('role', 'status');
     node.append(make('span', 'fx-suspense__beam'), make('p', 'fx-suspense__text', label),
-      make('p', 'fx-suspense__dots', '● ● ●'), make('p', 'fx-suspense__skip', 'Tocca per saltare'));
+      make('p', 'fx-suspense__dots'), make('p', 'fx-suspense__skip', 'Tocca per saltare'));
     document.body.append(node);
     animate(node, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 });
     let done = false;

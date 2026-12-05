@@ -106,7 +106,6 @@ export function mount(root, params, ctx) {
     });
     const li = el('li', { class: 'scenario' },
       el('label', { class: 'scenario__label' }, input,
-        el('span', { class: 'scenario__emoji', 'aria-hidden': 'true' }, s.emoji || '🎲'),
         el('span', { class: 'scenario__title' }, s.title)));
     return { s, input, li, text: normalize(s.title) };
   });

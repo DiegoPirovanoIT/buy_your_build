@@ -237,7 +237,13 @@ Vincitore del round, punteggi (in modalità auto), parziale dei round vinti. "Pr
 - Si rispetta `prefers-reduced-motion`.
 
 ### 8.7 Grafica e animazioni (direzione artistica)
-- **Stile**: game show televisivo e casa d'aste. Sfondo scuro con luci da palco, colori accesi per i due giocatori (es. G1 corallo, G2 turchese), accento oro per soldi e vittorie. Tipografia grande e "da quiz", leggibile da due persone sedute davanti allo stesso schermo.
+- **Stile**: uno studio televisivo vestito da casa d'aste (ridisegno del 2026-12-05, D18). Poche scelte, ripetute con coerenza; niente gradienti decorativi, niente aloni, niente emoji.
+  - **Palette** (token in `css/tokens.css`): *panno verde* per sfondo e superfici (`--bg #0d302b`, `--surface #14403a`), *carta avorio* per cartellini e finestre (`--paper #f2e7c9`, testo `--ink #1d140c`), *ottone* per soldi, lampadine e vincitori (`--brass #f2b83c`), *vermiglio* per il Giocatore 1 (`#ff6a3d`) e *azzurro polvere* per il Giocatore 2 (`#7cc7f4`). L'accento dello scenario (`theme.accent`) tinge la fascia in alto dello studio, i pulsanti principali e la fascetta del round. Sulle superfici di carta i token vengono ridefiniti (testo scuro, colori giocatore più scuri) per mantenere il contrasto AA.
+  - **Tipografia** (self-hosted in `assets/fonts/`, licenza SIL OFL, sottoinsieme latino): *Alfa Slab One* per titoli, pulsanti, nomi e cifre (display, solo peso 400: niente grassetto sintetico) e *Atkinson Hyperlegible* 400/700 per il testo. Massimo due famiglie.
+  - **Forme**: spigoli quasi vivi (3-10 px), contorni netti da 2 px color `--edge`, ombre piene senza sfocatura (`0 4px 0`), pulsanti "a tasto" che si abbassano quando premuti. Nessuna card arrotondata generica: i cartellini dei lotti sono avorio con linea di strappo tratteggiata, i pannelli giocatore sono "pedane" con targhetta colorata, i soldi e i punteggi sono cifre ambra su tabellone nero incassato.
+  - **Dettagli di scena**: fascia ("mantovana") con filo di lampadine in alto, pieghe di sipario sullo sfondo, cornice di lampadine intorno al titolo e al lotto all'asta, lampada "in onda" sul giocatore di turno.
+  - **Icone**: Lucide (ISC), solo quelle usate, copiate in `js/ui/icons.js` (inline SVG, tratto 2 px, `currentColor`) e, per le poche usate da CSS, come maschere in `css/icons.css`. Nessuna emoji nell'interfaccia.
+  - **Emoji degli scenari** (`emoji` dello scenario e degli oggetti): restano nei dati ma l'interfaccia non le disegna. Il fallback di un oggetto senza immagine è un cartellino tratteggiato con l'icona "etichetta", tinto con l'accento dello scenario.
 - **Ogni scenario** ha il suo colore o la sua sfumatura d'accento: un campo opzionale `theme.accent` nel JSON, altrimenti un colore derivato dall'id.
 - **Animazioni** (solo CSS/Web Animations API, niente librerie):
   - transizioni tra schermate (slide o fade);

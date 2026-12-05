@@ -1,5 +1,6 @@
 // Home screen (GAME_DESIGN §8.1): title, "Nuova partita", "Impostazioni", summary of the active settings.
 import { el, createButton } from './components.js';
+import { icon } from './icons.js';
 import { createGame } from '../engine/game.js';
 import { createRng } from '../engine/rng.js';
 import { effectiveScenarioIds, selectedCount, validate } from '../settings.js';
@@ -46,11 +47,11 @@ export function mount(root, params, ctx) {
     }
   };
 
-  const newGame = createButton('Nuova partita', { block: true, onClick: startGame });
+  const newGame = createButton([icon('play'), 'Nuova partita'], { block: true, onClick: startGame });
   const blocked = knownIds.length === 0;
   newGame.disabled = blocked;
 
-  const settingsBtn = createButton('Impostazioni', { kind: 'secondary', block: true, onClick: () => router.showScreen('settings') });
+  const settingsBtn = createButton([icon('settings'), 'Impostazioni'], { kind: 'secondary', block: true, onClick: () => router.showScreen('settings') });
 
   const summary = el('dl', { class: 'summary' },
     summaryRows(settings, knownIds.length).flatMap(([label, value]) => [
@@ -58,8 +59,8 @@ export function mount(root, params, ctx) {
 
   root.append(el('section', { class: 'screen screen--home' },
     el('header', { class: 'home__hero' },
-      el('p', { class: 'home__emoji', 'aria-hidden': 'true' }, '🔨'),
-      el('h1', { class: 'home__title' }, 'Buy Your Build'),
+      el('p', { class: 'home__badge', 'aria-hidden': 'true' }, icon('gavel')),
+      el('h1', { class: 'home__title' }, el('span', {}, 'Buy Your '), el('span', {}, 'Build')),
       el('p', { class: 'home__tagline' }, 'Asta a due: compra gli oggetti giusti e costruisci la build migliore.')),
     (scenarioIndexError || blocked)
       ? el('p', { class: 'screen__message', role: 'alert' }, 'Non riesco a caricare gli scenari. Controlla la connessione e ricarica la pagina.')

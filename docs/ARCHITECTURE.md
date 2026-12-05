@@ -17,7 +17,8 @@
 ```
 index.html                 # unico entry point, carica js/main.js come module
 css/
-  tokens.css               # variabili: colori, spaziature, font, durate
+  tokens.css               # variabili: colori, spaziature, font (@font-face dei font self-hosted), durate
+  icons.css                # icone usate da CSS (pseudo-elementi) come maschere SVG, variabili --icon-*
   base.css                 # reset, tipografia, layout generale
   components.css           # pulsanti, card, miniature, modale, stepper dell'offerta
   screens.css              # stili specifici delle schermate
@@ -40,6 +41,7 @@ js/
                            # el(), createButton(), createItemImage(), createItemCard(), createThumb(), createPlayerPanel(),
                            # describeOffer(), createOfferStepper(), createModal(), createScoreBadge(), createScoreRow(), createAuctionLayout(),
                            # form: createField(), createTextField(), createStepper(), createToggle(), createSegmented(), createRangeField()
+    icons.js               # icon(name, { size, label }) -> <svg> inline con le icone Lucide usate (ISC); ICON_NAMES
     home.js  settings.js  intro.js  auction.js  judge.js  roundResult.js  final.js
   fx/
     animations.js          # initFx(): iscrive tutti i moduli fx al bus eventi (chiamato da main.js)
@@ -52,6 +54,7 @@ js/
     audio.js  sfx.js  music.js
 assets/
   audio/                   # musica CC0 opzionale
+  fonts/                   # font self-hosted (woff2, sottoinsieme latino, SIL OFL): Alfa Slab One 400, Atkinson Hyperlegible 400/700
   img/                     # icone, favicon
 scenarios/
   index.json
@@ -244,7 +247,7 @@ Gli handler di fx/audio non devono mai lanciare errori verso la UI: `events.js` 
 
 ## 9. Immagini
 
-- `createItemImage` restituisce un wrapper `.item-media` con l'emoji (`.item-emoji`) sempre sotto e l'`<img loading="lazy" referrerpolicy="no-referrer">` sopra, invisibile finché non è caricata; su `error` l'`<img>` viene rimossa. Così l'emoji si vede anche mentre la richiesta è in corso o resta appesa (nessun evento `error`).
+- `createItemImage` restituisce un wrapper `.item-media` con il fallback generico (`.item-fallback`: cartellino tratteggiato con l'icona `tag`; l'emoji dei dati non viene disegnata) sempre sotto e l'`<img loading="lazy" referrerpolicy="no-referrer">` sopra, invisibile finché non è caricata; su `error` l'`<img>` viene rimossa. Così l'emoji si vede anche mentre la richiesta è in corso o resta appesa (nessun evento `error`).
 - Si precaricano le immagini del round all'inizio dell'intro.
 
 ## 10. Test e qualità
