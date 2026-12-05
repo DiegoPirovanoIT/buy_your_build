@@ -24,10 +24,13 @@ export function emit(name, payload) {
   const set = handlers.get(name);
   if (!set) return;
   for (const handler of [...set]) { // copy: a handler may unsubscribe while we iterate
+    const fail = (error) => console.error(`events: handler of "${name}" failed`, error);
     try {
-      handler(payload);
+      const ret = handler(payload);
+      // An async handler reports its errors through a rejected promise, not a throw.
+      if (ret && typeof ret.then === 'function') Promise.resolve(ret).catch(fail);
     } catch (error) {
-      console.error(`events: handler of "${name}" failed`, error);
+      fail(error);
     }
   }
 }
