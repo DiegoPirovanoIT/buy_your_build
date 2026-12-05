@@ -195,6 +195,9 @@ Flusso UI: `startRound` → (`currentAuction` → `offer`/`accept` sulla copia l
 - `scenarios.js`: `loadIndex()` → `[{ id, file, title, emoji }]`, `loadScenario(id)` → scenario completo; entrambe con cache e percorsi relativi.
 - Nomi delle schermate: `home`, `settings`, `intro`, `auction`, `judge`, `roundResult`, `final`.
 - Nessun routing via URL per la partita (un reload riporta alla home). Opzionale: salvare `game` in `sessionStorage`.
+- Tasto indietro del browser: `main.js` fa `history.pushState` all'ingresso in una schermata di partita (`intro`, `auction`, `judge`, `roundResult`, `final`); su `popstate` durante la partita rimette la voce e apre la conferma di abbandono (`confirmLeave` in `ui/components.js`). Fuori dalla partita salta le voci rimaste.
+- Ogni schermata asincrona tiene un contatore di montaggio a livello di modulo (`mountId`, incrementato da `mount` e `unmount`): una callback tardiva confronta il proprio id e non agisce su un montaggio vecchio.
+- `createModal({ mount: true })` intrappola il Tab dentro il dialogo e a chiusura ripristina il focus sull'elemento che lo aveva.
 
 ## 6. Eventi (`js/events.js`)
 
@@ -208,15 +211,17 @@ on(name, handler) → unsubscribe;  emit(name, payload)
 | `item:reveal` | `{ item, index, opener }` | ui/auction (`index` 0-based) |
 | `offer:made` | `{ by, to, amount, isCounter }` | ui/auction |
 | `offer:accepted` | `{ by, current, auto }` | ui/auction (`by` = chi accetta, o chi non poteva controbattere se `auto`; `current` = ultima offerta `{ by, to, amount }`) |
-| `item:assigned` | `{ item, owner, payer, paid, auto, index }` | ui/auction (dopo `applyAuction`) |
+| `turn:change` | `{ player, index, opening }` | ui/auction: a ogni cambio di turno nell'asta, dopo il render. `player` = a chi tocca; `index` = oggetto 0-based; `opening` = `true` se è il turno di apertura (subito dopo `item:reveal`), `false` dopo un'offerta. Non è emesso a fine asta |
+| `item:assigned` | `{ item, owner, payer, paid, auto, index, gift }` | ui/auction (dopo `applyAuction`); `gift` = `owner !== payer` ("trappola regalata": paga uno, l'oggetto va all'altro) |
 | `money:change` | `{ player, from, to }` | ui/auction (solo se `paid > 0`; `player` = chi paga) |
 | `judge:reveal` | `{ side, itemId, owner }` | ui/judge: dopo la conferma del verdetto, uno per ogni oggetto delle due build (`side` = `left`/`right`, `owner` = `p1`/`p2`, svelato solo ora) |
-| `judge:verdict` | `{ winner, side, shuffled }` | ui/judge (nuovo): subito prima dei `judge:reveal` |
-| `round:end` | `{ roundIndex, winner, source, tieBreak, scores? }` | ui/roundResult (quando il risultato è mostrato; `scores` `{ p1, p2 }` solo in modalità auto; `roundIndex` 0-based) |
+| `judge:drumroll` | `{ side, shuffled }` | ui/judge: al tocco su "Conferma", PRIMA di registrare il verdetto e prima di `judge:verdict` (rullo di tamburi). Oggi non c'è pausa tra i due eventi: T8 può inserirla. `side` = `left`/`right`; il vincitore (`p1`/`p2`) non è incluso apposta |
+| `judge:verdict` | `{ winner, side, shuffled }` | ui/judge: verdetto registrato, subito prima dei `judge:reveal` |
+| `round:end` | `{ roundIndex, winner, source, tieBreak, scores? }` | ui/roundResult (quando il risultato è mostrato; `scores` `{ p1, p2 }` solo in modalità auto; `roundIndex` 0-based; `tieBreak` = `"score"`/`"money"`/`"draw"` in modalità auto, `null` col giudice umano: ha deciso lui) |
 | `game:end` | `{ winner, summary }` | ui/final (`summary` = `gameSummary`) |
 | `ui:click` | `{ kind }` | ui/components: `createButton` lo emette a ogni click (`kind` = `primary`/`secondary`/`p1`/`p2`), prima di `onClick` |
 
-Gli handler di fx/audio non devono mai lanciare errori verso la UI: avvolgerli in try/catch dentro `events.js`.
+Gli handler di fx/audio non devono mai lanciare errori verso la UI: `events.js` li isola con try/catch e, per gli handler `async` (che restituiscono una promise), anche con `.catch` sulla promise restituita.
 
 ## 7. Impostazioni
 

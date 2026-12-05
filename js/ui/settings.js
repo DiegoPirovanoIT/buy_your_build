@@ -24,17 +24,30 @@ export function mount(root, params, ctx) {
   const summaryMessage = el('p', { class: 'screen__message', role: 'alert', hidden: true });
   let attempted = false;
 
+  // Without the scenario index (failed to load) the scenario selection cannot be edited: keep it untouched
+  // and do not let its validation block the other fields (names, budget, ...).
+  const noIndex = knownIds.length === 0;
+  let keptScenarioIds = initial.scenarioIds;
   const toSettings = () => ({
     ...draft,
-    scenarioIds: selected.size === knownIds.length ? null : [...selected],
+    scenarioIds: noIndex ? keptScenarioIds : (selected.size === knownIds.length ? null : [...selected]),
   });
+  const validateDraft = (settings) => {
+    const result = validate(settings, knownIds.length, knownIds);
+    if (noIndex) {
+      delete result.errors.scenarioIds;
+      delete result.errors.rounds; // depends on the number of scenarios, unknown here; the home re-checks before playing
+      result.ok = Object.keys(result.errors).length === 0;
+    }
+    return result;
+  };
 
   const refresh = () => {
     const settings = toSettings();
-    const { ok, errors } = validate(settings, knownIds.length, knownIds);
+    const { ok, errors } = validateDraft(settings);
     for (const [name, field] of Object.entries(fields)) field.setError(errors[name] || null);
     fields.shuffleSides.hidden = draft.judgeMode !== 'human';
-    fields.rounds.setMax(Math.max(1, selected.size));
+    fields.rounds.setMax(noIndex ? 99 : Math.max(1, selected.size));
     scenarioCount.textContent = `${selected.size} di ${knownIds.length} selezionati`;
     if (ok) summaryMessage.hidden = true;
     else if (attempted) {
@@ -156,6 +169,7 @@ export function mount(root, params, ctx) {
     kind: 'secondary', block: true,
     onClick: () => {
       Object.assign(draft, DEFAULTS);
+      keptScenarioIds = null;
       selected = new Set(knownIds);
       fields.player1Name.setValue(draft.player1Name);
       fields.player2Name.setValue(draft.player2Name);

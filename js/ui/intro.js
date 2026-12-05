@@ -5,7 +5,7 @@ import { loadScenario } from '../scenarios.js';
 
 export default { mount, unmount };
 
-let alive = false;
+let mountId = 0; // bumped by every mount() and unmount(): a late async callback compares it with its own
 
 function preloadImages(scenario) {
   for (const item of scenario.items) {
@@ -18,7 +18,7 @@ function preloadImages(scenario) {
 
 export function mount(root, params, ctx) {
   const { store, router, events } = ctx;
-  alive = true;
+  const id = ++mountId;
   const game = store.get().game;
   if (!game) { router.showScreen('home'); return; }
   if (isGameOver(game)) { router.showScreen('final'); return; }
@@ -37,7 +37,7 @@ export function mount(root, params, ctx) {
   };
 
   loadScenario(game.roundScenarioIds[game.roundIndex]).then((scenario) => {
-    if (!alive) return;
+    if (id !== mountId) return;
     let current = store.get().game;
     try {
       // Resume safely if the round was already started (same scenario, no verdict yet).
@@ -72,9 +72,9 @@ export function mount(root, params, ctx) {
         onClick: () => router.showScreen('auction', { scenario }),
       }));
     events.emit('round:start', { roundIndex: current.roundIndex, scenario });
-  }).catch((error) => { if (alive) showError(error); });
+  }).catch((error) => { if (id === mountId) showError(error); });
 }
 
 export function unmount() {
-  alive = false;
+  mountId += 1;
 }

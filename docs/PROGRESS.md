@@ -16,7 +16,7 @@
 | T5 | Router, Home, Impostazioni | ✅ | task/T5-app-shell | unito a main |
 | T6 | Flusso del round (intro, asta, giudice, risultato) | ✅ | task/T6-T7-game-screens | unito a main |
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
-| T8 | Grafica e animazioni | ⬜ | | parte dopo le correzioni della revisione Fasi 2–3 |
+| T8 | Grafica e animazioni | ⬜ | | può partire: correzioni della revisione Fasi 2–3 pronte su `task/phase2-3-review-fixes` (da unire) |
 | T9 | Audio | 🟡 | task/T9-audio | in corso |
 | T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
 | T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
@@ -52,6 +52,11 @@ Scenari pubblicati: **3 / 50**
 - Browser per gli agenti: Playwright + Chromium headless in `/tmp/byb-pw` (vedi CLAUDE.md). Da qui in poi le schermate sono verificate con screenshot reali.
 - T5 (ossatura, home, impostazioni) e T6+T7 (intro, asta, giudice, risultato, finale) uniti a main: la partita completa è giocabile e pubblicata. 146 test.
 - In corso: revisione delle Fasi 2–3 (code-reviewer) e T9 (audio). T8 (grafica) parte dopo le correzioni della revisione.
+
+### 2026-12-05 — Correzioni revisione Fasi 2–3 (branch `task/phase2-3-review-fixes`, non ancora unito)
+- Corretti i punti 1–11 di `docs/REVIEW_PHASE2-3.md`: blocco doppio tap nel giudizio; `round:end.tieBreak` = `null` col giudice umano; tasto indietro (pushState/popstate -> conferma di abbandono, in `main.js`); modale con focus trap e ripristino del focus; router senza import dalla UI; contatore `mountId` per montaggio; pulizia del modale in `final`; `events.js` cattura le promise rifiutate; rivincita da una sola fonte (`game.settings`); impostazioni salvabili anche se `index.json` non si carica.
+- Nuovi eventi (ARCHITECTURE §6): `turn:change { player, index, opening }`, `judge:drumroll { side, shuffled }` (prima di `judge:verdict`, nessuna pausa: T8 può aggiungerla), `item:assigned.gift`. Nuovo test `tests/events.test.mjs`.
+- Per T8/T9: agganciarsi a questi eventi; `confirmLeave(ctx)` è esportata da `ui/components.js`.
 
 ## Problemi aperti / domande per l'utente
 - Con 10 oggetti per round e l'alternanza continua, il primo oggetto di ogni round lo apre sempre lo stesso giocatore. Segnalato all'utente; in attesa di un suo eventuale parere.

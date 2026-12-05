@@ -227,9 +227,12 @@ export function createOfferSlider(options) {
   return root;
 }
 
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 /**
  * Modal dialog. content: Node | string. Returns the overlay element with close().
- * Closes on the X button, Escape or a click on the backdrop. Append it to document.body yourself
+ * Closes on the X button, Escape or a click on the backdrop. Tab stays inside the dialog and, on close, the focus
+ * returns to the element that was active when it was mounted (only with { mount: true }). Append it to document.body yourself
  * or pass { mount: true }.
  */
 export function createModal({ title, content, onClose, mount = false } = {}) {
@@ -239,16 +242,35 @@ export function createModal({ title, content, onClose, mount = false } = {}) {
     el('div', { class: 'modal__head' }, el('h2', { id: titleId }, title || ''), closeBtn),
     el('div', { class: 'modal__body' }, content));
   const root = el('div', { class: 'modal' }, box);
-  const onKey = (event) => { if (event.key === 'Escape') root.close(); };
+  let previouslyFocused = null;
+  let closed = false;
+  const focusables = () => [...box.querySelectorAll(FOCUSABLE)].filter((node) => !node.disabled && !node.hidden);
+  const onKey = (event) => {
+    if (event.key === 'Escape') { root.close(); return; }
+    if (event.key !== 'Tab') return;
+    // Focus trap: Tab and Shift+Tab cycle inside the dialog.
+    const nodes = focusables();
+    if (nodes.length === 0) { event.preventDefault(); box.focus(); return; }
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (!box.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+    else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
   root.close = () => {
+    if (closed) return;
+    closed = true;
     document.removeEventListener('keydown', onKey);
     root.remove();
+    // Give the focus back to what opened the dialog (if it is still on the page).
+    if (previouslyFocused && document.contains(previouslyFocused) && typeof previouslyFocused.focus === 'function') previouslyFocused.focus();
     if (onClose) onClose();
   };
+  box.tabIndex = -1;
   closeBtn.addEventListener('click', () => root.close());
   root.addEventListener('click', (event) => { if (event.target === root) root.close(); });
   document.addEventListener('keydown', onKey);
-  if (mount) { document.body.append(root); closeBtn.focus(); }
+  if (mount) { previouslyFocused = document.activeElement; document.body.append(root); closeBtn.focus(); }
   return root;
 }
 
@@ -490,21 +512,26 @@ export function createConfirm({ title, message, confirmLabel = 'Conferma', cance
  * Small button that asks for confirmation, then abandons the game and goes home.
  * ctx = { store, router }.
  */
+/** Opens the "abandon the game?" confirmation (also used by the browser back button). ctx = { store, router }. */
+export function confirmLeave(ctx) {
+  return createConfirm({
+    title: 'Abbandonare la partita?',
+    message: 'La partita in corso andrà persa e tornerai alla home.',
+    confirmLabel: 'Abbandona',
+    cancelLabel: 'Continua a giocare',
+    danger: true,
+    onConfirm: () => {
+      ctx.store.update((s) => ({ ...s, game: null }));
+      ctx.router.showScreen('home');
+    },
+  });
+}
+
 export function createLeaveButton(ctx, { label = 'Esci' } = {}) {
   const btn = createButton(`✕ ${label}`, {
     kind: 'secondary',
     ariaLabel: 'Abbandona la partita',
-    onClick: () => createConfirm({
-      title: 'Abbandonare la partita?',
-      message: 'La partita in corso andrà persa e tornerai alla home.',
-      confirmLabel: 'Abbandona',
-      cancelLabel: 'Continua a giocare',
-      danger: true,
-      onConfirm: () => {
-        ctx.store.update((s) => ({ ...s, game: null }));
-        ctx.router.showScreen('home');
-      },
-    }),
+    onClick: () => confirmLeave(ctx),
   });
   btn.classList.add('btn--small');
   return btn;

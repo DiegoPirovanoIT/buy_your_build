@@ -7,18 +7,18 @@ import { loadScenario } from '../scenarios.js';
 
 export default { mount, unmount };
 
-let alive = false;
+let mountId = 0; // bumped by every mount() and unmount(): a late async callback compares it with its own
 let openModal = null;
 
 export function mount(root, params, ctx) {
-  alive = true;
+  const id = ++mountId;
   const { store, router } = ctx;
   const game0 = store.get().game;
   if (!game0 || !game0.round || !game0.round.verdict) { router.showScreen('home'); return; }
   const screen = el('section', { class: 'screen screen--result' });
   root.append(screen);
   const promise = params?.scenario ? Promise.resolve(params.scenario) : loadScenario(game0.round.scenarioId);
-  promise.then((scenario) => { if (alive) run(root, screen, scenario, ctx); })
+  promise.then((scenario) => { if (id === mountId) run(root, screen, scenario, ctx); })
     .catch((error) => {
       console.error('roundResult: cannot load the scenario', error);
       screen.replaceChildren(
@@ -113,12 +113,13 @@ function run(root, screen, scenario, ctx) {
     roundIndex: roundNo - 1,
     winner,
     source: verdict.source,
-    tieBreak: verdict.breakdown.tieBreak,
+    // the automatic tie-break only means something when the engine decided; with a human judge it is null
+    tieBreak: human ? null : verdict.breakdown.tieBreak,
     ...(human ? {} : { scores: { p1: verdict.breakdown.p1.total, p2: verdict.breakdown.p2.total } }),
   });
 }
 
 export function unmount() {
-  alive = false;
+  mountId += 1;
   if (openModal) { openModal.close(); openModal = null; }
 }
