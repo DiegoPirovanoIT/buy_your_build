@@ -20,7 +20,7 @@
       "id": "volo-diretto",
       "name": "Volo diretto",
       "description": "Niente scali, niente valigie perse, e arrivi prima che il sole tramonti.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airplane_Taking-off_at_CDG.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boeing%2C_707-321%2C_Airliner%2C_%22%22Clipper_Flying_Eagle%22%22_(6681311225).jpg?width=400",
       "emoji": "✈️",
       "score": 7
     },
@@ -36,7 +36,7 @@
       "id": "sdraio",
       "name": "Sdraio sotto l'ombrellone",
       "description": "Sabbia, ombra e un libro. Il classico che non delude mai.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Relaxing_beach_day_with_sun_loungers_and_umbrellas.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Deckchair_600.jpg?width=400",
       "emoji": "🏖️",
       "score": 4
     },
@@ -60,7 +60,7 @@
       "id": "crema-solare",
       "name": "Crema solare SPF 50",
       "description": "Non fa notizia, ma una scottatura ti rovina tre giorni su sette.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LRP_sunscreen_bottle.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Daylogic_Sheer_Touch_SPF_30_Sunscreen_-_Sarah_Stierch.jpg?width=400",
       "emoji": "🧴",
       "score": 2
     },
@@ -76,7 +76,7 @@
       "id": "laptop-lavoro",
       "name": "Portatile con le mail di lavoro",
       "description": "\"Controllo solo un attimo.\" Spoiler: non sarà un attimo.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Laptop_computer.jpeg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schenker_VIA14_Laptop_asv2021-01.jpg?width=400",
       "emoji": "💻",
       "score": -6
     },

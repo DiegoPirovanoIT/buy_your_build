@@ -28,7 +28,7 @@
       "id": "farina",
       "name": "Farina 00 per pizza",
       "description": "Senza un buon impasto, tutto il resto è solo condimento su un cracker.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sack_of_King_Arthur_all_purpose_flour_(cropped).jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wheat-flour.jpg?width=400",
       "emoji": "🌾",
       "score": 6
     },
@@ -68,7 +68,7 @@
       "id": "acciughe",
       "name": "Acciughe",
       "description": "Salate e polarizzanti: o le ami o ti rovinano il pranzo.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anchovy_closeup.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canned_anchovies_-_bought_in_Japan_-_2024_May_9.jpeg?width=400",
       "emoji": "🐟",
       "score": 2
     },
@@ -84,7 +84,7 @@
       "id": "ketchup",
       "name": "Ketchup",
       "description": "Il sugo? No, grazie: questo è dolce, denso e rosso solo di nome.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Czech_ketchup_bottle.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ketchup_Bottles.jpg?width=400",
       "emoji": "🍅",
       "score": -7
     }

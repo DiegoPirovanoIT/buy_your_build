@@ -20,7 +20,7 @@
       "id": "acqua-potabile",
       "name": "Scorta d'acqua potabile",
       "description": "Casse di bottiglie sigillate: si sopravvive tre giorni senza acqua, non di più.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bottled_Water_Boxes_Stacked_at_Family_Mart_Xindong_Store_20150820.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Water_Bottles_Image.png?width=400",
       "emoji": "💧",
       "score": 8
     },
@@ -36,7 +36,7 @@
       "id": "generatore",
       "name": "Generatore diesel",
       "description": "Luce, ventilazione e frigo, finché c'è qualcosa da bruciare.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Diesel_Generators.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portable_electrical_generator_angle.jpg?width=400",
       "emoji": "⚡",
       "score": 5
     },
@@ -68,7 +68,7 @@
       "id": "giochi-da-tavolo",
       "name": "Giochi da tavolo",
       "description": "Monopoli, Risiko, carte. Sembrano superflui finché non hai passato un mese al chiuso.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Board_game_pieces.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Castles_of_Burgundy_(Board_Game).jpg?width=400",
       "emoji": "🎲",
       "score": 2
     },
