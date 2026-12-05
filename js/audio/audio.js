@@ -147,6 +147,8 @@ function budget() {
 
 // ------------------------------------------------------------------------------------------- event wiring
 
+const isPlayer = (w) => w === 'p1' || w === 'p2'; // null / 'draw' / anything else = tie
+
 const HANDLERS = {
   'ui:click': () => play('click'),
   'screen:change': ({ to }) => { currentScreen = to; revealIndex = 0; preview = null; applyLevels(); },
@@ -154,9 +156,9 @@ const HANDLERS = {
   'item:reveal': () => play('reveal'),
   'offer:made': ({ by, to, amount, isCounter }) => play(by !== to ? 'give' : 'offer', { amount, isCounter }),
   'offer:accepted': () => play('accept'),
-  'item:assigned': ({ owner, payer }) => {
+  'item:assigned': ({ owner, payer, gifted }) => {
     play('gavel');
-    play(owner !== payer ? 'trapGift' : 'itemGot');
+    play((gifted ?? owner !== payer) ? 'trapGift' : 'itemGot'); // `gifted` flag if the UI provides it, else derived
   },
   'money:change': ({ from, to }) => play('coins', { amount: from - to }),
   'judge:verdict': () => { revealIndex = 0; play('drumroll', { dur: 1.1 }); },
@@ -166,9 +168,9 @@ const HANDLERS = {
   },
   'round:end': ({ winner, source }) => {
     if (source === 'auto') play('drumroll', { dur: 0.8 }); // the verdict is computed: build a little suspense
-    play(winner ? 'roundEnd' : 'draw');
+    play(isPlayer(winner) ? 'roundEnd' : 'draw');
   },
-  'game:end': ({ winner }) => play(winner ? 'fanfare' : 'draw'),
+  'game:end': ({ winner }) => play(isPlayer(winner) ? 'fanfare' : 'draw'),
 };
 
 // ------------------------------------------------------------------------------------------- mute button
