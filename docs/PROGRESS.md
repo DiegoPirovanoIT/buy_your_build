@@ -20,10 +20,10 @@
 | T9 | Audio | 🟡 | task/T9-audio | in corso |
 | T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
 | T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
-| T12 | Pacchetto scenari temi 12–19 | 🟡 | task/T12-scenarios | in corso |
+| T12 | Pacchetto scenari temi 12–19 | ✅ | task/T12-scenarios | 8 scenari, da unire a main |
 | T13+ | Altri pacchetti fino a 50 | ⬜ | | |
 
-Scenari pubblicati: **3 / 50**
+Scenari pubblicati: **11 / 50** (3 + 8 di T12; sommare gli 8 di T11 dopo il merge)
 
 ## Diario delle sessioni
 

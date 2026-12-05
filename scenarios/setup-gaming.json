@@ -1,0 +1,148 @@
+{
+  "id": "setup-gaming",
+  "title": "La postazione gaming",
+  "shortTitle": "Postazione gaming",
+  "emoji": "🎮",
+  "description": "Stasera si gioca online fino all'alba. Chi costruisce la postazione che non lascia scuse?",
+  "theme": {
+    "accent": "#7b2cbf"
+  },
+  "items": [
+    {
+      "id": "pc",
+      "name": "PC da gaming",
+      "description": "Una scheda video grande come un mattone e le ventole di un jet.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gaming_computer_with_bat_decals.jpg?width=400",
+      "emoji": "🖥️",
+      "score": 9
+    },
+    {
+      "id": "monitor",
+      "name": "Monitor 240 Hz",
+      "description": "Ogni frame è così fluido che quasi ti dà noia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/EIZO_Foris_FG2421_VGA_computer_monitor_displaying_test_pattern.png?width=400",
+      "emoji": "📺",
+      "score": 7
+    },
+    {
+      "id": "mouse",
+      "name": "Mouse da gaming",
+      "description": "Dodici pulsanti, 25.000 DPI e quasi nessun motivo per usarli.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Mysz_komputerowa_Logitech_G903_Lightspeed.jpg?width=400",
+      "emoji": "🖱️",
+      "score": 5
+    },
+    {
+      "id": "tastiera",
+      "name": "Tastiera meccanica",
+      "description": "Ogni click è un piccolo applauso per te stesso.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mechanical_keyboard_example.jpg?width=400",
+      "emoji": "⌨️",
+      "score": 5
+    },
+    {
+      "id": "cuffie",
+      "name": "Cuffie con microfono",
+      "description": "Sentire i passi del nemico e le urla dei compagni.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/RGB_gaming_headset_on_desk_with_ambient_lighting.jpg?width=400",
+      "emoji": "🎧",
+      "score": 5
+    },
+    {
+      "id": "sedia",
+      "name": "Sedia da gaming",
+      "description": "Ti tiene dritto per sei ore. Dopo, la schiena protesta.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gaming_chair.jpg?width=400",
+      "emoji": "💺",
+      "score": 4
+    },
+    {
+      "id": "led",
+      "name": "Strisce LED RGB",
+      "description": "Arcobaleno di luci per non vedere il caos sulla scrivania.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/RGB_LED_Strip.jpg?width=400",
+      "emoji": "🌈",
+      "score": 3
+    },
+    {
+      "id": "ethernet",
+      "name": "Cavo Ethernet",
+      "description": "Meno lag, più vittorie, nessuna scusa col Wi-Fi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CAT8_Ethernet_Cable-5839.jpg?width=400",
+      "emoji": "🔌",
+      "score": 4
+    },
+    {
+      "id": "mouse-legno",
+      "name": "Mouse di legno del 1964",
+      "description": "Il primo mouse della storia: bellissimo, ma con un solo pulsante.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/SRI_Computer_Mouse.jpg?width=400",
+      "emoji": "🪵",
+      "score": -4
+    },
+    {
+      "id": "floppy",
+      "name": "Dischetti floppy",
+      "description": "1,44 MB di nostalgia: ci stanno circa zero giochi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2023_Dyskietki_Verbatim_DataLifePlus.jpg?width=400",
+      "emoji": "💾",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "pc",
+        "monitor"
+      ],
+      "score": 6,
+      "label": "Fluidità totale",
+      "description": "Il PC spinge i frame e il monitor veloce li mostra tutti: niente scatti, nessuna scusa quando perdi."
+    },
+    {
+      "items": [
+        "mouse",
+        "tastiera"
+      ],
+      "score": 5,
+      "label": "Controllo totale",
+      "description": "Mouse e tastiera meccanica rispondono al millisecondo: se perdi la partita la colpa è solo tua."
+    },
+    {
+      "items": [
+        "pc",
+        "ethernet"
+      ],
+      "score": 4,
+      "label": "Ping basso",
+      "description": "Il cavo collega il PC direttamente al router: niente lag e niente scuse tipo \"si è staccato il Wi-Fi\"."
+    },
+    {
+      "items": [
+        "mouse",
+        "mouse-legno"
+      ],
+      "score": -5,
+      "label": "Due mouse, un cursore",
+      "description": "Il mouse di legno accanto a quello da gaming è una curiosità da museo: ingombra la scrivania e basta."
+    },
+    {
+      "items": [
+        "pc",
+        "floppy"
+      ],
+      "score": -4,
+      "label": "Nessuno slot",
+      "description": "Un PC moderno non ha più il lettore per i floppy: i dischetti servono al massimo da sottobicchiere."
+    },
+    {
+      "items": [
+        "led",
+        "tastiera"
+      ],
+      "score": -3,
+      "label": "Troppi colori",
+      "description": "Tastiera arcobaleno e strisce LED accanto: ti si confondono i tasti e premi sempre quello sbagliato."
+    }
+  ]
+}
