@@ -19,7 +19,7 @@ index.html                 # unico entry point, carica js/main.js come module
 css/
   tokens.css               # variabili: colori, spaziature, font, durate
   base.css                 # reset, tipografia, layout generale
-  components.css           # pulsanti, card, miniature, modale, cursore offerta
+  components.css           # pulsanti, card, miniature, modale, stepper dell'offerta
   screens.css              # stili specifici delle schermate
   fx.css                   # direzione artistica e animazioni CSS (T8): luci di scena, transizioni, lampadine, finale a stadi, reduced-motion
   audio.css                # pulsante muto (posseduto da T9)
@@ -38,7 +38,7 @@ js/
   ui/
     components.js          # (T6/T7: scenarioAccent(), applyScenarioTheme(), playerNames(), createConfirm(), createLeaveButton(), createGameBar(), createRoundBreakdown())
                            # el(), createButton(), createItemImage(), createItemCard(), createThumb(), createPlayerPanel(),
-                           # describeOffer(), createOfferSlider(), createModal(), createScoreBadge(), createScoreRow(), createAuctionLayout(),
+                           # describeOffer(), createOfferStepper(), createModal(), createScoreBadge(), createScoreRow(), createAuctionLayout(),
                            # form: createField(), createTextField(), createStepper(), createToggle(), createSegmented(), createRangeField()
     home.js  settings.js  intro.js  auction.js  judge.js  roundResult.js  final.js
   fx/

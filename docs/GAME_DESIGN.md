@@ -56,12 +56,12 @@ Ogni offerta ha una **direzione** e un **importo**:
 - "Lo prendo" va da **0** a tutti i soldi di chi offre. **Un'offerta da 0 € significa sempre "lo tengo io gratis".**
 - "Lo do all'altro" va da **1** a tutti i soldi di chi offre: per regalare l'oggetto all'avversario bisogna pagare almeno 1 €.
 
-Nella UI c'è un solo cursore o campo, da −soldi a +soldi, con le etichette "Lo do all'altro ◄ 0 ► Lo prendo". Lo 0 è il punto di partenza e vuol dire "lo tengo gratis".
+Nella UI c'è un solo campo, da −soldi a +soldi, con due pulsanti − e + (passi da 1 €, ripetuti e sempre più veloci se tenuti premuti) e il numero al centro, che si può toccare e modificare con la tastiera. Il numero è sempre l'importo senza segno; la direzione ("Lo do all'altro" ◄ 0 ► "Lo prendo") si legge dall'etichetta e dal colore. Lo 0 è il punto di partenza e vuol dire "lo tengo gratis". Un numero scritto vale "Lo prendo" a 0, altrimenti mantiene la direzione corrente ("-N" = "Lo do all'altro"); alla conferma si porta al valore legale più vicino. Nella UI il pulsante che accetta l'offerta si chiama **"Lascia"** (a sinistra) e il pulsante "Offri" è a destra.
 
 ### 4.3 Svolgimento
 1. L'apritore fa la prima offerta, anche da 0 €. Non può passare.
 2. L'altro giocatore può:
-   - **Accettare**: l'asta finisce e vale l'ultima offerta.
+   - **Accettare**: l'asta finisce e vale l'ultima offerta (nella UI il pulsante si chiama **"Lascia"**).
    - **Controbattere**: un'offerta che **ribalta il risultato** (cambia chi prende l'oggetto) con importo ≥ importo corrente + 1 €. In pratica:
      - se l'oggetto andrebbe all'avversario, può offrire "Lo prendo io" oppure "Lo ridò a te";
      - controbattere nella direzione che lascia il risultato uguale non ha senso (pagherebbe per ottenere ciò che succede già), quindi la UI non lo permette.
@@ -208,7 +208,8 @@ Titolo, "Nuova partita", "Impostazioni", riassunto delle impostazioni attive.
 │  │ IMMAGINE │  Filtro dell'aria NBC  │   PARTE SUPERIORE:
 │  └──────────┘  descrizione           │   oggetto all'asta
 │  Offerta: MARCO lo prende per 5 €    │
-│  Tocca a: GIULIA [◄ ━━━●━━ ►] [Offri] [Accetta]
+│  Tocca a: GIULIA [−] [ 5 € ] [+]  [Lascia] [Offri]
+│  (pulsanti: "Lascia" a sinistra, "Offri" a destra; stesso ordine per il focus da tastiera; il numero è un campo editabile, vedi §4.2)
 ├──────────────────┬───────────────────┤
 │ MARCO     12 €   │ GIULIA     7 €    │   PARTE INFERIORE:
 │ [img][img][img]  │ [img][img]        │   recap giocatori
@@ -242,7 +243,7 @@ Vincitore del round, punteggi (in modalità auto), parziale dei round vinti. "Pr
   - transizioni tra schermate (slide o fade);
   - entrata dell'oggetto all'asta, come un "sipario" o la carta girata;
   - contatore dei soldi animato quando cambia, numeri che "rimbalzano" a ogni offerta;
-  - cursore dell'offerta che cambia colore tra "Lo prendo" e "Lo do all'altro";
+  - importo dell'offerta (stepper) che cambia colore tra "Lo prendo" e "Lo do all'altro";
   - "martelletto" all'aggiudicazione, poi l'oggetto vola nella colonna di chi lo riceve;
   - giudizio: le due build si rivelano un oggetto alla volta;
   - finale: suspense, coriandoli (canvas), punteggi che salgono, vincitore sotto i riflettori;

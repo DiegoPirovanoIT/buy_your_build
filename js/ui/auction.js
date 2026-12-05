@@ -1,7 +1,7 @@
 // Auction screen (GAME_DESIGN §4 and §8.3). The UI never decides what is legal: limits come from engine `legalOffers`.
 // Item scores and combos are never shown here.
 import {
-  el, createButton, createItemCard, createPlayerPanel, createOfferSlider, createAuctionLayout,
+  el, createButton, createItemCard, createPlayerPanel, createOfferStepper, createAuctionLayout,
   createGameBar, applyScenarioTheme, playerNames,
 } from './components.js';
 import { offer, accept, legalOffers, AuctionError } from '../engine/auction.js';
@@ -112,7 +112,7 @@ function run(root, screen, scenario, ctx) {
       : `${names[a.turn]} apre l'asta: fai la prima offerta (anche 0 €).`;
     status.className = `auction__current${a.current ? ` auction__current--${a.current.to === a.current.by ? 'take' : 'give'}` : ''}`;
     const legal = legalOffers(a); // the only source of truth for what is allowed
-    const slider = createOfferSlider({
+    const stepper = createOfferStepper({
       player: { id: a.turn, name: names[a.turn] },
       other: { id: other(a.turn), name: names[other(a.turn)] },
       take: legal.take,
@@ -122,8 +122,8 @@ function run(root, screen, scenario, ctx) {
       onAccept: onAccept,
     });
     const hadFocus = actionSlot.contains(document.activeElement); // keyboard user: do not drop the focus on <body>
-    actionSlot.replaceChildren(slider);
-    if (hadFocus) slider.querySelector('.offer__range, .offer__actions .btn')?.focus({ preventScroll: true });
+    actionSlot.replaceChildren(stepper);
+    if (hadFocus) stepper.querySelector('.offer__step:not(:disabled), .offer__actions .btn')?.focus({ preventScroll: true });
   }
 
   function recover(error) {
@@ -193,7 +193,7 @@ function run(root, screen, scenario, ctx) {
       el('p', { class: 'auction__result-text' }, describeOutcome(a.result, item.name, names)),
       el('p', { class: 'auction__result-note muted' }, auto
         ? `${names[a.turn]} non aveva abbastanza soldi per controbattere: offerta accettata in automatico.`
-        : `${names[a.turn]} ha accettato l'offerta.`),
+        : `${names[a.turn]} ha lasciato: l'offerta resta valida.`),
       createButton(nextLabel, { block: true, onClick: onNext })));
     if (hadFocus) actionSlot.querySelector('.btn')?.focus({ preventScroll: true });
   }

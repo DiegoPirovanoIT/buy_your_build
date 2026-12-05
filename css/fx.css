@@ -94,8 +94,8 @@ body[data-screen="home"][data-from="settings"] .screen { animation-name: screen-
 .offer[data-mode="give"] .offer__summary { color: var(--neg); }
 .offer[data-mode="give"] .offer__summary::before { content: "Lo do all'altro"; color: var(--neg); }
 .offer[data-mode="free"] .offer__summary::before { content: "Gratis"; }
-.offer[data-mode="take"] .offer__range { accent-color: var(--brass); }
-.offer[data-mode="give"] .offer__range { accent-color: var(--neg); }
+.offer[data-mode="take"] .offer__input { color: var(--brass); border-color: var(--brass); }
+.offer[data-mode="give"] .offer__input { color: var(--neg); border-color: var(--neg); }
 .auction__result { animation: rise-in 420ms var(--ease) 240ms backwards; }
 .thumb { transition: transform var(--dur-fast) var(--ease); }
 .thumb:active { transform: scale(0.92); }

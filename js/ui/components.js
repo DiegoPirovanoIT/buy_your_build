@@ -121,9 +121,15 @@ export function describeOffer(value, playerName, otherName) {
 }
 
 /**
- * Offer slider, from -give.max ("Lo do all'altro") to +take.max ("Lo prendo"); 0 = keep for free.
+ * Offer stepper: - / editable number / +. The signed value goes from -give.max ("Lo do all'altro") to +take.max
+ * ("Lo prendo"); 0 = keep for free. The number field shows the amount without sign: the direction is given by the
+ * label/colour (data-mode) and by the summary sentence. - and + step by 1 EUR through 0 and repeat, accelerating,
+ * while held. The field accepts typing (numeric keypad on mobile): the typed value is validated on Enter, blur or
+ * when an action button is used. Typed "N" keeps the current direction (at 0 it means "Lo prendo"), "-N" means
+ * "Lo do all'altro". Illegal values snap to the nearest legal one; empty or non-numeric text restores the old value.
  * limits come from the engine's legalOffers: take / give = { min, max } | null.
- * Illegal positions snap to the nearest legal value. No legal value at all disables the slider.
+ * No legal value at all disables the control.
+ * Action buttons, left to right: "Lascia" (accepts the current offer, only when allowed) and "Offri".
  *
  * options: {
  *   player: { id, name }, other: { id, name },
@@ -131,10 +137,10 @@ export function describeOffer(value, playerName, otherName) {
  *   canAccept?: boolean, onAccept?(), onOffer?({ to, amount }), onChange?(value, offer|null)
  * }
  * Element API: getValue() -> number | null, getOffer() -> { to, amount } | null,
- *   setLimits({ take, give }), setValue(v).
+ *   setLimits({ take, give, canAccept }), setValue(v).
  * `to` is the id of the player who receives the item.
  */
-export function createOfferSlider(options) {
+export function createOfferStepper(options) {
   const { player, other, onChange, onOffer, onAccept } = options;
   let take = options.take || null;
   let give = options.give || null;
@@ -157,63 +163,135 @@ export function createOfferSlider(options) {
     }
     return null;
   };
+  function nearestLegalFrom(from, dir) {
+    const [lo, hi] = bounds();
+    for (let v = from + dir; v >= lo && v <= hi; v += dir) if (isLegal(v)) return v;
+    return null;
+  }
 
   const summary = el('p', { class: 'offer__summary', 'aria-live': 'polite' });
-  const range = el('input', { class: 'offer__range', type: 'range', step: 1, 'aria-label': 'Offerta' });
+  const input = el('input', {
+    class: 'offer__input', type: 'text', inputmode: 'numeric', pattern: '-?[0-9]*', maxlength: 6,
+    autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'done',
+    'aria-label': "Importo dell'offerta in euro",
+  });
+  const field = el('div', { class: 'offer__field' }, input, el('span', { class: 'offer__unit', 'aria-hidden': 'true' }, '€'));
   const minus = createButton('−', { icon: true, kind: 'secondary', ariaLabel: 'Meno' });
   const plus = createButton('+', { icon: true, kind: 'secondary', ariaLabel: 'Più' });
-  const offerBtn = createButton('Offri', { kind: player.id, onClick: () => { const o = root.getOffer(); if (o && onOffer) onOffer(o); } });
-  const acceptBtn = createButton('Accetta', { kind: 'secondary', onClick: () => onAccept && onAccept() });
+  minus.classList.add('offer__step');
+  plus.classList.add('offer__step');
+  const offerBtn = createButton('Offri', { kind: player.id, onClick: () => { commit(); const o = root.getOffer(); if (o && onOffer) onOffer(o); } });
+  const acceptBtn = createButton('Lascia', { kind: 'secondary', onClick: () => onAccept && onAccept() });
   const endLeft = el('span');
   const endRight = el('span');
-  const zeroLabel = el('span', { class: 'offer__zero' });
   const root = el('section', { class: `offer offer--${player.id}`, 'data-player': player.id },
     el('p', { class: 'offer__title' }, `Tocca a ${player.name}`),
     summary,
-    el('div', { class: 'offer__row' }, minus, range, plus),
-    el('div', { class: 'offer__ends' }, endLeft, zeroLabel, endRight),
-    el('div', { class: 'offer__actions' }, offerBtn, acceptBtn));
+    el('div', { class: 'offer__row' }, minus, field, plus),
+    el('div', { class: 'offer__ends' }, endLeft, endRight),
+    el('div', { class: 'offer__actions' }, acceptBtn, offerBtn));
 
-  const step = (dir) => {
-    const [lo, hi] = bounds();
-    for (let v = value + dir; v >= lo && v <= hi; v += dir) {
-      if (isLegal(v)) { setValue(v); return; }
+  /** Turns the typed text into a signed value, or null when it is empty / not a number. */
+  function parseTyped(text) {
+    const m = /^([+\-−])?\s*(\d{1,6})$/.exec(String(text).trim());
+    if (!m) return null;
+    const n = Number(m[2]);
+    if (m[1] === '-' || m[1] === '−') return -n;
+    if (m[1] === '+') return n;
+    return value < 0 ? -n : n; // no sign: keep the current direction (0 counts as "Lo prendo")
+  }
+  /** Validates what is in the field and brings it to the nearest legal value (or restores the old one). */
+  function commit() {
+    const typed = parseTyped(input.value);
+    const snapped = typed === null ? null : nearestLegal(typed);
+    if (snapped === null || snapped === value) { render(); return; }
+    setValue(snapped);
+  }
+  /** Moves by n legal values in a direction; stops on 0 when it is crossed in a multi-step jump. */
+  function stepBy(dir, n = 1) {
+    let v = value;
+    for (let i = 0; i < n; i++) {
+      const next = nearestLegalFrom(v, dir);
+      if (next === null) break;
+      const crossed = v !== 0 && next === 0;
+      v = next;
+      if (crossed && n > 1) break;
     }
-  };
-  minus.addEventListener('click', () => step(-1));
-  plus.addEventListener('click', () => step(1));
-  range.addEventListener('input', () => setValue(Number(range.value)));
+    if (v !== value) setValue(v);
+  }
+
+  // Hold to repeat: first step at once, then every HOLD_TICK ms after HOLD_DELAY, accelerating.
+  const HOLD_DELAY = 420;
+  const HOLD_TICK = 70;
+  function bindStep(btn, dir) {
+    let timer = null;
+    let ticks = 0;
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const tick = () => {
+      if (!root.isConnected || btn.disabled) { stop(); return; }
+      ticks += 1;
+      stepBy(dir, ticks < 8 ? 1 : ticks < 16 ? 2 : ticks < 28 ? 5 : 10);
+      timer = btn.disabled ? null : setTimeout(tick, HOLD_TICK);
+    };
+    btn.addEventListener('pointerdown', (event) => {
+      if (event.button > 0 || btn.disabled) return;
+      commit(); // a typed number is validated before stepping from it
+      ticks = 0;
+      stepBy(dir, 1);
+      stop();
+      timer = setTimeout(tick, HOLD_DELAY);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) btn.addEventListener(type, stop);
+    btn.addEventListener('contextmenu', (event) => event.preventDefault());
+    // Mouse/touch clicks were already handled by pointerdown (detail > 0); keyboard activation has detail 0.
+    btn.addEventListener('click', (event) => { if (event.detail === 0) { commit(); stepBy(dir, 1); } });
+  }
+  bindStep(minus, -1);
+  bindStep(plus, 1);
+
+  let justFocused = false;
+  input.addEventListener('focus', () => {
+    justFocused = true;
+    input.select(); // type the new number straight away
+    requestAnimationFrame(() => { if (document.activeElement === input) input.setSelectionRange(0, input.value.length); });
+  });
+  // The mouseup that follows the focusing click would otherwise drop the selection.
+  input.addEventListener('mouseup', (event) => { if (justFocused) event.preventDefault(); justFocused = false; });
+  input.addEventListener('input', () => { input.value = input.value.replace(/[^0-9+\-−]/g, ''); });
+  input.addEventListener('blur', () => { justFocused = false; commit(); });
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') { event.preventDefault(); commit(); input.blur(); }
+    else if (event.key === 'Escape') { event.preventDefault(); render(); input.blur(); }
+    else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      commit();
+      stepBy(event.key === 'ArrowUp' ? 1 : -1, 1);
+      input.select();
+    }
+  });
 
   function render() {
     const [lo, hi] = bounds();
     const snapped = nearestLegal(value);
     const blocked = snapped === null;
     if (!blocked) value = snapped;
-    range.min = lo;
-    range.max = Math.max(hi, lo + 1); // keep a valid range even when only 0 exists
-    range.value = blocked ? 0 : value;
-    range.disabled = blocked || lo === hi;
+    input.value = blocked ? '' : String(Math.abs(value));
+    input.disabled = blocked || lo === hi;
     root.classList.toggle('offer--blocked', blocked);
     root.dataset.mode = blocked ? 'none' : value > 0 ? 'take' : value < 0 ? 'give' : 'free';
     summary.textContent = blocked ? 'Nessuna offerta possibile' : describeOffer(value, player.name, other.name);
-    zeroLabel.textContent = isLegal(0) ? 'Gratis' : ''; // "free" only when 0 is a legal value
-    endLeft.textContent = give ? `Lo do a ${other.name}` : '';
-    endRight.textContent = take ? 'Lo prendo' : '';
-    minus.disabled = blocked || nearestLegalFrom(-1) === null;
-    plus.disabled = blocked || nearestLegalFrom(1) === null;
+    endLeft.textContent = give ? `◄ Lo do a ${other.name}` : '';
+    endRight.textContent = take ? 'Lo prendo ►' : '';
+    minus.disabled = blocked || nearestLegalFrom(value, -1) === null;
+    plus.disabled = blocked || nearestLegalFrom(value, 1) === null;
     offerBtn.disabled = blocked;
     acceptBtn.hidden = !canAccept;
-  }
-  function nearestLegalFrom(dir) {
-    const [lo, hi] = bounds();
-    for (let v = value + dir; v >= lo && v <= hi; v += dir) if (isLegal(v)) return v;
-    return null;
   }
   function setValue(v) {
     const before = value;
     value = v;
     render();
-    if (value !== before) pop(summary, { scale: 1.06, duration: 240 });
+    if (value !== before) { pop(summary, { scale: 1.06, duration: 240 }); pop(field, { scale: 1.08, duration: 200 }); }
     if (onChange) onChange(root.getValue(), root.getOffer());
   }
 
