@@ -21,7 +21,7 @@
 | T10 | QA e rilascio | ✅ (da provare su telefono vero) | task/T10-qa | unito a main; vedi note T10 |
 | T11 | Pacchetto scenari temi 4–11 | ✅ | task/T11-scenarios | 8 scenari, unito a main |
 | T12 | Pacchetto scenari temi 12–19 | ✅ | task/T12-scenarios | 8 scenari, unito a main |
-| T13 | Pacchetto scenari temi 20–29 | ✅ | task/T13-scenarios | 10 scenari, da unire a main |
+| T13 | Pacchetto scenari temi 20–29 | ✅ | task/T13-scenarios | unito a main |
 | T14 | Pacchetto scenari temi 30–39 | 🟡 | task/T14-scenarios | in corso |
 | T15+ | Altri pacchetti | ⬜ | | |
 
