@@ -16,7 +16,7 @@
 | T5 | Router, Home, Impostazioni | ✅ | task/T5-app-shell | unito a main |
 | T6 | Flusso del round (intro, asta, giudice, risultato) | ✅ | task/T6-T7-game-screens | unito a main |
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
-| T8 | Grafica e animazioni | ⬜ | | parte dopo le correzioni della revisione Fasi 2–3 |
+| T8 | Grafica e animazioni | ⬜ | | può partire: correzioni della revisione Fasi 2–3 pronte su `task/phase2-3-review-fixes` (da unire) |
 | T9 | Audio | 🟡 | task/T9-audio | in corso |
 | T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
 | T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
@@ -55,6 +55,10 @@ Scenari pubblicati: **3 / 50**
 
 ### 2026-12-05 — Alternanza dell'apritore (D16)
 - Su richiesta dell'utente il primo apritore non è più sorteggiato: round dispari → G1, pari → G2, alternanza oggetto per oggetto dentro il round, rivincita da G1. Rimosso `currentOpener` da GameState (ARCHITECTURE §4.4 aggiornato); l'apritore corrente è `round.auction.opener`. La UI non usava il campo.
+### 2026-12-05 — Correzioni revisione Fasi 2–3 (unito a main)
+- Corretti i punti 1–11 di `docs/REVIEW_PHASE2-3.md`: blocco doppio tap nel giudizio; `round:end.tieBreak` = `null` col giudice umano; tasto indietro (pushState/popstate -> conferma di abbandono, in `main.js`); modale con focus trap e ripristino del focus; router senza import dalla UI; contatore `mountId` per montaggio; pulizia del modale in `final`; `events.js` cattura le promise rifiutate; rivincita da una sola fonte (`game.settings`); impostazioni salvabili anche se `index.json` non si carica.
+- Nuovi eventi (ARCHITECTURE §6): `turn:change { player, index, opening }`, `judge:drumroll { side, shuffled }` (prima di `judge:verdict`, nessuna pausa: T8 può aggiungerla), `item:assigned.gift`. Nuovo test `tests/events.test.mjs`.
+- Per T8/T9: agganciarsi a questi eventi; `confirmLeave(ctx)` è esportata da `ui/components.js`.
 
 ## Problemi aperti / domande per l'utente
 - Nessuno ha ancora ascoltato l'audio né provato il gioco su un telefono vero: serve una prova umana.
