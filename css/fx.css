@@ -110,8 +110,8 @@ body[data-screen="home"][data-from="settings"] .screen { animation-name: screen-
 .offer[data-mode="give"] .offer__summary { color: var(--neg); }
 .offer[data-mode="give"] .offer__summary::before { content: "LO DO ALL'ALTRO"; color: var(--neg); }
 .offer[data-mode="free"] .offer__summary::before { content: "GRATIS"; }
-.offer[data-mode="take"] .offer__range { accent-color: var(--gold); }
-.offer[data-mode="give"] .offer__range { accent-color: var(--neg); }
+.offer[data-mode="take"] .offer__input { color: var(--gold); border-color: var(--gold); }
+.offer[data-mode="give"] .offer__input { color: var(--neg); border-color: var(--neg); }
 .auction__result { animation: rise-in 420ms var(--ease) 240ms backwards; box-shadow: 0 0 24px color-mix(in srgb, var(--gold) 25%, transparent); }
 .thumb { transition: transform var(--dur-fast) var(--ease); }
 .thumb:active { transform: scale(0.92); }

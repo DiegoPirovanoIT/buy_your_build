@@ -19,4 +19,5 @@
 | D13 | 2026-11-15 | Primi 3 scenari: **Bunker nucleare, Pizza perfetta, Vacanza dei sogni**; obiettivo ≥ 50 | Scelta dell'utente |
 | D14 | 2026-11-15 | Immagini da **Wikimedia Commons**, con un'emoji come fallback | Link stabili, licenza libera, nessun blocco agli hotlink |
 | D15 | 2026-11-15 | Fasi dedicate a **grafica/animazioni** e **audio** (effetti con la Web Audio API) | Richiesta dell'utente |
+| D17 | 2026-12-05 | Nell'asta niente slider: − e + (passi da 1 €, ripetuti e accelerati se tenuti premuti) con il numero al centro, **modificabile con la tastiera** (importo senza segno; direzione data da etichetta/colore; il valore scritto è portato al valore legale più vicino alla conferma). Il pulsante "Accetta" diventa **"Lascia"** e va a sinistra; "Offri" a destra. La regola (accettare l'ultima offerta) non cambia | Chiesto dall'utente |
 | D16 | 2026-12-05 | Il primo apritore di ogni round alterna: round 1 → Giocatore 1, round 2 → Giocatore 2, e così via; dentro il round si alterna oggetto per oggetto; la rivincita riparte da G1. Niente sorteggio | Chiesto dall'utente: con 10 oggetti per round il primo oggetto lo apriva sempre lo stesso giocatore |
