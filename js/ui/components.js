@@ -6,6 +6,7 @@ import { emit } from '../events.js';
 import { pop } from '../fx/util.js';
 import { setStageAccent } from '../fx/transitions.js';
 import { icon } from './icons.js';
+import { hslToHex, legibleAccent } from './accent.js';
 
 /** Tiny DOM helper: el('div', { class: 'x', 'aria-label': 'y' }, child, 'text', ...). */
 export function el(tag, attrs = {}, ...children) {
@@ -542,22 +543,6 @@ export function createRangeField({ label, min = 0, max = 100, value = 0, hint, f
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
-function luminance(color) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255)
-    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-function hslToHex(h, s, l) {
-  const a = s * Math.min(l, 1 - l);
-  const f = (n) => {
-    const k = (n + h / 30) % 12;
-    const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
-    return Math.round(255 * c).toString(16).padStart(2, '0');
-  };
-  return `#${f(0)}${f(8)}${f(4)}`;
-}
-
 /** Accent of a scenario: `theme.accent` if valid, otherwise a color derived from the id. */
 export function scenarioAccent(scenario) {
   const accent = scenario?.theme?.accent;
@@ -567,12 +552,13 @@ export function scenarioAccent(scenario) {
   return hslToHex(h % 360, 0.75, 0.68);
 }
 
-/** Sets --accent / --on-accent (readable text color) on a container (usually #app). */
+/** Sets --accent / --on-accent (legible accent derived from the scenario, AA text color) on a container (usually #app). */
 export function applyScenarioTheme(container, scenario) {
   const accent = scenarioAccent(scenario);
-  container.style.setProperty('--accent', accent);
-  container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#1d140c' : '#ffffff');
-  setStageAccent(accent); // tint the background lights
+  const { accent: legible, onAccent } = legibleAccent(accent); // raw accents can be too dark or grey for the baize
+  container.style.setProperty('--accent', legible);
+  container.style.setProperty('--on-accent', onAccent);
+  setStageAccent(legible); // tint the valance
 }
 
 /** Player names of a game: { p1, p2 }. */

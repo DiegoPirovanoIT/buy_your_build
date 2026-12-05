@@ -239,7 +239,7 @@ Gli handler di fx/audio non devono mai lanciare errori verso la UI: `events.js` 
 ## 8. CSS
 
 - Tutti i colori, i font e le durate stanno in `tokens.css` come custom properties (`--p1`, `--p2`, `--gold`, `--pos`, `--neg`, `--accent`, `--dur-fast`, …).
-- Il colore dello scenario si applica con `style="--accent: …"` sul contenitore della schermata.
+- Il colore dello scenario si applica con `style="--accent: …"` sul contenitore della schermata, tramite `applyScenarioTheme`, che passa l'accento del JSON da `legibleAccent` (`js/ui/accent.js`, puro: stessa funzione usata dal lint del validatore). `--accent` e `--on-accent` sono quindi sempre leggibili sul panno; i pulsanti `.btn` usano sempre `--brass`.
 - Classi in stile BEM leggero: `.item-card`, `.item-card__img`, `.item-card--small`.
 - `@media (prefers-reduced-motion: reduce)` in `tokens.css` azzera le durate; `fx.css` spegne animazioni e loop (restano solo fade di schermate e dialoghi) e i moduli `fx/` non animano né lanciano coriandoli (`util.animate` restituisce `null`).
 - Direzione artistica (T8): `fx.css` contiene tutto l'aspetto "game show" e le animazioni CSS; si anima solo `transform` e `opacity`. Lo sfondo (`.stage`, in `index.html`) è un livello fisso con due fasci di luce, tinto dall'accento dello scenario via `--stage-accent` su `<html>` (impostato da `applyScenarioTheme` tramite `fx/transitions.js`). Il finale usa le classi `is-staging`/`stage-1..3` sulla schermata e `data-stage="N"` sugli elementi (pilotate da `fx/finale.js`). Gli hook DOM usati dagli effetti: `data-side` sulle `.build`, `data-item-id` sui `.build__item`, `data-mode` (`take`/`give`/`free`/`none`) su `.offer`.
