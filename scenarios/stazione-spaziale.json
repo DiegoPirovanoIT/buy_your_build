@@ -28,7 +28,7 @@
       "id": "ossigeno",
       "name": "Bombole d'ossigeno",
       "description": "Respirare è decisamente sopravvalutato, fino a che non manca.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/BOC_Medical_oxygen_tanks_Royal_Women's_Hospital.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oxygen_cylinder_for_respiration.jpg?width=400",
       "emoji": "🫁",
       "score": 8
     },
@@ -36,7 +36,7 @@
       "id": "serra",
       "name": "Serra idroponica",
       "description": "Lattuga fresca nello spazio: finalmente un po' di verde.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Greenhouse,_Beeston_2019-08-23_(3).jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pakcoy_Hydroponic.jpg?width=400",
       "emoji": "🌱",
       "score": 6
     },
@@ -68,7 +68,7 @@
       "id": "medikit",
       "name": "Kit di pronto soccorso",
       "description": "Cerotti, garze e antidolorifici per gomiti e astronauti.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_Kit_(Frankfurt_am_Main,_18.02.2012).jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kit_pronto_soccorso_moto_(aperto).JPG?width=400",
       "emoji": "🩹",
       "score": 4
     },
@@ -76,7 +76,7 @@
       "id": "pianoforte",
       "name": "Pianoforte a coda",
       "description": "Per i concerti sotto le stelle. Pesa una tonnellata, ma che musica!",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Piano_MET_DP300941.jpg?width=400",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Steinway_%26_Sons_concert_grand_piano,_model_D-274,_manufactured_at_Steinway's_factory_in_Hamburg,_Germany.png?width=400",
       "emoji": "🎹",
       "score": -4
     },
