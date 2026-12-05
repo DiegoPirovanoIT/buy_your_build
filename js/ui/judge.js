@@ -3,20 +3,21 @@ import { el, createButton, createItemImage, createGameBar, applyScenarioTheme, p
 import { finishRound } from '../engine/game.js';
 import { createRng } from '../engine/rng.js';
 import { loadScenario } from '../scenarios.js';
+import { playSuspense, cancelSuspense } from '../fx/judgeFx.js';
 
 export default { mount, unmount };
 
-let alive = false;
+let mountId = 0; // bumped by every mount() and unmount(): a late async callback compares it with its own
 
 export function mount(root, params, ctx) {
-  alive = true;
+  const id = ++mountId;
   const { store, router } = ctx;
   const game0 = store.get().game;
   if (!game0 || !game0.round) { router.showScreen('home'); return; }
   const screen = el('section', { class: 'screen screen--judge' });
   root.append(screen);
   const promise = params?.scenario ? Promise.resolve(params.scenario) : loadScenario(game0.round.scenarioId);
-  promise.then((scenario) => { if (alive) run(root, screen, scenario, ctx); })
+  promise.then((scenario) => { if (id === mountId) run(root, screen, scenario, ctx); })
     .catch((error) => {
       console.error('judge: cannot load the scenario', error);
       screen.replaceChildren(
@@ -41,6 +42,8 @@ function run(root, screen, scenario, ctx) {
   let selected = null; // 'left' | 'right'
   let confirmed = false;
   let busy = false;
+  // Anti double-tap: "Vedi il risultato" appears where "Conferma" was, so a quick second tap must not skip the reveal.
+  let lockUntil = 0;
 
   const cards = {};
   const headings = {};
@@ -49,12 +52,12 @@ function run(root, screen, scenario, ctx) {
     const heading = el('h2', { class: 'build__title' }, sideLabel[side]);
     headings[side] = heading;
     const list = el('ul', { class: 'build__items' }, owned.length
-      ? owned.map((it) => el('li', { class: 'build__item' },
+      ? owned.map((it) => el('li', { class: 'build__item', 'data-item-id': it.id },
         el('span', { class: 'build__img' }, createItemImage(it)),
         el('span', { class: 'build__name' }, it.name)))
       : el('li', { class: 'build__empty muted' }, 'Nessun oggetto'));
     const card = el('div', {
-      role: 'button', tabindex: '0', class: `build build--${shuffle ? 'anon' : sides[side]}`, 'aria-pressed': 'false',
+      role: 'button', tabindex: '0', class: `build build--${shuffle ? 'anon' : sides[side]}`, 'aria-pressed': 'false', 'data-side': side,
       'aria-label': `Scegli ${sideLabel[side]}`,
     }, heading, list);
     card.addEventListener('click', () => select(side));
@@ -71,7 +74,7 @@ function run(root, screen, scenario, ctx) {
   const verdict = el('p', { class: 'judge__verdict', 'aria-live': 'polite', hidden: true });
 
   function select(side) {
-    if (confirmed) return;
+    if (confirmed || busy) return;
     selected = side;
     for (const s of ['left', 'right']) {
       cards[s].classList.toggle('is-selected', s === side);
@@ -82,10 +85,15 @@ function run(root, screen, scenario, ctx) {
     hint.textContent = 'Puoi cambiare idea finché non confermi.';
   }
 
-  function confirm() {
+  async function confirm() {
     if (confirmed || busy || !selected) return;
     busy = true;
     const winner = sides[selected];
+    const myMount = mountId;
+    events.emit('judge:drumroll', { side: selected, shuffled: shuffle });
+    // Short suspense (fx/judgeFx.js, about 1.4 s, skippable with a tap, none with reduced motion) before the verdict.
+    await playSuspense();
+    if (myMount !== mountId) return; // the screen was left during the suspense
     try {
       store.update((s) => ({ ...s, game: finishRound(s.game, scenario, { winner }) }));
     } catch (error) {
@@ -110,10 +118,12 @@ function run(root, screen, scenario, ctx) {
     hint.hidden = true;
     confirmBtn.hidden = true;
     continueBtn.hidden = false;
+    lockUntil = performance.now() + 300;
     busy = false;
   }
 
   function next() {
+    if (performance.now() < lockUntil) return;
     router.showScreen('roundResult', { scenario });
   }
 
@@ -129,5 +139,6 @@ function run(root, screen, scenario, ctx) {
 }
 
 export function unmount() {
-  alive = false;
+  mountId += 1;
+  cancelSuspense();
 }

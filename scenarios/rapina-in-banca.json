@@ -1,0 +1,148 @@
+{
+  "id": "rapina-in-banca",
+  "title": "Il colpo in banca",
+  "shortTitle": "Colpo in banca",
+  "emoji": "💰",
+  "description": "Il caveau ti aspetta. Chi prepara la squadra e l'attrezzatura più efficace per svuotarlo?",
+  "theme": {
+    "accent": "#2b2d42"
+  },
+  "items": [
+    {
+      "id": "passamontagna",
+      "name": "Passamontagna nero",
+      "description": "Classico, ma ti si appanna il respiro.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Balaclava_3_hole_black.jpg?width=400",
+      "emoji": "🥷",
+      "score": 3
+    },
+    {
+      "id": "furgone",
+      "name": "Furgone per la fuga",
+      "description": "Spazioso, anonimo e con il serbatoio pieno.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ford_Transit_Custom_(2023)_1X7A1605.jpg?width=400",
+      "emoji": "🚐",
+      "score": 7
+    },
+    {
+      "id": "cannello",
+      "name": "Cannello da taglio",
+      "description": "Taglia l'acciaio come burro. Il burro costa meno.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oxy-fuel_cutting_R1_DM_142.jpg?width=400",
+      "emoji": "🔥",
+      "score": 6
+    },
+    {
+      "id": "piede-di-porco",
+      "name": "Piede di porco",
+      "description": "Un classico che non delude mai. Né i ladri, né i cartoni animati.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pry_bar_3.jpg?width=400",
+      "emoji": "🔧",
+      "score": 3
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop dell'hacker",
+      "description": "Dentro ci sono tutti i trucchi per ingannare i sistemi di sicurezza.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schenker_VIA14_Laptop_asv2021-01.jpg?width=400",
+      "emoji": "💻",
+      "score": 8
+    },
+    {
+      "id": "planimetria",
+      "name": "Planimetria della banca",
+      "description": "Ogni corridoio, ogni telecamera, ogni uscita di emergenza.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Original_Blueprint_of_United_States_National_Agricultural_Library.jpg?width=400",
+      "emoji": "🗺️",
+      "score": 7
+    },
+    {
+      "id": "walkie",
+      "name": "Walkie-talkie",
+      "description": "Per comunicare senza telefonini intercettabili.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Recreational_Walkie_Talkies.jpg?width=400",
+      "emoji": "📻",
+      "score": 4
+    },
+    {
+      "id": "pistola-acqua",
+      "name": "Pistola ad acqua",
+      "description": "Spaventa solo i gatti e chi ha appena stirato la camicia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Water_Gun.jpg?width=400",
+      "emoji": "🔫",
+      "score": -4
+    },
+    {
+      "id": "clown",
+      "name": "Costume da clown",
+      "description": "Passa inosservato come un elefante in una gioielleria.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Clown_costume.jpg?width=400",
+      "emoji": "🤡",
+      "score": -3
+    },
+    {
+      "id": "borsone",
+      "name": "Borsone capiente",
+      "description": "Contiene il bottino e la merenda per il viaggio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Duffel_bags,_Interboot_2020,_Friedrichshafen_(IB200172).jpg?width=400",
+      "emoji": "👜",
+      "score": 3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "laptop",
+        "planimetria"
+      ],
+      "score": 7,
+      "label": "Allarmi spenti",
+      "description": "Con la mappa dei circuiti il tuo hacker disattiva gli allarmi prima ancora che suonino."
+    },
+    {
+      "items": [
+        "furgone",
+        "borsone"
+      ],
+      "score": 4,
+      "label": "Fuga con bottino",
+      "description": "Il bottino entra tutto nel borsone, il borsone entra nel furgone e siete fuori città in cinque minuti."
+    },
+    {
+      "items": [
+        "furgone",
+        "walkie"
+      ],
+      "score": 4,
+      "label": "Autista in ascolto",
+      "description": "L'autista aspetta in strada e, grazie alla radio, parte appena senti il \"via!\" senza perdere un secondo."
+    },
+    {
+      "items": [
+        "cannello",
+        "piede-di-porco"
+      ],
+      "score": -4,
+      "label": "Doppione da scasso",
+      "description": "Se il cannello taglia già la porta del caveau, il piede di porco resta lì a fare tappezzeria."
+    },
+    {
+      "items": [
+        "passamontagna",
+        "clown"
+      ],
+      "score": -5,
+      "label": "Doppio travestimento",
+      "description": "Naso rosso e scarpe giganti sotto il passamontagna: i clienti ridono e la cassiera preme l'allarme."
+    },
+    {
+      "items": [
+        "passamontagna",
+        "pistola-acqua"
+      ],
+      "score": -3,
+      "label": "Minaccia poco credibile",
+      "description": "Passamontagna da duro e pistola ad acqua: la cassiera ti chiede se sei in ritardo per il carnevale."
+    }
+  ]
+}

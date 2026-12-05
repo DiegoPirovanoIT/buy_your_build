@@ -5,16 +5,18 @@
   display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
   min-height: var(--tap); padding: var(--sp-2) var(--sp-4);
   border: 0; border-radius: var(--radius-pill);
-  background: var(--btn-bg); color: var(--btn-fg);
-  font-weight: 700; cursor: pointer;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--btn-bg) 78%, #fff), var(--btn-bg) 60%);
+  color: var(--btn-fg);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--btn-bg) 50%, #000), 0 8px 14px rgba(0, 0, 0, 0.3);
+  font-weight: 800; letter-spacing: 0.02em; cursor: pointer;
   transition: transform var(--dur-fast) var(--ease), filter var(--dur-fast);
 }
 .btn:hover:not(:disabled) { filter: brightness(1.1); }
-.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:active:not(:disabled) { transform: translateY(2px) scale(0.98); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn--p1 { --btn-bg: var(--p1); --btn-fg: var(--on-p1); }
 .btn--p2 { --btn-bg: var(--p2); --btn-fg: var(--on-p2); }
-.btn--secondary { --btn-bg: var(--surface-2); --btn-fg: var(--text); border: 1px solid var(--border); }
+.btn--secondary { --btn-bg: var(--surface-2); --btn-fg: var(--text); border: 1px solid var(--border); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
 .btn[hidden] { display: none; } /* .btn sets display, which would defeat the hidden attribute */
 .btn--block { display: flex; width: 100%; }
 .btn--icon { min-width: var(--tap); padding: var(--sp-2); font-size: var(--fs-lg); }

@@ -2,7 +2,6 @@
 // A screen is { mount(root, params, ctx), unmount() }; ctx = { store, router, events }.
 import * as store from './store.js';
 import * as events from './events.js';
-import { el } from './ui/components.js';
 
 let root = null;
 let screens = {};
@@ -57,12 +56,21 @@ export function showScreen(name, params = {}) {
 }
 
 function renderProblem(message) {
-  const back = el('button', { type: 'button', class: 'btn btn--secondary btn--block' }, 'Torna alla home');
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'btn btn--secondary btn--block';
+  back.textContent = 'Torna alla home';
   back.addEventListener('click', () => showScreen('home'));
-  root.append(el('section', { class: 'screen screen--problem', role: 'alert' },
-    el('h1', {}, 'Ops'),
-    el('p', { class: 'muted' }, message),
-    back));
+  const section = document.createElement('section');
+  section.className = 'screen screen--problem';
+  section.setAttribute('role', 'alert');
+  const title = document.createElement('h1');
+  title.textContent = 'Ops';
+  const text = document.createElement('p');
+  text.className = 'muted';
+  text.textContent = message;
+  section.append(title, text, back);
+  root.append(section);
 }
 
 ctx.router = { showScreen, currentScreen };

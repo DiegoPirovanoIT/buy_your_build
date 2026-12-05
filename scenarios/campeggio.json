@@ -1,0 +1,166 @@
+{
+  "id": "campeggio",
+  "title": "Weekend in campeggio",
+  "shortTitle": "Campeggio",
+  "emoji": "⛺",
+  "description": "Due giorni nella natura, lontano dal Wi-Fi. Chi prepara lo zaino più furbo?",
+  "theme": {
+    "accent": "#2d6a4f"
+  },
+  "items": [
+    {
+      "id": "tenda",
+      "name": "Tenda a cupola",
+      "description": "Quattro posti, una cerniera che si incastra sempre.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Camping_tent_on_tarp.jpg?width=400",
+      "emoji": "⛺",
+      "score": 8
+    },
+    {
+      "id": "sacco-a-pelo",
+      "name": "Sacco a pelo termico",
+      "description": "Caldo fino a -5 gradi, a prova di notti stellate.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mummy_bag.jpg?width=400",
+      "emoji": "🛌",
+      "score": 7
+    },
+    {
+      "id": "fornelletto",
+      "name": "Fornelletto a gas",
+      "description": "Caffè e pasta anche quando la legna è bagnata.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Portable_stove.jpg?width=400",
+      "emoji": "🍳",
+      "score": 6
+    },
+    {
+      "id": "lanterna",
+      "name": "Lanterna a petrolio",
+      "description": "Luce calda per leggere e per le storie di fantasmi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kerosene_lantern.jpg?width=400",
+      "emoji": "🏮",
+      "score": 5
+    },
+    {
+      "id": "repellente",
+      "name": "Spray anti-zanzare",
+      "description": "Le zanzare lo odiano. Tu un po' meno, ma dopo un po' ti ci abitui.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/OFF!_is_an_insect_repellent.jpg?width=400",
+      "emoji": "🦟",
+      "score": 4
+    },
+    {
+      "id": "amaca",
+      "name": "Amaca",
+      "description": "Dondolarsi tra due alberi: chi non dorme, almeno riposa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hammock_040522.jpg?width=400",
+      "emoji": "🌴",
+      "score": 3
+    },
+    {
+      "id": "marshmallow",
+      "name": "Marshmallow",
+      "description": "Diventano oro sul fuoco e nero se distrai un attimo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Marshmallows.JPG?width=400",
+      "emoji": "🍡",
+      "score": 3
+    },
+    {
+      "id": "chitarra",
+      "name": "Chitarra acustica",
+      "description": "Per i canti attorno al falò. Almeno uno la sa suonare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/00_Walden_Acoustic_Guitar_D310e_01.jpg?width=400",
+      "emoji": "🎸",
+      "score": 3
+    },
+    {
+      "id": "asciugacapelli",
+      "name": "Asciugacapelli",
+      "description": "Perché una messa in piega non si abbandona nemmeno nel bosco.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/HITACHI_HAIR_DRYER_HD-1650.jpg?width=400",
+      "emoji": "💨",
+      "score": -4
+    },
+    {
+      "id": "tacchi",
+      "name": "Scarpe coi tacchi a spillo",
+      "description": "Elegantissime sul sentiero, un po' meno sulla roccia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_stiletto_high_heel_shoes.jpg?width=400",
+      "emoji": "👠",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "tenda",
+        "sacco-a-pelo"
+      ],
+      "score": 6,
+      "label": "Notte al calduccio",
+      "description": "Il telo ti ripara dalla rugiada e il sacco a pelo dal freddo: dormi come un ghiro fino all'alba."
+    },
+    {
+      "items": [
+        "marshmallow",
+        "chitarra"
+      ],
+      "score": 5,
+      "label": "Serata al falò",
+      "description": "Marshmallow abbrustoliti e chitarra: serata perfetta, finché qualcuno non attacca con Wonderwall."
+    },
+    {
+      "items": [
+        "repellente",
+        "lanterna"
+      ],
+      "score": 4,
+      "label": "Niente zanzare",
+      "description": "La lanterna accesa attira le zanzare, il repellente le tiene a distanza: leggi in pace fino a mezzanotte."
+    },
+    {
+      "items": [
+        "fornelletto",
+        "marshmallow"
+      ],
+      "score": 3,
+      "label": "Caramello pronto",
+      "description": "Con il fornelletto tosti i marshmallow anche quando il falò è vietato o piove."
+    },
+    {
+      "items": [
+        "tenda",
+        "amaca"
+      ],
+      "score": -4,
+      "label": "Doppio letto",
+      "description": "Se hai già la tenda, l'amaca è solo un peso in più nello zaino: due modi per dormire, una sola schiena."
+    },
+    {
+      "items": [
+        "asciugacapelli",
+        "lanterna"
+      ],
+      "score": -3,
+      "label": "Niente presa",
+      "description": "Nel bosco non ci sono prese: l'asciugacapelli ti ruba la corrente e resti al buio con la messa in piega."
+    },
+    {
+      "items": [
+        "tacchi",
+        "tenda"
+      ],
+      "score": -3,
+      "label": "Telo bucato",
+      "description": "I tacchi a spillo bucano il telo della tenda: la prima notte sotto le stelle diventa letterale."
+    },
+    {
+      "items": [
+        "repellente",
+        "marshmallow"
+      ],
+      "score": -3,
+      "label": "Sa di spray",
+      "description": "Con le mani piene di repellente i marshmallow sanno di spray e tutti storcono il naso."
+    }
+  ]
+}

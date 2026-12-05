@@ -1,0 +1,148 @@
+{
+  "id": "stazione-spaziale",
+  "title": "Missione su Marte",
+  "shortTitle": "Missione su Marte",
+  "emoji": "🚀",
+  "description": "Otto mesi di viaggio e una base da costruire sul pianeta rosso. Chi carica il razzo con la roba giusta?",
+  "theme": {
+    "accent": "#c1440e"
+  },
+  "items": [
+    {
+      "id": "tuta",
+      "name": "Tuta spaziale",
+      "description": "Senza non esci dalla base, e nemmeno ti conviene.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gemini_Space_Suit.jpg?width=400",
+      "emoji": "👨‍🚀",
+      "score": 8
+    },
+    {
+      "id": "pannelli",
+      "name": "Pannelli solari",
+      "description": "Energia gratis dal Sole, anche se lontano e un po' pallido.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ground_mounted_solar_panels.gk.jpg?width=400",
+      "emoji": "☀️",
+      "score": 7
+    },
+    {
+      "id": "ossigeno",
+      "name": "Bombole d'ossigeno",
+      "description": "Respirare è decisamente sopravvalutato, fino a che non manca.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/BOC_Medical_oxygen_tanks_Royal_Women's_Hospital.jpg?width=400",
+      "emoji": "🫁",
+      "score": 8
+    },
+    {
+      "id": "serra",
+      "name": "Serra idroponica",
+      "description": "Lattuga fresca nello spazio: finalmente un po' di verde.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Greenhouse,_Beeston_2019-08-23_(3).jpg?width=400",
+      "emoji": "🌱",
+      "score": 6
+    },
+    {
+      "id": "rover",
+      "name": "Rover esploratore",
+      "description": "Sei ruote, nessun limite di velocità e tanta sabbia rossa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/NASA_Mars_Rover.jpg?width=400",
+      "emoji": "🚙",
+      "score": 6
+    },
+    {
+      "id": "antenna",
+      "name": "Antenna parabolica",
+      "description": "Per chiamare casa: il ritardo è di venti minuti, ma si può parlare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Erdfunkstelle_Raisting_2.jpg?width=400",
+      "emoji": "📡",
+      "score": 4
+    },
+    {
+      "id": "stampante-3d",
+      "name": "Stampante 3D",
+      "description": "Se serve una vite, la stampi. Anche la vite che serve a stampare le viti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Imprimante_3D.jpg?width=400",
+      "emoji": "🖨️",
+      "score": 5
+    },
+    {
+      "id": "medikit",
+      "name": "Kit di pronto soccorso",
+      "description": "Cerotti, garze e antidolorifici per gomiti e astronauti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/First_Aid_Kit_(Frankfurt_am_Main,_18.02.2012).jpg?width=400",
+      "emoji": "🩹",
+      "score": 4
+    },
+    {
+      "id": "pianoforte",
+      "name": "Pianoforte a coda",
+      "description": "Per i concerti sotto le stelle. Pesa una tonnellata, ma che musica!",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand_Piano_MET_DP300941.jpg?width=400",
+      "emoji": "🎹",
+      "score": -4
+    },
+    {
+      "id": "ombrello",
+      "name": "Ombrello pieghevole",
+      "description": "Su Marte non piove mai: la prima volta sarà memorabile.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Folding_umbrella_01.jpg?width=400",
+      "emoji": "☂️",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "tuta",
+        "ossigeno"
+      ],
+      "score": 7,
+      "label": "Respiro garantito",
+      "description": "La tuta senza bombole è solo un pigiama imbottito: insieme puoi uscire dalla base e respirare."
+    },
+    {
+      "items": [
+        "pannelli",
+        "rover"
+      ],
+      "score": 5,
+      "label": "Rover ricaricabile",
+      "description": "Il rover si ricarica ai pannelli solari anche durante le tempeste, senza dover tornare alla base."
+    },
+    {
+      "items": [
+        "stampante-3d",
+        "rover"
+      ],
+      "score": 4,
+      "label": "Pezzi di ricambio",
+      "description": "Se si rompe una ruota del rover, la stampante 3D la rifà in poche ore invece di aspettare nove mesi."
+    },
+    {
+      "items": [
+        "serra",
+        "ossigeno"
+      ],
+      "score": -4,
+      "label": "Doppione d'aria",
+      "description": "La serra produce già ossigeno con le piante: le bombole diventano un peso morto nel razzo."
+    },
+    {
+      "items": [
+        "ombrello",
+        "tuta"
+      ],
+      "score": -4,
+      "label": "Ombrello inutile",
+      "description": "L'ombrello non passa dal portello della tuta e su Marte non piove mai: è solo ingombro."
+    },
+    {
+      "items": [
+        "pianoforte",
+        "rover"
+      ],
+      "score": -5,
+      "label": "Troppo peso",
+      "description": "Il pianoforte pesa mezza tonnellata: il rover si impantana nella polvere rossa e restate a piedi."
+    }
+  ]
+}

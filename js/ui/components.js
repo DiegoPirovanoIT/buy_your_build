@@ -3,6 +3,8 @@
 // Colors and durations come from css/tokens.css. Buttons emit `ui:click` { kind } on the event bus
 // (ARCHITECTURE §6) before calling their own onClick.
 import { emit } from '../events.js';
+import { pop } from '../fx/util.js';
+import { setStageAccent } from '../fx/transitions.js';
 
 /** Tiny DOM helper: el('div', { class: 'x', 'aria-label': 'y' }, child, 'text', ...). */
 export function el(tag, attrs = {}, ...children) {
@@ -65,7 +67,7 @@ export function createItemImage(item) {
 
 /** Big card for the item on auction. item = { name, description, image?, emoji }. */
 export function createItemCard(item) {
-  return el('article', { class: 'item-card' },
+  return el('article', { class: 'item-card marquee' },
     el('div', { class: 'item-card__media' }, createItemImage(item)),
     el('div', { class: 'item-card__body' },
       el('h2', { class: 'item-card__name' }, item.name),
@@ -190,6 +192,7 @@ export function createOfferSlider(options) {
     range.value = blocked ? 0 : value;
     range.disabled = blocked || lo === hi;
     root.classList.toggle('offer--blocked', blocked);
+    root.dataset.mode = blocked ? 'none' : value > 0 ? 'take' : value < 0 ? 'give' : 'free';
     summary.textContent = blocked ? 'Nessuna offerta possibile' : describeOffer(value, player.name, other.name);
     zeroLabel.textContent = isLegal(0) ? 'Gratis' : ''; // "free" only when 0 is a legal value
     endLeft.textContent = give ? `Lo do a ${other.name}` : '';
@@ -205,8 +208,10 @@ export function createOfferSlider(options) {
     return null;
   }
   function setValue(v) {
+    const before = value;
     value = v;
     render();
+    if (value !== before) pop(summary, { scale: 1.06, duration: 240 });
     if (onChange) onChange(root.getValue(), root.getOffer());
   }
 
@@ -227,9 +232,12 @@ export function createOfferSlider(options) {
   return root;
 }
 
+const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 /**
  * Modal dialog. content: Node | string. Returns the overlay element with close().
- * Closes on the X button, Escape or a click on the backdrop. Append it to document.body yourself
+ * Closes on the X button, Escape or a click on the backdrop. Tab stays inside the dialog and, on close, the focus
+ * returns to the element that was active when it was mounted (only with { mount: true }). Append it to document.body yourself
  * or pass { mount: true }.
  */
 export function createModal({ title, content, onClose, mount = false } = {}) {
@@ -239,16 +247,35 @@ export function createModal({ title, content, onClose, mount = false } = {}) {
     el('div', { class: 'modal__head' }, el('h2', { id: titleId }, title || ''), closeBtn),
     el('div', { class: 'modal__body' }, content));
   const root = el('div', { class: 'modal' }, box);
-  const onKey = (event) => { if (event.key === 'Escape') root.close(); };
+  let previouslyFocused = null;
+  let closed = false;
+  const focusables = () => [...box.querySelectorAll(FOCUSABLE)].filter((node) => !node.disabled && !node.hidden);
+  const onKey = (event) => {
+    if (event.key === 'Escape') { root.close(); return; }
+    if (event.key !== 'Tab') return;
+    // Focus trap: Tab and Shift+Tab cycle inside the dialog.
+    const nodes = focusables();
+    if (nodes.length === 0) { event.preventDefault(); box.focus(); return; }
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (!box.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+    else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  };
   root.close = () => {
+    if (closed) return;
+    closed = true;
     document.removeEventListener('keydown', onKey);
     root.remove();
+    // Give the focus back to what opened the dialog (if it is still on the page).
+    if (previouslyFocused && document.contains(previouslyFocused) && typeof previouslyFocused.focus === 'function') previouslyFocused.focus();
     if (onClose) onClose();
   };
+  box.tabIndex = -1;
   closeBtn.addEventListener('click', () => root.close());
   root.addEventListener('click', (event) => { if (event.target === root) root.close(); });
   document.addEventListener('keydown', onKey);
-  if (mount) { document.body.append(root); closeBtn.focus(); }
+  if (mount) { previouslyFocused = document.activeElement; document.body.append(root); closeBtn.focus(); }
   return root;
 }
 
@@ -465,6 +492,7 @@ export function applyScenarioTheme(container, scenario) {
   const accent = scenarioAccent(scenario);
   container.style.setProperty('--accent', accent);
   container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#12081f' : '#ffffff');
+  setStageAccent(accent); // tint the background lights
 }
 
 /** Player names of a game: { p1, p2 }. */
@@ -490,21 +518,26 @@ export function createConfirm({ title, message, confirmLabel = 'Conferma', cance
  * Small button that asks for confirmation, then abandons the game and goes home.
  * ctx = { store, router }.
  */
+/** Opens the "abandon the game?" confirmation (also used by the browser back button). ctx = { store, router }. */
+export function confirmLeave(ctx) {
+  return createConfirm({
+    title: 'Abbandonare la partita?',
+    message: 'La partita in corso andrà persa e tornerai alla home.',
+    confirmLabel: 'Abbandona',
+    cancelLabel: 'Continua a giocare',
+    danger: true,
+    onConfirm: () => {
+      ctx.store.update((s) => ({ ...s, game: null }));
+      ctx.router.showScreen('home');
+    },
+  });
+}
+
 export function createLeaveButton(ctx, { label = 'Esci' } = {}) {
   const btn = createButton(`✕ ${label}`, {
     kind: 'secondary',
     ariaLabel: 'Abbandona la partita',
-    onClick: () => createConfirm({
-      title: 'Abbandonare la partita?',
-      message: 'La partita in corso andrà persa e tornerai alla home.',
-      confirmLabel: 'Abbandona',
-      cancelLabel: 'Continua a giocare',
-      danger: true,
-      onConfirm: () => {
-        ctx.store.update((s) => ({ ...s, game: null }));
-        ctx.router.showScreen('home');
-      },
-    }),
+    onClick: () => confirmLeave(ctx),
   });
   btn.classList.add('btn--small');
   return btn;

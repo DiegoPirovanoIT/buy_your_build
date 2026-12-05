@@ -1,0 +1,157 @@
+{
+  "id": "castello-medievale",
+  "title": "Difendi il castello",
+  "shortTitle": "Castello",
+  "emoji": "🏰",
+  "description": "L'esercito nemico è alle porte. Chi organizza le difese migliori prima dell'assedio?",
+  "theme": {
+    "accent": "#6c757d"
+  },
+  "items": [
+    {
+      "id": "trebuchet",
+      "name": "Trabucco",
+      "description": "Lancia massi enormi a trecento metri. Il vicino se ne accorge.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trebuchet.jpg?width=400",
+      "emoji": "🪨",
+      "score": 7
+    },
+    {
+      "id": "fossato",
+      "name": "Fossato pieno d'acqua",
+      "description": "Largo, profondo e popolato da qualcosa che morde.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Leeds_Castle_moat_-_geograph.org.uk_-_1943189.jpg?width=400",
+      "emoji": "🌊",
+      "score": 8
+    },
+    {
+      "id": "ponte",
+      "name": "Ponte levatoio",
+      "description": "Su, e nessuno passa. Giù, e passano tutti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wooden_drawbridge_at_the_tower_of_Monte_Oliveto_-_Asciano_Siena.jpg?width=400",
+      "emoji": "🌉",
+      "score": 5
+    },
+    {
+      "id": "saracinesca",
+      "name": "Saracinesca",
+      "description": "Una griglia di ferro che cala all'improvviso. Chiede scusa mai.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cahir_Castle_portcullis.jpg?width=400",
+      "emoji": "🚪",
+      "score": 6
+    },
+    {
+      "id": "arco",
+      "name": "Arcieri col lungo arco",
+      "description": "Mirano bene e hanno il tempo di annoiarsi tra una raffica e l'altra.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Englishlongbow.jpg?width=400",
+      "emoji": "🏹",
+      "score": 6
+    },
+    {
+      "id": "calderone",
+      "name": "Calderone d'olio bollente",
+      "description": "Un benvenuto bollente per chi si arrampica sulle mura.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cauldron_in_2009.jpg?width=400",
+      "emoji": "🍲",
+      "score": 5
+    },
+    {
+      "id": "cannone",
+      "name": "Cannone di bronzo",
+      "description": "Bum! E in un attimo la cinta nemica è un ricordo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cannon_on_a_wooden_carriage_at_Sagres_fortress_-_Portugal_-_2015-08-03.jpg?width=400",
+      "emoji": "💣",
+      "score": 4
+    },
+    {
+      "id": "zerbino",
+      "name": "Zerbino \"Benvenuti\"",
+      "description": "Accogliente, forse troppo per un castello sotto assedio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broken_doormat_1.jpg?width=400",
+      "emoji": "🧽",
+      "score": -4
+    },
+    {
+      "id": "troia",
+      "name": "Cavallo di legno misterioso",
+      "description": "Qualcuno l'ha lasciato fuori dalle mura. Che bel regalo!",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Trojan_horse_in_Canakkale,_Turkey.jpg?width=400",
+      "emoji": "🐴",
+      "score": -5
+    },
+    {
+      "id": "giullare",
+      "name": "Giullare di corte",
+      "description": "Fa ridere il re, e magari anche i nemici.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Court_jester_reenactor_children's_entertainer_at_Copped_Hall_Epping_Essex_England_01.jpg?width=400",
+      "emoji": "🤹",
+      "score": 2
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "fossato",
+        "ponte"
+      ],
+      "score": 6,
+      "label": "Ingresso controllato",
+      "description": "Con il ponte alzato il fossato diventa una barriera: nessuno entra senza il tuo permesso."
+    },
+    {
+      "items": [
+        "saracinesca",
+        "calderone"
+      ],
+      "score": 5,
+      "label": "Benvenuto bollente",
+      "description": "Chi resta incastrato sotto la saracinesca si becca l'olio bollente dall'alto. Pochi tornano a bussare."
+    },
+    {
+      "items": [
+        "arco",
+        "fossato"
+      ],
+      "score": 4,
+      "label": "Bersagli nel fango",
+      "description": "Gli assalitori che guadano il fossato arrancano nell'acqua e gli arcieri se li scelgono uno a uno."
+    },
+    {
+      "items": [
+        "trebuchet",
+        "cannone"
+      ],
+      "score": -4,
+      "label": "Doppia artiglieria",
+      "description": "Due armi pesanti per lo stesso lavoro: metà dei serventi starà a guardare l'altra metà."
+    },
+    {
+      "items": [
+        "ponte",
+        "saracinesca"
+      ],
+      "score": -3,
+      "label": "Doppio ingresso",
+      "description": "Ponte e saracinesca chiudono la stessa porta: uno dei due è un lusso che i soldati non usano."
+    },
+    {
+      "items": [
+        "troia",
+        "ponte"
+      ],
+      "score": -5,
+      "label": "Regalo sospetto",
+      "description": "Cali il ponte per portare dentro l'enorme cavallo di legno e di notte ne esce l'esercito nemico."
+    },
+    {
+      "items": [
+        "zerbino",
+        "saracinesca"
+      ],
+      "score": -4,
+      "label": "Troppa cortesia",
+      "description": "Con uno zerbino \"Benvenuti\" davanti alla saracinesca i nemici bussano educati e i tuoi soldati aprono per galateo."
+    }
+  ]
+}

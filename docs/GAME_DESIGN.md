@@ -45,7 +45,9 @@ Home ─► Impostazioni (opzionale)
 ## 4. Regole dell'asta (cuore del gioco)
 
 ### 4.1 Chi apre
-- Il **primo** oggetto della partita lo apre un giocatore estratto a caso. Poi si alterna: oggetto 2 → l'altro, oggetto 3 → di nuovo il primo, e così via. L'alternanza continua anche nei round successivi, senza ricominciare.
+- Il primo oggetto del **round 1** lo apre il Giocatore 1, quello del **round 2** il Giocatore 2, poi di nuovo il Giocatore 1, e così via (round dispari → G1, pari → G2). Niente sorteggio.
+- Dentro il round si alterna oggetto per oggetto: oggetto 2 → l'altro, oggetto 3 → di nuovo il primo, e così via. A ogni nuovo round l'alternanza riparte dall'apritore previsto per quel round.
+- La rivincita è una partita nuova: ricomincia dal Giocatore 1.
 
 ### 4.2 L'offerta
 Ogni offerta ha una **direzione** e un **importo**:

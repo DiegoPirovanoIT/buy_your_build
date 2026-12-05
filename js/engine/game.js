@@ -18,7 +18,7 @@ const fail = (code, message) => { throw new GameError(code, message); };
 
 /**
  * `scenarioIds` = the enabled scenarios to draw from. The rng is used only here: it picks the round
- * scenarios (no repeats), the first opener, and a seed stored in the state, from which startRound
+ * scenarios (no repeats) and a seed stored in the state, from which startRound
  * derives (deterministically) the item order of each round. The state therefore stays serializable.
  */
 export function createGame({ settings, scenarioIds, rng = createRng() } = {}) {
@@ -39,7 +39,6 @@ export function createGame({ settings, scenarioIds, rng = createRng() } = {}) {
     seed: rng.int(0, 0xffffffff),
     roundScenarioIds: rng.shuffle(pool).slice(0, rounds),
     roundIndex: 0,
-    currentOpener: rng.pick(['p1', 'p2']),
     round: null,
     results: [],
   };
@@ -48,6 +47,9 @@ export function createGame({ settings, scenarioIds, rng = createRng() } = {}) {
 function roundRng(state) {
   return createRng((state.seed + Math.imul(state.roundIndex + 1, 0x9e3779b1)) >>> 0);
 }
+
+/** Opener of the first item of a round: p1 on odd rounds (1st, 3rd...), p2 on even ones. Inside the round it alternates. */
+const roundOpener = (roundIndex) => (roundIndex % 2 === 0 ? 'p1' : 'p2');
 
 function openAuction(round, opener) {
   return createAuction({ itemId: round.itemOrder[round.itemIndex], opener, money: round.money });
@@ -73,7 +75,7 @@ export function startRound(state, scenario) {
     auction: null,
     verdict: null,
   };
-  round.auction = openAuction(round, state.currentOpener);
+  round.auction = openAuction(round, roundOpener(state.roundIndex));
   return { ...state, round };
 }
 
@@ -82,7 +84,7 @@ export function currentAuction(state) {
 }
 
 /**
- * Registers a finished auction: pays, assigns the item, flips the opener, opens the next auction.
+ * Registers a finished auction: pays, assigns the item, opens the next auction.
  * The auction must be the one given by `currentAuction`, then played with offer/accept: the engine checks
  * that item, opener and money are the ones it expects.
  */
@@ -107,9 +109,8 @@ export function applyAuction(state, auction) {
     itemIndex: round.itemIndex + 1,
     auction: null,
   };
-  const currentOpener = other(state.currentOpener); // alternation continues across items and rounds
-  if (next.itemIndex < next.itemOrder.length) next.auction = openAuction(next, currentOpener);
-  return { ...state, round: next, currentOpener };
+  if (next.itemIndex < next.itemOrder.length) next.auction = openAuction(next, other(auction.opener)); // alternates item by item
+  return { ...state, round: next };
 }
 
 export function isRoundOver(state) {

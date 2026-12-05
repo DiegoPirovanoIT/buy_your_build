@@ -19,6 +19,54 @@
       "emoji": "🏝️"
     },
     {
+      "id": "supereroe",
+      "file": "supereroe.json",
+      "title": "Crea il tuo supereroe",
+      "emoji": "🦸"
+    },
+    {
+      "id": "rapina-in-banca",
+      "file": "rapina-in-banca.json",
+      "title": "Il colpo in banca",
+      "emoji": "💰"
+    },
+    {
+      "id": "campeggio",
+      "file": "campeggio.json",
+      "title": "Weekend in campeggio",
+      "emoji": "⛺"
+    },
+    {
+      "id": "matrimonio",
+      "file": "matrimonio.json",
+      "title": "Il matrimonio perfetto",
+      "emoji": "💍"
+    },
+    {
+      "id": "gelato",
+      "file": "gelato.json",
+      "title": "La coppa gelato",
+      "emoji": "🍨"
+    },
+    {
+      "id": "stazione-spaziale",
+      "file": "stazione-spaziale.json",
+      "title": "Missione su Marte",
+      "emoji": "🚀"
+    },
+    {
+      "id": "castello-medievale",
+      "file": "castello-medievale.json",
+      "title": "Difendi il castello",
+      "emoji": "🏰"
+    },
+    {
+      "id": "setup-gaming",
+      "file": "setup-gaming.json",
+      "title": "La postazione gaming",
+      "emoji": "🎮"
+    },
+    {
       "id": "auto-di-lusso",
       "file": "auto-di-lusso.json",
       "title": "La tua auto di lusso",

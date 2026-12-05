@@ -5,16 +5,15 @@ import { createGame, gameSummary } from '../engine/game.js';
 import { createRng } from '../engine/rng.js';
 import { effectiveScenarioIds } from '../settings.js';
 import { loadScenario } from '../scenarios.js';
-import { countUp } from '../fx/countUp.js';
-import { launchConfetti } from '../fx/confetti.js';
+import { playFinale } from '../fx/finale.js';
 
 export default { mount, unmount };
 
-let alive = false;
+let mountId = 0; // bumped by every mount() and unmount(): a late async callback compares it with its own
 let cleanup = [];
 
 export function mount(root, params, ctx) {
-  alive = true;
+  const id = ++mountId;
   cleanup = [];
   const { store, router } = ctx;
   const game0 = store.get().game;
@@ -22,7 +21,7 @@ export function mount(root, params, ctx) {
   const screen = el('section', { class: 'screen screen--final' }, el('p', { class: 'muted', role: 'status' }, 'Calcolo il risultato…'));
   root.append(screen);
   Promise.all(game0.results.map((r) => loadScenario(r.scenarioId)))
-    .then((scenarios) => { if (alive) run(screen, scenarios, ctx); })
+    .then((scenarios) => { if (id === mountId) run(screen, scenarios, ctx, () => id === mountId); })
     .catch((error) => {
       console.error('final: cannot load the scenarios', error);
       screen.replaceChildren(
@@ -43,7 +42,7 @@ export function describeOutcome(summary, names, judgeMode) {
   return { title: `${names[summary.winner]} vince la partita!`, reason };
 }
 
-function run(screen, scenarios, ctx) {
+function run(screen, scenarios, ctx, isCurrent) {
   const { store, router, events } = ctx;
   const game = store.get().game;
   const names = playerNames(game);
@@ -55,7 +54,7 @@ function run(screen, scenarios, ctx) {
   const card = (id) => {
     const value = el('span', { class: 'final__score-value' }, '0');
     scoreValues[id] = value;
-    return el('div', { class: `final__card final__card--${id}${summary.winner === id ? ' is-winner' : ''}` },
+    return el('div', { class: `final__card final__card--${id}${summary.winner === id ? ' is-winner' : ''}`, 'data-stage': '2' },
       el('span', { class: 'final__name' }, names[id]),
       el('span', { class: 'final__label' }, 'Round vinti'),
       el('span', { class: 'final__rounds' }, summary.roundsWon[id]),
@@ -72,8 +71,10 @@ function run(screen, scenarios, ctx) {
       el('span', { class: 'final__round-scores muted' }, `${r.scores.p1} – ${r.scores.p2}`));
   }));
 
+  let detailsModal = null;
   const openDetails = () => {
-    const modal = createModal({
+    if (detailsModal) detailsModal.close();
+    detailsModal = createModal({
       title: 'Come sono stati calcolati i punteggi',
       content: el('div', { class: 'final__details' },
         human ? el('p', { class: 'muted' },
@@ -91,15 +92,16 @@ function run(screen, scenarios, ctx) {
         el('p', { class: 'final__total' }, `Totale: ${names.p1} ${summary.totalScore.p1} – ${names.p2} ${summary.totalScore.p2}`)),
       mount: true,
     });
-    cleanup.push(() => modal.close());
+    cleanup.push(() => detailsModal.close());
   };
 
   const rematch = () => {
-    const { settings, scenarioIndex } = store.get();
+    // One single source: the settings the finished game was played with (same scenario pool, budget, rounds, judge).
+    const { scenarioIndex } = store.get();
     try {
       const fresh = createGame({
         settings: game.settings,
-        scenarioIds: effectiveScenarioIds(settings, scenarioIndex.map((s) => s.id)),
+        scenarioIds: effectiveScenarioIds(game.settings, scenarioIndex.map((s) => s.id)),
         rng: createRng(),
       });
       store.update((s) => ({ ...s, game: fresh }));
@@ -116,36 +118,32 @@ function run(screen, scenarios, ctx) {
   };
 
   const message = el('p', { class: 'screen__message', role: 'alert', hidden: true });
+  const detailsBtn = createButton('Come sono stati calcolati i punteggi', { kind: 'secondary', block: true, onClick: openDetails });
+  detailsBtn.dataset.stage = '3';
 
   screen.replaceChildren(
     el('div', { class: `final__hero${summary.winner ? ` final__hero--${summary.winner}` : ''}` },
-      el('p', { class: 'final__trophy', 'aria-hidden': 'true' }, summary.winner ? '🏆' : '🤝'),
-      el('h1', { class: 'final__title' }, outcome.title),
-      el('p', { class: 'muted final__reason' }, outcome.reason)),
+      el('p', { class: 'final__suspense', 'aria-hidden': 'true' }, 'E il vincitore è…'),
+      el('p', { class: 'final__trophy', 'aria-hidden': 'true', 'data-stage': '1' }, summary.winner ? '🏆' : '🤝'),
+      el('h1', { class: 'final__title', 'data-stage': '1' }, outcome.title),
+      el('p', { class: 'muted final__reason', 'data-stage': '2' }, outcome.reason)),
     el('div', { class: 'final__cards' }, card('p1'), card('p2')),
-    el('section', { class: 'panel' },
+    el('section', { class: 'panel', 'data-stage': '3' },
       el('h2', { class: 'panel__title' }, 'Round per round'),
       roundsList),
     message,
-    createButton('Come sono stati calcolati i punteggi', { kind: 'secondary', block: true, onClick: openDetails }),
-    el('div', { class: 'final__actions' },
+    detailsBtn,
+    el('div', { class: 'final__actions', 'data-stage': '3' },
       createButton('Rivincita', { onClick: rematch }),
       createButton('Home', { kind: 'secondary', onClick: home })));
 
-  // Counter effect on the totals, then confetti for a winner.
-  let pending = 2;
-  const done = () => {
-    pending -= 1;
-    if (pending === 0 && summary.winner && alive) cleanup.push(launchConfetti());
-  };
-  for (const id of ['p1', 'p2']) {
-    cleanup.push(countUp(scoreValues[id], 0, summary.totalScore[id], { onDone: done }));
-  }
+  // Staged reveal (fx/finale.js): suspense, winner, counters, confetti. A tap skips it.
+  cleanup.push(playFinale(screen, { totals: summary.totalScore, scoreValues, hasWinner: !!summary.winner, isCurrent }));
   events.emit('game:end', { winner: summary.winner, summary });
 }
 
 export function unmount() {
-  alive = false;
+  mountId += 1;
   for (const fn of cleanup) fn();
   cleanup = [];
 }
