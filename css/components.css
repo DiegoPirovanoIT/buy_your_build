@@ -91,7 +91,7 @@
 .player-panel.is-turn { border-color: var(--pc); box-shadow: 0 0 0 3px var(--pc), var(--shadow); }
 .player-panel.is-turn .player-panel__turn { display: block; }
 
-/* ---------- Offer slider ---------- */
+/* ---------- Offer stepper ---------- */
 .offer {
   --pc: var(--p1);
   padding: var(--sp-3); background: var(--surface);
@@ -101,12 +101,20 @@
 .offer__title { font-size: var(--fs-sm); color: var(--text-dim); margin: 0 0 var(--sp-1); }
 .offer__summary { font-size: var(--fs-lg); font-weight: 800; min-height: 2.6em; margin-bottom: var(--sp-2); }
 .offer__row { display: flex; align-items: center; gap: var(--sp-2); }
-.offer__range { flex: 1; min-width: 0; height: var(--tap); accent-color: var(--pc); }
-.offer__ends { display: flex; justify-content: space-between; font-size: var(--fs-sm); color: var(--text-dim); }
-.offer__zero { text-align: center; }
+.offer__field { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; }
+.offer__input {
+  width: 100%; min-width: 0; height: calc(var(--tap) + var(--sp-2)); text-align: center; padding: 0 1.6em 0 0.4em;
+  font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 900; line-height: 1;
+  color: var(--text); background: var(--bg, transparent); border: 2px solid var(--pc); border-radius: var(--radius);
+  -webkit-appearance: none; appearance: none;
+}
+.offer__input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.offer__unit { position: absolute; right: var(--sp-3); font-family: var(--font-display); font-size: var(--fs-lg); color: var(--text-dim); pointer-events: none; }
+.offer__step { min-width: calc(var(--tap) + var(--sp-2)); min-height: calc(var(--tap) + var(--sp-2)); font-size: var(--fs-xl); touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.offer__ends { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text-dim); margin-top: var(--sp-1); }
 .offer__actions { display: flex; gap: var(--sp-2); margin-top: var(--sp-3); flex-wrap: wrap; }
 .offer__actions .btn { flex: 1 1 8rem; }
-.offer--blocked .offer__range { opacity: 0.4; }
+.offer--blocked .offer__field { opacity: 0.4; }
 
 /* ---------- Modal ---------- */
 .modal {

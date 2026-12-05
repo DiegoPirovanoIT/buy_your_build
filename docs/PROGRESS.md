@@ -82,6 +82,10 @@ Vedi "Note T10" in fondo.
 - Bug trovato: ricostruire l'icona del pulsante muto durante il pointerdown annullava il click; corretto.
 - Da ascoltare: bilanciamento volumi, gradevolezza dopo 30 minuti, musica, rullo e fanfara.
 
+## Note offer-stepper (2026-12-05, task/offer-stepper)
+- `createOfferSlider` -> `createOfferStepper` (`js/ui/components.js`): − / campo numerico editabile / +, senza `<input type=range>`; "Accetta" -> "Lascia" a sinistra, "Offri" a destra (D17). Il campo mostra l'importo senza segno; scrivere "N" mantiene la direzione corrente (a 0 vale "Lo prendo"), "-N" = "Lo do all'altro"; conferma con Invio/blur/pulsanti, snap al valore legale piu' vicino, testo vuoto o non numerico ripristina. Frecce su/giu' = +-1. − e + si ripetono tenendo premuto (accelerazione; si ferma sullo 0 quando lo attraversa). Motore e regole invariati.
+- Da provare su telefono vero: tastierino numerico iOS/Android (il tastierino numerico iOS puo' non avere il "-").
+
 ## Note T10 (QA)
 - **Provato con Playwright** (porta 8190, script in `/tmp/byb-pw/t10/`, fuori dal repo): 16 partite complete su 375/360/1280 con giudice auto/umano, mescola on/off, budget 5/20/200, 1 e 3 round, audio on/off e strategie diverse (accetta, casuale, regali, spendi tutto), 1 partita con reduced-motion, 19 partite da 1 round (una per scenario, 360 px, giudice umano). Dettaglio punteggi finale confrontato con i JSON degli scenari da un calcolo indipendente (oggetti, combo, descrizioni, totali): nessuna differenza. Nessun errore o avviso in console, nessun overflow orizzontale persistente.
 - **D16 verificata**: round 1 apre G1, round 2 G2, round 3 G1; dentro il round si alterna; rivincita da G1.

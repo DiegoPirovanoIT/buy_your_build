@@ -25,7 +25,7 @@
   <script type="module">
     import {
       el, createButton, createItemCard, createThumb, createItemImage, createPlayerPanel,
-      createOfferSlider, createModal, createScoreBadge, createScoreRow, createAuctionLayout,
+      createOfferStepper, createModal, createScoreBadge, createScoreRow, createAuctionLayout,
     } from '../js/ui/components.js';
 
     const items = [
@@ -79,33 +79,33 @@
         turnPanel.update({ isTurn: !t }); idlePanel.update({ isTurn: t });
       } }));
 
-    // Offer sliders
-    const opening = createOfferSlider({
+    // Offer steppers
+    const opening = createOfferStepper({
       player: marco, other: giulia, take: { min: 0, max: 12 }, give: { min: 1, max: 12 }, value: 0,
       onChange: (v, o) => say(`apertura valore ${v}, offerta ${JSON.stringify(o)}`),
       onOffer: (o) => say(`Offri ${JSON.stringify(o)}`),
     });
-    const counter = createOfferSlider({
+    const counter = createOfferStepper({
       player: giulia, other: marco, take: { min: 4, max: 7 }, give: null, value: 4, canAccept: true,
       onChange: (v, o) => say(`controfferta valore ${v}, offerta ${JSON.stringify(o)}`),
       onOffer: (o) => say(`Offri ${JSON.stringify(o)}`),
-      onAccept: () => say('Accetta'),
+      onAccept: () => say('Lascia'),
     });
     // After an opening the engine allows at most one of the two directions (the counter must flip the result).
-    const counterGive = createOfferSlider({
+    const counterGive = createOfferStepper({
       player: marco, other: giulia, take: null, give: { min: 6, max: 12 }, value: -6, canAccept: true,
     });
-    const broke = createOfferSlider({
+    const broke = createOfferStepper({
       player: giulia, other: marco, take: { min: 0, max: 0 }, give: null, value: 0,
     });
-    const brokeCounter = createOfferSlider({
+    const brokeCounter = createOfferStepper({
       player: giulia, other: marco, take: null, give: null, canAccept: true,
     });
-    section('Cursore offerta: apertura (da -12 a +12)', opening);
-    section('Cursore: controfferta, solo "lo prendo" (min 4, max 7)', counter);
-    section('Cursore: controfferta, solo "lo do all\'altro" (min 6, max 12)', counterGive);
-    section('Cursore: giocatore con 0 euro in apertura', broke);
-    section('Cursore: nessuna offerta possibile (solo Accetta)', brokeCounter);
+    section('Stepper offerta: apertura (da -12 a +12)', opening);
+    section('Stepper: controfferta, solo "lo prendo" (min 4, max 7)', counter);
+    section('Stepper: controfferta, solo "lo do all\'altro" (min 6, max 12)', counterGive);
+    section('Stepper: giocatore con 0 euro in apertura', broke);
+    section('Stepper: nessuna offerta possibile (solo Lascia)', brokeCounter);
 
     // Modal + score rows
     const rows = el('div', {},
@@ -125,7 +125,7 @@
         el('p', { class: 'auction__status' }, 'Bunker · Oggetto 4/10'),
         createItemCard(items[0]),
         el('p', { class: 'auction__status' }, 'Offerta: MARCO lo prende per 5 €'),
-        createOfferSlider({ player: giulia, other: marco, take: { min: 6, max: 7 }, give: null, value: 6, canAccept: true }),
+        createOfferStepper({ player: giulia, other: marco, take: { min: 6, max: 7 }, give: null, value: 6, canAccept: true }),
       ],
       panels: [
         createPlayerPanel({ ...marco, money: 12, items: items.slice(0, 2) }),
