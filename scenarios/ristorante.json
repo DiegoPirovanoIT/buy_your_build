@@ -1,0 +1,149 @@
+{
+  "id": "ristorante",
+  "title": "Apri il tuo ristorante",
+  "shortTitle": "Ristorante",
+  "emoji": "🍽️",
+  "description": "Affitto pagato, insegna appesa, prima sera di apertura. Con cosa riempi la tua cucina?",
+  "theme": {
+    "accent": "#c0392b"
+  },
+  "items": [
+    {
+      "id": "forno-legna",
+      "name": "Forno a legna",
+      "description": "Scalda a 450 gradi e profuma tutto il quartiere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wood_fire_brick_oven_for_baking_pizza.jpg?width=400",
+      "emoji": "🔥",
+      "score": 9
+    },
+    {
+      "id": "chef",
+      "name": "Chef stellato",
+      "description": "Impiatta come un pittore e urla come un generale.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chef_Kene.jpg?width=400",
+      "emoji": "👨‍🍳",
+      "score": 8
+    },
+    {
+      "id": "verdure",
+      "name": "Verdure fresche del mercato",
+      "description": "Comprate all'alba, direttamente dal contadino.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fresh_Vegetables_display_in_Iloilo_Terminal_Public_Market_08.jpg?width=400",
+      "emoji": "🥬",
+      "score": 7
+    },
+    {
+      "id": "cantina",
+      "name": "Cantina di vini",
+      "description": "Scaffali di bottiglie che fanno sembrare tutto più caro.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bottles_at_the_Schramsberg_wine_cellar.jpg?width=400",
+      "emoji": "🍷",
+      "score": 5
+    },
+    {
+      "id": "cameriere",
+      "name": "Cameriere gentile",
+      "description": "Sorride, consiglia e non sbaglia mai un ordine.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Waiter_carries_a_tray_with_drinks_and_desserts_in_a_cafe.jpg?width=400",
+      "emoji": "🤵",
+      "score": 4
+    },
+    {
+      "id": "espresso",
+      "name": "Macchina del caffè",
+      "description": "Il caffè finale che perdona anche il conto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Espresso_machine_in_caf%C3%A9.jpg?width=400",
+      "emoji": "☕",
+      "score": 4
+    },
+    {
+      "id": "tavolo",
+      "name": "Tavolo apparecchiato",
+      "description": "Tovaglia, posate e bicchieri: il minimo sindacale.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Table_set_for_dinner_in_a_restaurant.jpg?width=400",
+      "emoji": "🪑",
+      "score": 3
+    },
+    {
+      "id": "menu",
+      "name": "Menù di quaranta pagine",
+      "description": "Nessuno sa cosa ordinare, la cucina neppure cosa cucinare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Menu_du_jour_d'un_restaurant_asiatique_lyonnais_en_2017.jpg?width=400",
+      "emoji": "📜",
+      "score": -2
+    },
+    {
+      "id": "microonde",
+      "name": "Forno a microonde",
+      "description": "Fa tutto in due minuti. Anche rovinarti la recensione.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Microwave_Oven.jpg?width=400",
+      "emoji": "📟",
+      "score": -5
+    },
+    {
+      "id": "scarafaggio",
+      "name": "Scarafaggio in dispensa",
+      "description": "Un ospite fisso che non lascia mance.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cockroach_May_2007-1.jpg?width=400",
+      "emoji": "🪳",
+      "score": -8
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "forno-legna",
+        "verdure"
+      ],
+      "score": 6,
+      "label": "Margherita da applausi",
+      "description": "Il forno a legna dà la cottura, le verdure fresche il sapore: i clienti tornano."
+    },
+    {
+      "items": [
+        "chef",
+        "verdure"
+      ],
+      "score": 5,
+      "label": "Materia prima nobile",
+      "description": "Un grande chef con ingredienti freschi crea piatti che finiscono sui giornali."
+    },
+    {
+      "items": [
+        "tavolo",
+        "cameriere",
+        "espresso"
+      ],
+      "score": 7,
+      "label": "Servizio completo",
+      "description": "Dal tavolo apparecchiato al caffè finale: il cliente si sente coccolato dall'inizio alla fine."
+    },
+    {
+      "items": [
+        "chef",
+        "microonde"
+      ],
+      "score": -6,
+      "label": "Lo chef si licenzia",
+      "description": "Vedere il suo sugo scaldato nel microonde gli spezza il cuore. Fa le valigie."
+    },
+    {
+      "items": [
+        "forno-legna",
+        "microonde"
+      ],
+      "score": -4,
+      "label": "Doppione offensivo",
+      "description": "Due forni per lo stesso lavoro: il forno a legna si sente un soprammobile da 3000 euro."
+    },
+    {
+      "items": [
+        "scarafaggio",
+        "verdure"
+      ],
+      "score": -5,
+      "label": "Ospite nell'insalata",
+      "description": "Lo scarafaggio fa un giro tra le verdure e un cliente lo trova nel piatto."
+    }
+  ]
+}

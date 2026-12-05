@@ -1,0 +1,158 @@
+{
+  "id": "serata-film",
+  "title": "Serata film sul divano",
+  "shortTitle": "Serata film",
+  "emoji": "🍿",
+  "description": "Luci basse, telefono in silenzioso e un film da scegliere. Cosa serve per la serata perfetta?",
+  "theme": {
+    "accent": "#d35400"
+  },
+  "items": [
+    {
+      "id": "divano",
+      "name": "Divano enorme",
+      "description": "Morbido, profondo e quasi impossibile da lasciare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Couch-furniture-living-room-sofa_(24300293356).jpg?width=400",
+      "emoji": "🛋️",
+      "score": 8
+    },
+    {
+      "id": "proiettore",
+      "name": "Proiettore da cinema",
+      "description": "Trasforma il muro bianco nello schermo da cento pollici.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/16_mm_home_projector_1930's_-_no_manufacturer.jpg?width=400",
+      "emoji": "📽️",
+      "score": 8
+    },
+    {
+      "id": "popcorn",
+      "name": "Ciotola di popcorn",
+      "description": "Si sente solo il crunch, il resto è silenzio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_Popcorn_(Unsplash).jpg?width=400",
+      "emoji": "🍿",
+      "score": 8
+    },
+    {
+      "id": "plaid",
+      "name": "Plaid di lana",
+      "description": "Caldo, morbido e perfetto per nascondersi nei film horror.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Blanket_(AM_2007.16.1-4).jpg?width=400",
+      "emoji": "🧣",
+      "score": 6
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza a domicilio",
+      "description": "Arriva proprio quando parte la scena clou.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Margherita_pizza_on_plate.jpg?width=400",
+      "emoji": "🍕",
+      "score": 5
+    },
+    {
+      "id": "telecomando",
+      "name": "Telecomando",
+      "description": "Potere assoluto sul salotto: chi lo ha, comanda.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Television_remote_control_-_unbranded-4028.jpg?width=400",
+      "emoji": "📺",
+      "score": 4
+    },
+    {
+      "id": "gelato",
+      "name": "Vaschetta di gelato",
+      "description": "Cucchiaio nel pugno e film che passa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Neapolitan_ice_cream_UK.JPG?width=400",
+      "emoji": "🍨",
+      "score": 3
+    },
+    {
+      "id": "aspirapolvere",
+      "name": "Aspirapolvere",
+      "description": "Ha sempre voglia di partire proprio ora.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/True_Hepa_Vacuum_Cleaner.jpg?width=400",
+      "emoji": "🧹",
+      "score": -5
+    },
+    {
+      "id": "documenti",
+      "name": "Pila di documenti di lavoro",
+      "description": "Sono lì e ti aspettano. Il film non basta a dimenticarli.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stack_of_ringless_binders.jpg?width=400",
+      "emoji": "📚",
+      "score": -3
+    },
+    {
+      "id": "smartphone",
+      "name": "Smartphone con notifiche",
+      "description": "Si illumina ogni cinque minuti: che c'è di così urgente?",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Smartphone_display_screen.jpg?width=400",
+      "emoji": "📱",
+      "score": -5
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "divano",
+        "plaid"
+      ],
+      "score": 6,
+      "label": "Nido perfetto",
+      "description": "Plaid sul divano profondo: ti ci sistemi in tre secondi e non esci più."
+    },
+    {
+      "items": [
+        "divano",
+        "popcorn",
+        "proiettore"
+      ],
+      "score": 8,
+      "label": "Cinema in salotto",
+      "description": "Proiettore sul muro, popcorn in grembo e divano morbido: sembra davvero la sala."
+    },
+    {
+      "items": [
+        "pizza",
+        "gelato"
+      ],
+      "score": 4,
+      "label": "Cena e dessert",
+      "description": "Pizza calda e gelato freddo: la serata non ha mai bisogno di altro."
+    },
+    {
+      "items": [
+        "popcorn",
+        "pizza"
+      ],
+      "score": -3,
+      "label": "Doppia cena salata",
+      "description": "Pizza e popcorn insieme: tanto sale unto, e dopo un'ora hai sete e il divano è sporco."
+    },
+    {
+      "items": [
+        "smartphone",
+        "proiettore"
+      ],
+      "score": -5,
+      "label": "Luce sul muro",
+      "description": "Lo smartphone illumina la stanza mentre il proiettore cerca il buio: film rovinato."
+    },
+    {
+      "items": [
+        "aspirapolvere",
+        "popcorn"
+      ],
+      "score": -4,
+      "label": "Briciole ovunque",
+      "description": "Il popcorn finisce a terra e a metà film parte la pulizia con l'aspirapolvere."
+    },
+    {
+      "items": [
+        "documenti",
+        "pizza"
+      ],
+      "score": -3,
+      "label": "Unto sui documenti",
+      "description": "Una fetta di pizza sulla pila di fogli e il lunedì sarà un incubo."
+    }
+  ]
+}

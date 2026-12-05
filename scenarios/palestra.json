@@ -1,0 +1,157 @@
+{
+  "id": "palestra",
+  "title": "La palestra in casa",
+  "shortTitle": "Palestra in casa",
+  "emoji": "🏋️",
+  "description": "Il garage è vuoto e la tessera della palestra scaduta. Cosa serve per diventare un fisico da copertina?",
+  "theme": {
+    "accent": "#e74c3c"
+  },
+  "items": [
+    {
+      "id": "bilanciere",
+      "name": "Bilanciere olimpico",
+      "description": "Ferro, dischi e il rumore di chi sta davvero faticando.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Olympic_barbell.jpg?width=400",
+      "emoji": "🏋️",
+      "score": 9
+    },
+    {
+      "id": "manubri",
+      "name": "Set di manubri",
+      "description": "Piccoli, versatili e perfetti per farsi vedere dal vicino.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dumbells_and_free_weights_in_a_gym.jpg?width=400",
+      "emoji": "💪",
+      "score": 8
+    },
+    {
+      "id": "panca",
+      "name": "Panca piana",
+      "description": "Il trono di chi sogna pettorali da supereroe.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Weight_Bench_set.jpg?width=400",
+      "emoji": "🛋️",
+      "score": 8
+    },
+    {
+      "id": "tapis",
+      "name": "Tapis roulant",
+      "description": "Corri per ore senza spostarti di un centimetro.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Treadmill_from_Viking_Sport,_front.jpg?width=400",
+      "emoji": "🏃",
+      "score": 6
+    },
+    {
+      "id": "kettlebell",
+      "name": "Kettlebell",
+      "description": "Una palla di ferro con maniglia e pessimo carattere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Competition_kettlebell_16_kilo.jpg?width=400",
+      "emoji": "🔔",
+      "score": 5
+    },
+    {
+      "id": "tappetino",
+      "name": "Tappetino yoga",
+      "description": "Per addominali, stretching e riposini mascherati.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoga_mat.jpg?width=400",
+      "emoji": "🧘",
+      "score": 4
+    },
+    {
+      "id": "corda",
+      "name": "Corda per saltare",
+      "description": "Costa poco, scalda tutto e ti cade sulle caviglie.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ghanaian_kid_(skipping_rope)_02.jpg?width=400",
+      "emoji": "🪢",
+      "score": 3
+    },
+    {
+      "id": "fitball",
+      "name": "Fitball",
+      "description": "Un grosso pallone su cui si cade più che ci si allena.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fitball_Group_Fitness_Class.JPG?width=400",
+      "emoji": "🔵",
+      "score": 2
+    },
+    {
+      "id": "ciambelle",
+      "name": "Scatola di ciambelle",
+      "description": "Il premio dopo il primo squat. E dopo il secondo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate_donuts_1.jpg?width=400",
+      "emoji": "🍩",
+      "score": -5
+    },
+    {
+      "id": "poltrona",
+      "name": "Poltrona reclinabile",
+      "description": "Troppo comoda: il programma finisce in una pennichella.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Reclining_Armchair_MET_ADA3267.jpg?width=400",
+      "emoji": "🪑",
+      "score": -5
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "bilanciere",
+        "panca"
+      ],
+      "score": 7,
+      "label": "Panca da campioni",
+      "description": "Il bilanciere serve una panca per le distensioni: pettorali garantiti."
+    },
+    {
+      "items": [
+        "kettlebell",
+        "corda"
+      ],
+      "score": 4,
+      "label": "Circuito funzionale",
+      "description": "Swing di kettlebell e salti con la corda formano un circuito da fiatone."
+    },
+    {
+      "items": [
+        "tappetino",
+        "fitball"
+      ],
+      "score": 4,
+      "label": "Mezz'ora di pilates",
+      "description": "Il tappetino protegge la schiena, il fitball fa lavorare gli addominali."
+    },
+    {
+      "items": [
+        "manubri",
+        "kettlebell"
+      ],
+      "score": -4,
+      "label": "Troppo ferro tondo",
+      "description": "Manubri e kettlebell fanno gli stessi esercizi: il secondo non aggiunge nulla."
+    },
+    {
+      "items": [
+        "tapis",
+        "corda"
+      ],
+      "score": -3,
+      "label": "Doppio cardio",
+      "description": "Corda e tapis fanno lo stesso: una delle due finirà sul gancio."
+    },
+    {
+      "items": [
+        "ciambelle",
+        "tapis"
+      ],
+      "score": -5,
+      "label": "Ciambella da bruciare",
+      "description": "Ogni chilometro sul tapis viene cancellato da due ciambelle."
+    },
+    {
+      "items": [
+        "poltrona",
+        "tapis"
+      ],
+      "score": -4,
+      "label": "Stenditoio",
+      "description": "Con la poltrona vicina, il tapis diventa appendiabiti e la corsa slitta a lunedì."
+    }
+  ]
+}

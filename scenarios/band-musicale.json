@@ -1,0 +1,167 @@
+{
+  "id": "band-musicale",
+  "title": "Forma una band rock",
+  "shortTitle": "Band rock",
+  "emoji": "🎸",
+  "description": "Il garage è libero, il vicinato è all'oscuro. Quali strumenti portano la tua band al festival?",
+  "theme": {
+    "accent": "#8e44ad"
+  },
+  "items": [
+    {
+      "id": "chitarra",
+      "name": "Chitarra elettrica",
+      "description": "Sei corde, un assolo e tanta presunzione.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Guitarra_el%C3%A9ctrica.JPG?width=400",
+      "emoji": "🎸",
+      "score": 8
+    },
+    {
+      "id": "batteria",
+      "name": "Batteria",
+      "description": "Cuore pulsante della band e incubo dei vicini.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_drum_kit_made_by_Mapex_Drums_-_Cacon_Photos-_Copyleft_-_Creative_Commons_01.jpg?width=400",
+      "emoji": "🥁",
+      "score": 8
+    },
+    {
+      "id": "amplificatore",
+      "name": "Amplificatore a valvole",
+      "description": "Con la manopola su 11 si sente fino in Svizzera.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_close_view_of_a_vintage_guitar_amplifier.jpg?width=400",
+      "emoji": "🔊",
+      "score": 7
+    },
+    {
+      "id": "basso",
+      "name": "Basso elettrico",
+      "description": "Nessuno lo nota finché non smette di suonare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/0-ESP_Ltd_F_255_electric_bass_guitar_body_08.jpg?width=400",
+      "emoji": "🎸",
+      "score": 6
+    },
+    {
+      "id": "microfono",
+      "name": "Microfono da palco",
+      "description": "Serve a un cantante che si crede Freddie Mercury.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Shure_SM58.jpg?width=400",
+      "emoji": "🎤",
+      "score": 5
+    },
+    {
+      "id": "sintetizzatore",
+      "name": "Sintetizzatore",
+      "description": "Tutti i suoni del mondo, compreso quello di un clacson.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kurzweil_Synthesizer_and_MIDI_Keyboard_Controller_PC3K6.jpg?width=400",
+      "emoji": "🎹",
+      "score": 4
+    },
+    {
+      "id": "furgone",
+      "name": "Furgone da tour",
+      "description": "Per portare tutto in giro, anche l'odore di sudore.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Fiat_Ducato_Campervan_2006.jpg?width=400",
+      "emoji": "🚐",
+      "score": 3
+    },
+    {
+      "id": "luci",
+      "name": "Luci da palco",
+      "description": "Fumo, colori e un po' di epilessia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beach-Please-2022-main-stage-green-lights.jpg?width=400",
+      "emoji": "💡",
+      "score": 3
+    },
+    {
+      "id": "triangolo",
+      "name": "Triangolo",
+      "description": "Din. Fine del suo contributo musicale.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Triangle_MET_204948.jpg?width=400",
+      "emoji": "🔺",
+      "score": -4
+    },
+    {
+      "id": "flauto-dolce",
+      "name": "Flauto dolce",
+      "description": "Il suono dell'ottava elementare, a pieno volume.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Recorders_made_by_Jack_Darach.jpg?width=400",
+      "emoji": "🪈",
+      "score": -6
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "chitarra",
+        "amplificatore"
+      ],
+      "score": 7,
+      "label": "Muro di suono",
+      "description": "La chitarra senza ampli è un pettine con le corde. Con l'ampli fa tremare i muri."
+    },
+    {
+      "items": [
+        "batteria",
+        "basso"
+      ],
+      "score": 6,
+      "label": "Sezione ritmica",
+      "description": "Batteria e basso insieme tengono il tempo e fanno muovere i piedi al pubblico."
+    },
+    {
+      "items": [
+        "chitarra",
+        "batteria",
+        "microfono"
+      ],
+      "score": 8,
+      "label": "Rock puro",
+      "description": "Chitarra, batteria e voce: bastano tre elementi per un pezzo da stadio."
+    },
+    {
+      "items": [
+        "microfono",
+        "luci"
+      ],
+      "score": 4,
+      "label": "Frontman in luce",
+      "description": "Un cantante sotto i riflettori si sente una rockstar e canta meglio."
+    },
+    {
+      "items": [
+        "triangolo",
+        "flauto-dolce"
+      ],
+      "score": -5,
+      "label": "Recita scolastica",
+      "description": "Triangolo e flauto dolce: la band sembra la prima elementare in gita."
+    },
+    {
+      "items": [
+        "flauto-dolce",
+        "amplificatore"
+      ],
+      "score": -5,
+      "label": "Flauto amplificato",
+      "description": "Il flauto dolce a tutto volume nell'ampli fa scappare anche i fan più fedeli."
+    },
+    {
+      "items": [
+        "sintetizzatore",
+        "basso"
+      ],
+      "score": -3,
+      "label": "Note doppie",
+      "description": "Il synth suona le stesse note del basso: si pestano i piedi nella stessa fascia."
+    },
+    {
+      "items": [
+        "triangolo",
+        "batteria"
+      ],
+      "score": -4,
+      "label": "Din inudibile",
+      "description": "Con la batteria a piena potenza nessuno sentirà mai il triangolo."
+    }
+  ]
+}
