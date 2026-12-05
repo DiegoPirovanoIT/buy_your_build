@@ -16,10 +16,12 @@
 | T5 | Router, Home, Impostazioni | ✅ | task/T5-app-shell | unito a main |
 | T6 | Flusso del round (intro, asta, giudice, risultato) | ✅ | task/T6-T7-game-screens | unito a main |
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
-| T8 | Grafica e animazioni | ⬜ | | dipende da T7 |
+| T8 | Grafica e animazioni | ⬜ | | parte dopo le correzioni della revisione Fasi 2–3 |
 | T9 | Audio | 🟡 | task/T9-audio | in corso |
 | T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
-| T11+ | Pacchetti di scenari fino a 50 | ⬜ | | dopo T3 |
+| T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
+| T12 | Pacchetto scenari temi 12–19 | 🟡 | task/T12-scenarios | in corso |
+| T13+ | Altri pacchetti fino a 50 | ⬜ | | |
 
 Scenari pubblicati: **3 / 50**
 
