@@ -1,0 +1,149 @@
+{
+  "id": "startup",
+  "title": "Fonda una startup",
+  "shortTitle": "Startup",
+  "emoji": "🚀",
+  "description": "Hai un'idea geniale e nessuno stipendio. Cosa ti serve per diventare un unicorno?",
+  "theme": {
+    "accent": "#6c5ce7"
+  },
+  "items": [
+    {
+      "id": "investimento",
+      "name": "Sacco di soldi dagli investitori",
+      "description": "Il carburante che tiene acceso il progetto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bag_of_money.png?width=400",
+      "emoji": "💰",
+      "score": 9
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop potente",
+      "description": "Dove nasce ogni riga di codice e ogni slide.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Schenker_VIA14_Laptop_asv2021-01.jpg?width=400",
+      "emoji": "💻",
+      "score": 8
+    },
+    {
+      "id": "garage",
+      "name": "Garage",
+      "description": "Il posto dove tutte le grandi aziende iniziano.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Two-Car_Garage.jpg?width=400",
+      "emoji": "🏠",
+      "score": 6
+    },
+    {
+      "id": "server",
+      "name": "Server nel cloud",
+      "description": "Regge migliaia di utenti senza sudare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimedia_Servers-0001_42.jpg?width=400",
+      "emoji": "🗄️",
+      "score": 6
+    },
+    {
+      "id": "post-it",
+      "name": "Lavagna di post-it",
+      "description": "Ogni idea ha il suo colore e il suo posto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sticky_Notes_in_different_colors.jpg?width=400",
+      "emoji": "🗒️",
+      "score": 5
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza a mezzanotte",
+      "description": "Il carburante dei programmatori in ritardo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pizza_Box_(49522718298).jpg?width=400",
+      "emoji": "🍕",
+      "score": 4
+    },
+    {
+      "id": "energy-drink",
+      "name": "Energy drink",
+      "description": "Sveglia il team ma non il giorno dopo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Energy_Drink_Display.jpg?width=400",
+      "emoji": "🥤",
+      "score": 3
+    },
+    {
+      "id": "biliardo",
+      "name": "Tavolo da biliardo",
+      "description": "Per l'ufficio cool: nessuno ci gioca mai.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Billiards_table_4.jpg?width=400",
+      "emoji": "🎱",
+      "score": -4
+    },
+    {
+      "id": "grattacielo",
+      "name": "Ufficio in un grattacielo",
+      "description": "Vista mozzafiato e affitto altrettanto mozzafiato.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Skyscraper_Los_Angeles_Downtown_2013.jpg?width=400",
+      "emoji": "🏢",
+      "score": -5
+    },
+    {
+      "id": "insegna-neon",
+      "name": "Insegna al neon",
+      "description": "Costa tanto e non porta nessun cliente.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Neon.JPG?width=400",
+      "emoji": "💡",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "laptop",
+        "garage"
+      ],
+      "score": 5,
+      "label": "Mito del garage",
+      "description": "Un laptop e un garage: così sono nate le più grandi aziende, senza uffici da pagare."
+    },
+    {
+      "items": [
+        "laptop",
+        "server"
+      ],
+      "score": 4,
+      "label": "Prodotto online",
+      "description": "Il laptop scrive il codice e il server lo mette online per tutti: la tua app va in rete."
+    },
+    {
+      "items": [
+        "post-it",
+        "pizza",
+        "energy-drink"
+      ],
+      "score": 6,
+      "label": "Notte di sprint",
+      "description": "Lavagna, pizza e energy drink: il team lavora tutta la notte e la mattina consegna la versione nuova."
+    },
+    {
+      "items": [
+        "investimento",
+        "grattacielo"
+      ],
+      "score": -6,
+      "label": "Soldi bruciati",
+      "description": "I soldi degli investitori finiscono in affitto e arredi: in sei mesi non ti resta più nulla per sviluppare."
+    },
+    {
+      "items": [
+        "investimento",
+        "biliardo"
+      ],
+      "score": -4,
+      "label": "Spreco da ufficio",
+      "description": "I fondi vanno nel tavolo da biliardo: gli investitori vedono lusso, non prodotto."
+    },
+    {
+      "items": [
+        "grattacielo",
+        "insegna-neon"
+      ],
+      "score": -3,
+      "label": "Facciata che costa",
+      "description": "Un grattacielo con insegna al neon gonfia le spese: nessun cliente alza lo sguardo."
+    }
+  ]
+}

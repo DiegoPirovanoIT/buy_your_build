@@ -113,6 +113,66 @@
       "file": "squadra-di-calcio.json",
       "title": "La squadra di calcio 5 contro 5",
       "emoji": "⚽"
+    },
+    {
+      "id": "mago",
+      "file": "mago.json",
+      "title": "Il kit del mago",
+      "emoji": "🧙"
+    },
+    {
+      "id": "ufficio",
+      "file": "ufficio.json",
+      "title": "L'ufficio ideale",
+      "emoji": "💼"
+    },
+    {
+      "id": "settimana-bianca",
+      "file": "settimana-bianca.json",
+      "title": "Settimana bianca",
+      "emoji": "⛷️"
+    },
+    {
+      "id": "burger",
+      "file": "burger.json",
+      "title": "L'hamburger gourmet",
+      "emoji": "🍔"
+    },
+    {
+      "id": "sopravvivenza-giungla",
+      "file": "sopravvivenza-giungla.json",
+      "title": "Sopravvivi nella giungla",
+      "emoji": "🌴"
+    },
+    {
+      "id": "spia-segreta",
+      "file": "spia-segreta.json",
+      "title": "L'equipaggiamento della spia",
+      "emoji": "🕵️"
+    },
+    {
+      "id": "parco-divertimenti",
+      "file": "parco-divertimenti.json",
+      "title": "Il parco divertimenti",
+      "emoji": "🎢"
+    },
+    {
+      "id": "cena-di-natale",
+      "file": "cena-di-natale.json",
+      "title": "La cena di Natale",
+      "emoji": "🎄"
+    },
+    {
+      "id": "zaino-scuola",
+      "file": "zaino-scuola.json",
+      "title": "Lo zaino per la scuola",
+      "emoji": "🎒"
+    },
+    {
+      "id": "startup",
+      "file": "startup.json",
+      "title": "Fonda una startup",
+      "emoji": "🚀"
     }
   ]
 }

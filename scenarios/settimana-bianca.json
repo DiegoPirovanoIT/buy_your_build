@@ -1,0 +1,149 @@
+{
+  "id": "settimana-bianca",
+  "title": "Settimana bianca",
+  "shortTitle": "Settimana bianca",
+  "emoji": "⛷️",
+  "description": "Neve fresca, sole alto e una sola valigia. Che cosa carichi sul pullman per le piste?",
+  "theme": {
+    "accent": "#5aa9e6"
+  },
+  "items": [
+    {
+      "id": "sci",
+      "name": "Sci da pista",
+      "description": "Lunghi, veloci e perfetti sulle piste battute.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rossignol_Experience_88_Ti_Skis.jpg?width=400",
+      "emoji": "🎿",
+      "score": 8
+    },
+    {
+      "id": "scarponi",
+      "name": "Scarponi da sci",
+      "description": "Rigidi e scomodi, ma tengono il piede dove serve.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bob's_ski_boots.jpg?width=400",
+      "emoji": "🥾",
+      "score": 7
+    },
+    {
+      "id": "skipass",
+      "name": "Skipass settimanale",
+      "description": "Senza questo tesserino gli impianti restano chiusi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dolomiti_Superski_Skipass.jpg?width=400",
+      "emoji": "🎫",
+      "score": 7
+    },
+    {
+      "id": "giacca",
+      "name": "Giacca imbottita",
+      "description": "Isola dal vento a venti gradi sotto zero.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Skieur.jpg?width=400",
+      "emoji": "🧥",
+      "score": 6
+    },
+    {
+      "id": "casco",
+      "name": "Casco integrale",
+      "description": "Non è bello, ma salva la testa nelle cadute.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ski_Patroller.jpg?width=400",
+      "emoji": "⛑️",
+      "score": 5
+    },
+    {
+      "id": "maschera",
+      "name": "Maschera da sci",
+      "description": "Protegge dal riverbero e dalle raffiche di neve.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Skier_wearing_goggles_and_blue_jacket_(cropped_to_focus_on_helmet_and_goggles).jpg?width=400",
+      "emoji": "🥽",
+      "score": 5
+    },
+    {
+      "id": "snowboard",
+      "name": "Snowboard",
+      "description": "Tavola da curve larghe, per chi ama cadere con stile.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White-Snowboard-With-Bindings.jpg?width=400",
+      "emoji": "🏂",
+      "score": 6
+    },
+    {
+      "id": "cioccolata",
+      "name": "Cioccolata calda",
+      "description": "Densa e fumante, il premio dopo l'ultima discesa.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cup_of_Hot_Chocolate.jpg?width=400",
+      "emoji": "☕",
+      "score": 4
+    },
+    {
+      "id": "infradito",
+      "name": "Infradito",
+      "description": "Ottime per la spiaggia, discutibili sul ghiaccio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Green_flip_flops_on_red_background.jpg?width=400",
+      "emoji": "🩴",
+      "score": -5
+    },
+    {
+      "id": "ombrellone",
+      "name": "Ombrellone",
+      "description": "Fa ombra dove la neve non sa che farsene.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Stacked_beach_umbrellas_01.jpg?width=400",
+      "emoji": "⛱️",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "sci",
+        "scarponi",
+        "skipass"
+      ],
+      "score": 8,
+      "label": "Set da pista",
+      "description": "Sci ai piedi, scarponi agganciati e skipass in tasca: sali sul primo impianto senza intoppi."
+    },
+    {
+      "items": [
+        "casco",
+        "maschera"
+      ],
+      "score": 4,
+      "label": "Testa al sicuro",
+      "description": "Il casco protegge la testa e la maschera gli occhi: nessuna caduta ti ferma o ti acceca."
+    },
+    {
+      "items": [
+        "giacca",
+        "cioccolata"
+      ],
+      "score": 3,
+      "label": "Pausa al rifugio",
+      "description": "Giacca addosso e tazza fumante tra le mani: la sosta a quota 2000 diventa il momento migliore."
+    },
+    {
+      "items": [
+        "sci",
+        "snowboard"
+      ],
+      "score": -6,
+      "label": "Doppio attrezzo",
+      "description": "Avere sia sci sia snowboard vuol dire portare il doppio del peso senza riuscire a usarli entrambi."
+    },
+    {
+      "items": [
+        "infradito",
+        "scarponi"
+      ],
+      "score": -4,
+      "label": "Piedi in crisi",
+      "description": "Due paia di calzature opposte: scegli quelle sbagliate e i piedi congelano o fanno male."
+    },
+    {
+      "items": [
+        "ombrellone",
+        "giacca"
+      ],
+      "score": -3,
+      "label": "Stagioni confuse",
+      "description": "Ti presenti con ombrellone e giacca: il maestro di sci ti manda a casa a farti spiegare."
+    }
+  ]
+}

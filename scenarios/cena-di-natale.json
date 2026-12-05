@@ -1,0 +1,149 @@
+{
+  "id": "cena-di-natale",
+  "title": "La cena di Natale",
+  "shortTitle": "Natale",
+  "emoji": "🎄",
+  "description": "Tutta la famiglia è a tavola: scegli cosa servire (e cosa nascondere).",
+  "theme": {
+    "accent": "#b5232d"
+  },
+  "items": [
+    {
+      "id": "tacchino",
+      "name": "Tacchino ripieno",
+      "description": "Il re della tavola, arrostito per ore con le castagne.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Roast_Turkey_with_vegetables.jpg?width=400",
+      "emoji": "🦃",
+      "score": 8
+    },
+    {
+      "id": "panettone",
+      "name": "Panettone artigianale",
+      "description": "Soffice, con canditi e uvetta: il dolce simbolo del Natale.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Panettone_aufgeschnitten_freigestellt.jpg?width=400",
+      "emoji": "🎂",
+      "score": 7
+    },
+    {
+      "id": "spumante",
+      "name": "Spumante",
+      "description": "Il tappo che salta apre ufficialmente la cena.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Collection_Sparkling_wine_white_Lion_Gri.jpg?width=400",
+      "emoji": "🍾",
+      "score": 6
+    },
+    {
+      "id": "albero",
+      "name": "Albero di Natale",
+      "description": "Luci, palline e un puntale che brilla in salotto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_Tree_and_Presents.jpg?width=400",
+      "emoji": "🎄",
+      "score": 6
+    },
+    {
+      "id": "pandoro",
+      "name": "Pandoro",
+      "description": "Soffice, dorato e leggero come una nuvola di zucchero a velo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pandoro_di_Verona.jpg?width=400",
+      "emoji": "🍰",
+      "score": 6
+    },
+    {
+      "id": "tombola",
+      "name": "Tombola",
+      "description": "Numeri e risate dopo cena, fino a tarda notte.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tombola_(4756192696).jpg?width=400",
+      "emoji": "🎲",
+      "score": 5
+    },
+    {
+      "id": "presepe",
+      "name": "Presepe",
+      "description": "Statuine, muschio e la capanna illuminata.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Marktzeuln_Christmas_crib-20190106-RM-164712.jpg?width=400",
+      "emoji": "🕯️",
+      "score": 4
+    },
+    {
+      "id": "vischio",
+      "name": "Vischio",
+      "description": "Appeso alla porta: chi ci passa sotto deve baciarsi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mistletoe-apple-tree.jpg?width=400",
+      "emoji": "🌿",
+      "score": 3
+    },
+    {
+      "id": "cavolini",
+      "name": "Cavolini di Bruxelles",
+      "description": "Verdi, amari e amati da pochissimi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brussels_sprouts_on_white_background_5849.jpg?width=400",
+      "emoji": "🥬",
+      "score": -4
+    },
+    {
+      "id": "bilancia",
+      "name": "Bilancia",
+      "description": "Ti dice a gennaio quanto hai mangiato davvero.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Balance_scale_IMGP9722.jpg?width=400",
+      "emoji": "⚖️",
+      "score": -4
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "panettone",
+        "spumante"
+      ],
+      "score": 5,
+      "label": "Brindisi di mezzanotte",
+      "description": "Il panettone con lo spumante cattura ogni famiglia: dolce e bollicine chiudono la cena alla grande."
+    },
+    {
+      "items": [
+        "albero",
+        "presepe",
+        "tombola"
+      ],
+      "score": 6,
+      "label": "Tradizione di famiglia",
+      "description": "Albero, presepe e tombola riuniscono nonni e nipoti: nessuno guarda il telefono per ore."
+    },
+    {
+      "items": [
+        "tombola",
+        "vischio"
+      ],
+      "score": 3,
+      "label": "Sorteggio romantico",
+      "description": "Chi vince la tombola sceglie con chi stare sotto il vischio: tanti baci e tante risate."
+    },
+    {
+      "items": [
+        "panettone",
+        "pandoro"
+      ],
+      "score": -6,
+      "label": "Dolci gemelli",
+      "description": "Panettone e pandoro sono lo stesso dolce natalizio: a tavola ne avanzi uno e ci metti giorni."
+    },
+    {
+      "items": [
+        "bilancia",
+        "tacchino"
+      ],
+      "score": -5,
+      "label": "Pesata dopo il tacchino",
+      "description": "Salire sulla bilancia con il tacchino ancora sullo stomaco rovina l'umore e la festa."
+    },
+    {
+      "items": [
+        "cavolini",
+        "pandoro"
+      ],
+      "score": -3,
+      "label": "Salato contro dolce",
+      "description": "I cavolini amari accanto al pandoro dolce lasciano in bocca un gusto che nessuno apprezza."
+    }
+  ]
+}

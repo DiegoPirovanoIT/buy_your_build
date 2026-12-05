@@ -1,0 +1,148 @@
+{
+  "id": "sopravvivenza-giungla",
+  "title": "Sopravvivi nella giungla",
+  "shortTitle": "Giungla",
+  "emoji": "🌴",
+  "description": "L'aereo è atterrato in piena foresta pluviale. Pochi oggetti: scegli quelli giusti.",
+  "theme": {
+    "accent": "#2f8f4e"
+  },
+  "items": [
+    {
+      "id": "machete",
+      "name": "Machete",
+      "description": "Apre la strada nella vegetazione e taglia canne e legna.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Machete_knife_blade.jpg?width=400",
+      "emoji": "🔪",
+      "score": 9
+    },
+    {
+      "id": "filtro-acqua",
+      "name": "Filtro per l'acqua",
+      "description": "Rende potabile anche la pozza più sospetta.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/LifeStraw_personal_water_filter_-_DPLA_-_374dc5584ddc70a738ffbc414260a3bd.jpg?width=400",
+      "emoji": "💧",
+      "score": 8
+    },
+    {
+      "id": "kit-pronto-soccorso",
+      "name": "Kit di pronto soccorso",
+      "description": "Cerotti, garze e disinfettante per ogni graffio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/First_aid_kit_on_wall.png?width=400",
+      "emoji": "🩹",
+      "score": 7
+    },
+    {
+      "id": "accendino",
+      "name": "Accendino",
+      "description": "Una fiammella basta per cucinare e scacciare le bestie.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vintage_Table_Cigarette_Lighter_(15674259407).jpg?width=400",
+      "emoji": "🔥",
+      "score": 6
+    },
+    {
+      "id": "zanzariera",
+      "name": "Zanzariera",
+      "description": "Evita punture e febbri, e dormi sereno.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mosquito_Netting.jpg?width=400",
+      "emoji": "🕸️",
+      "score": 5
+    },
+    {
+      "id": "repellente",
+      "name": "Repellente per insetti",
+      "description": "Spray che tiene lontane zanzare e zecche.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Off_and_Cutter_DEET_Insect_Repellent_-_Bug_Spray_(27827388427).jpg?width=400",
+      "emoji": "🧴",
+      "score": 5
+    },
+    {
+      "id": "stivali",
+      "name": "Stivali di gomma",
+      "description": "Ti proteggono da fango, serpenti e sanguisughe.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wellies.jpg?width=400",
+      "emoji": "🥾",
+      "score": 5
+    },
+    {
+      "id": "amaca",
+      "name": "Amaca",
+      "description": "Dormi sospeso, lontano da fango e animali.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hammock_in_the_wild.jpg?width=400",
+      "emoji": "🛏️",
+      "score": 4
+    },
+    {
+      "id": "profumo",
+      "name": "Profumo dolce",
+      "description": "Attira ogni insetto nel raggio di un chilometro.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Czech_Glass_Perfume_Bottle-3.jpg?width=400",
+      "emoji": "🌸",
+      "score": -5
+    },
+    {
+      "id": "maglione-lana",
+      "name": "Maglione di lana",
+      "description": "Pesante, caldo e inutile a trenta gradi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dale_of_Norway_sweater.jpg?width=400",
+      "emoji": "🧶",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "zanzariera",
+        "amaca"
+      ],
+      "score": 5,
+      "label": "Letto sicuro",
+      "description": "La zanzariera avvolge l'amaca e dormi sospeso, fuori dalla portata degli insetti."
+    },
+    {
+      "items": [
+        "filtro-acqua",
+        "accendino"
+      ],
+      "score": 5,
+      "label": "Acqua bollita",
+      "description": "Filtri l'acqua e poi la bolli sul fuoco: nessun microbo sopravvive e tu stai bene."
+    },
+    {
+      "items": [
+        "machete",
+        "kit-pronto-soccorso"
+      ],
+      "score": 4,
+      "label": "Taglio e cerotto",
+      "description": "Chi usa un machete prima o poi si taglia: il kit di soccorso è subito pronto."
+    },
+    {
+      "items": [
+        "repellente",
+        "zanzariera"
+      ],
+      "score": -4,
+      "label": "Doppia protezione",
+      "description": "Zanzariera e repellente fanno lo stesso lavoro: il secondo pesa nello zaino per niente."
+    },
+    {
+      "items": [
+        "profumo",
+        "repellente"
+      ],
+      "score": -5,
+      "label": "Odori contro",
+      "description": "Il profumo dolce attira gli insetti e annulla il repellente: sei un invito a cena per le zanzare."
+    },
+    {
+      "items": [
+        "maglione-lana",
+        "amaca"
+      ],
+      "score": -3,
+      "label": "Lana fradicia",
+      "description": "Nell'umidità il maglione si inzuppa: dormi in un'amaca pesante, bagnata e puzzolente."
+    }
+  ]
+}

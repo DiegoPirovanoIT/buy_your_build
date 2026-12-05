@@ -1,0 +1,149 @@
+{
+  "id": "spia-segreta",
+  "title": "L'equipaggiamento della spia",
+  "shortTitle": "Spia",
+  "emoji": "🕵️",
+  "description": "Missione top secret a Montecarlo. Scegli l'equipaggiamento che ti porterà a casa vivo.",
+  "theme": {
+    "accent": "#2b3a55"
+  },
+  "items": [
+    {
+      "id": "cimice",
+      "name": "Microspia",
+      "description": "Sta nel bottone e ascolta ogni segreto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Electret_condenser_microphone_capsules.jpg?width=400",
+      "emoji": "🎙️",
+      "score": 8
+    },
+    {
+      "id": "passaporto-falso",
+      "name": "Passaporto falso",
+      "description": "Nome nuovo, faccia vecchia e nessuna domanda.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Four_Different_Passports.jpg?width=400",
+      "emoji": "🛂",
+      "score": 8
+    },
+    {
+      "id": "orologio-gadget",
+      "name": "Orologio hi-tech",
+      "description": "Segna l'ora e nasconde un laser, un laccio e un radar.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Self-winding_wristwatch_(transparent_backside).jpg?width=400",
+      "emoji": "⌚",
+      "score": 6
+    },
+    {
+      "id": "smoking",
+      "name": "Smoking su misura",
+      "description": "Per entrare al casinò senza destare sospetti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Man_wearing_black_tie.jpg?width=400",
+      "emoji": "🤵",
+      "score": 6
+    },
+    {
+      "id": "valigetta",
+      "name": "Valigetta blindata",
+      "description": "Contiene documenti segreti e si apre solo con il codice.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/ANTORINI_Executive_Leather_Briefcase.jpg?width=400",
+      "emoji": "💼",
+      "score": 5
+    },
+    {
+      "id": "binocolo",
+      "name": "Binocolo",
+      "description": "Spia a distanza i movimenti del nemico.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Navy_binoculars.jpg?width=400",
+      "emoji": "🔭",
+      "score": 5
+    },
+    {
+      "id": "occhiali-scuri",
+      "name": "Occhiali scuri",
+      "description": "Nascondono lo sguardo, e anche la stanchezza.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2008-07-27_Sunglasses.jpg?width=400",
+      "emoji": "🕶️",
+      "score": 4
+    },
+    {
+      "id": "pappagallo",
+      "name": "Pappagallo parlante",
+      "description": "Ripete a voce alta tutto quello che sente.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ara_ararauna_Luc_Viatour.jpg?width=400",
+      "emoji": "🦜",
+      "score": -5
+    },
+    {
+      "id": "megafono",
+      "name": "Megafono",
+      "description": "Per avvertire il nemico che stai arrivando.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Seikaku_ER-56_20190217.jpg?width=400",
+      "emoji": "📢",
+      "score": -4
+    },
+    {
+      "id": "scarpe-tip-tap",
+      "name": "Scarpe da tip tap",
+      "description": "Ogni passo risuona come un tamburo sul pavimento.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/TapShoeSide.jpg?width=400",
+      "emoji": "🔔",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "smoking",
+        "orologio-gadget"
+      ],
+      "score": 5,
+      "label": "Stile da agente",
+      "description": "Smoking e orologio hi-tech sono il look perfetto per infiltrarsi in qualsiasi gala."
+    },
+    {
+      "items": [
+        "cimice",
+        "binocolo"
+      ],
+      "score": 5,
+      "label": "Sorveglianza totale",
+      "description": "Il binocolo trova il bersaglio e la microspia ne ascolta ogni parola: nessun segreto sfugge."
+    },
+    {
+      "items": [
+        "passaporto-falso",
+        "valigetta",
+        "occhiali-scuri"
+      ],
+      "score": 6,
+      "label": "Copertura perfetta",
+      "description": "Con passaporto, valigetta e occhiali sembri un uomo d'affari qualsiasi e passi ogni controllo."
+    },
+    {
+      "items": [
+        "pappagallo",
+        "passaporto-falso"
+      ],
+      "score": -5,
+      "label": "Nome rivelato",
+      "description": "Il pappagallo ripete ad alta voce il tuo vero nome davanti alla guardia di frontiera."
+    },
+    {
+      "items": [
+        "megafono",
+        "cimice"
+      ],
+      "score": -4,
+      "label": "Spionaggio rumoroso",
+      "description": "La microspia vuole il silenzio, il megafono grida: i nemici ti sentono prima di vederti."
+    },
+    {
+      "items": [
+        "scarpe-tip-tap",
+        "binocolo"
+      ],
+      "score": -3,
+      "label": "Pedinamento fallito",
+      "description": "Pedini il bersaglio ma i tacchetti battono a ogni passo: il bersaglio si volta e ti saluta."
+    }
+  ]
+}

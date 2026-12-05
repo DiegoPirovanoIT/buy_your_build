@@ -1,0 +1,149 @@
+{
+  "id": "mago",
+  "title": "Il kit del mago",
+  "shortTitle": "Mago",
+  "emoji": "🧙",
+  "description": "Il torneo di magia sta per iniziare. Cosa metti nella borsa dell'apprendista stregone?",
+  "theme": {
+    "accent": "#7b4bd6"
+  },
+  "items": [
+    {
+      "id": "anello-magico",
+      "name": "Anello magico",
+      "description": "Una gemma che brilla e amplifica ogni incantesimo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ruby_ring_photo_by_stevendepolo.jpg?width=400",
+      "emoji": "💍",
+      "score": 8
+    },
+    {
+      "id": "libro-incantesimi",
+      "name": "Libro degli incantesimi",
+      "description": "Mille formule, un indice e una polvere secolare.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nasqueron_Operations_Grimoire.jpg?width=400",
+      "emoji": "📖",
+      "score": 9
+    },
+    {
+      "id": "cappello-a-punta",
+      "name": "Cappello a punta",
+      "description": "Fa tanto mago, e ti protegge da gocce e pipistrelli.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wizard_Hat.jpg?width=400",
+      "emoji": "🧙",
+      "score": 5
+    },
+    {
+      "id": "sfera-di-cristallo",
+      "name": "Sfera di cristallo",
+      "description": "Mostra il futuro, quando non è appannata.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Crystal_ball_(1).jpg?width=400",
+      "emoji": "🔮",
+      "score": 6
+    },
+    {
+      "id": "gufo",
+      "name": "Gufo messaggero",
+      "description": "Consegna lettere, vede nel buio e giudica in silenzio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eurasian_Owl_Portrait_-_23529959979.jpg?width=400",
+      "emoji": "🦉",
+      "score": 7
+    },
+    {
+      "id": "calderone",
+      "name": "Calderone",
+      "description": "Dove ribolle ogni pozione che si rispetti.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Wrought_Iron_Cauldron._The_Acadian_historical_village_(26573710308).jpg?width=400",
+      "emoji": "🍲",
+      "score": 5
+    },
+    {
+      "id": "pozione",
+      "name": "Pozione misteriosa",
+      "description": "Boccetta che brilla: meglio non chiedersi di che gusto sia.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Potion_Bottle.JPG?width=400",
+      "emoji": "🧪",
+      "score": 4
+    },
+    {
+      "id": "scopa-volante",
+      "name": "Scopa volante",
+      "description": "Il mezzo ufficiale per arrivare in ritardo con stile.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Besom_broom.jpg?width=400",
+      "emoji": "🧹",
+      "score": 3
+    },
+    {
+      "id": "specchio-rotto",
+      "name": "Specchio rotto",
+      "description": "Sette anni di guai, e riflette in mille pezzi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Broken_mirror.JPG?width=400",
+      "emoji": "🪞",
+      "score": -4
+    },
+    {
+      "id": "scala",
+      "name": "Scala a pioli",
+      "description": "Passarci sotto porta male, e il mago non ne ha bisogno.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ladder_in_Gyumri.jpg?width=400",
+      "emoji": "🪜",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "anello-magico",
+        "libro-incantesimi"
+      ],
+      "score": 5,
+      "label": "Formula azzeccata",
+      "description": "Il libro spiega come pronunciare ogni incantesimo e l'anello ne moltiplica la potenza."
+    },
+    {
+      "items": [
+        "calderone",
+        "pozione"
+      ],
+      "score": 4,
+      "label": "Ricetta pronta",
+      "description": "La pozione ha finalmente un calderone dove bollire e non resta una boccetta a metà."
+    },
+    {
+      "items": [
+        "sfera-di-cristallo",
+        "gufo",
+        "cappello-a-punta"
+      ],
+      "score": 7,
+      "label": "Veggente ufficiale",
+      "description": "Cappello, gufo e sfera ti danno l'aria del veggente: i clienti pagano prima ancora di sedersi."
+    },
+    {
+      "items": [
+        "sfera-di-cristallo",
+        "specchio-rotto"
+      ],
+      "score": -5,
+      "label": "Futuro a pezzi",
+      "description": "La sfera mostra solo crepe e riflessi spezzati: ogni previsione ti dice che andrà male."
+    },
+    {
+      "items": [
+        "scopa-volante",
+        "scala"
+      ],
+      "score": -4,
+      "label": "Volo inutile",
+      "description": "Con la scopa che vola la scala è un doppione: gli apprendisti ridono e tu non sai dove metterla."
+    },
+    {
+      "items": [
+        "gufo",
+        "pozione"
+      ],
+      "score": -3,
+      "label": "Gufo ubriaco",
+      "description": "Il gufo sbircia la boccetta, la beve e per tutto il torneo si crede una rana."
+    }
+  ]
+}

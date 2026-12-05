@@ -1,0 +1,149 @@
+{
+  "id": "burger",
+  "title": "L'hamburger gourmet",
+  "shortTitle": "Burger",
+  "emoji": "🍔",
+  "description": "Apri il tuo burger bar: costruisci l'hamburger che farà la fila fuori dal locale.",
+  "theme": {
+    "accent": "#d9822b"
+  },
+  "items": [
+    {
+      "id": "manzo",
+      "name": "Hamburger di manzo",
+      "description": "Succoso, grosso, cotto al sangue o ben cotto a piacere.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hamburgers_on_grill_(1).jpg?width=400",
+      "emoji": "🥩",
+      "score": 9
+    },
+    {
+      "id": "bun-brioche",
+      "name": "Pane brioche",
+      "description": "Morbido, burroso e abbastanza forte da non sfaldarsi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brioche_buns.jpg?width=400",
+      "emoji": "🍞",
+      "score": 7
+    },
+    {
+      "id": "cheddar",
+      "name": "Cheddar fuso",
+      "description": "Fonde sul manzo e cola dolcemente sui bordi.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White_cheddar_cheese_sliced_CNE.jpg?width=400",
+      "emoji": "🧀",
+      "score": 6
+    },
+    {
+      "id": "bacon",
+      "name": "Bacon croccante",
+      "description": "Salato e affumicato: ogni morso ha il suo scricchiolio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bacon_strips.jpg?width=400",
+      "emoji": "🥓",
+      "score": 6
+    },
+    {
+      "id": "cipolla-caramellata",
+      "name": "Cipolla caramellata",
+      "description": "Dolce, lenta da cuocere e irresistibile.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cheesesteak_with_caramelized_onions.jpg?width=400",
+      "emoji": "🧅",
+      "score": 5
+    },
+    {
+      "id": "patatine",
+      "name": "Patatine fritte",
+      "description": "Dorate e salate, quando non finiscono già nel panino.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/French_Fries.JPG?width=400",
+      "emoji": "🍟",
+      "score": 4
+    },
+    {
+      "id": "barbecue",
+      "name": "Salsa barbecue",
+      "description": "Affumicata e densa, copre ogni difetto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Homemade_barbecue_sauce.jpg?width=400",
+      "emoji": "🍯",
+      "score": 4
+    },
+    {
+      "id": "cetriolini",
+      "name": "Cetriolini",
+      "description": "Un po' di acidità che stacca il grasso.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Whole_pickled_cucumbers_in_a_glass_bowl.jpg?width=400",
+      "emoji": "🥒",
+      "score": 3
+    },
+    {
+      "id": "marshmallow",
+      "name": "Marshmallow",
+      "description": "Dolci e gommosi: nel burger non c'entrano nulla.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Marshmallows.jpg?width=400",
+      "emoji": "🍡",
+      "score": -4
+    },
+    {
+      "id": "marmellata",
+      "name": "Marmellata di fragole",
+      "description": "Zuccherata e appiccicosa, per la colazione non per il pranzo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Strawberry_jam.jpg?width=400",
+      "emoji": "🍓",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "manzo",
+        "bun-brioche",
+        "cheddar"
+      ],
+      "score": 7,
+      "label": "Classico perfetto",
+      "description": "Manzo nel pane brioche con il formaggio fuso: la ricetta base che nessuno ha mai battuto."
+    },
+    {
+      "items": [
+        "bacon",
+        "barbecue"
+      ],
+      "score": 4,
+      "label": "Gusto affumicato",
+      "description": "Il bacon croccante e la salsa barbecue si completano: fumo, sale e dolce a ogni morso."
+    },
+    {
+      "items": [
+        "cipolla-caramellata",
+        "cetriolini"
+      ],
+      "score": 3,
+      "label": "Dolce e acido",
+      "description": "La dolcezza della cipolla addolcisce l'acidità dei cetriolini: il burger bilancia ogni boccone."
+    },
+    {
+      "items": [
+        "marshmallow",
+        "manzo"
+      ],
+      "score": -5,
+      "label": "Zucchero e carne",
+      "description": "Il marshmallow si scioglie sulla carne calda e la ricopre di una colla dolce e stucchevole."
+    },
+    {
+      "items": [
+        "cipolla-caramellata",
+        "marmellata"
+      ],
+      "score": -4,
+      "label": "Troppo dolce",
+      "description": "Cipolla caramellata e marmellata sono entrambe dolci: il burger sa di dessert e stanca subito."
+    },
+    {
+      "items": [
+        "patatine",
+        "bun-brioche"
+      ],
+      "score": -3,
+      "label": "Doppio carboidrato",
+      "description": "Patatine nel panino brioche portano tanta farina senza gusto, e il burger diventa un pesante pastone."
+    }
+  ]
+}
