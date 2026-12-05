@@ -17,6 +17,7 @@ function preloadImages(scenario) {
 }
 
 export function mount(root, params, ctx) {
+  let lockUntil = Infinity; // set once the button is on screen
   const { store, router, events } = ctx;
   const id = ++mountId;
   const game = store.get().game;
@@ -69,8 +70,11 @@ export function mount(root, params, ctx) {
           el('dt', {}, 'Apre per primo'), el('dd', { class: `intro__opener intro__opener--${opener}` }, names[opener]))),
       createButton('Inizia asta', {
         block: true,
-        onClick: () => router.showScreen('auction', { scenario }),
+        // Anti double-tap: with the scenario already cached the intro appears instantly under the finger that tapped
+        // "Rivincita" / "Prossimo round", so a quick second tap must not skip it.
+        onClick: () => { if (performance.now() >= lockUntil) router.showScreen('auction', { scenario }); },
       }));
+    lockUntil = performance.now() + 400;
     events.emit('round:start', { roundIndex: current.roundIndex, scenario });
   }).catch((error) => { if (id === mountId) showError(error); });
 }

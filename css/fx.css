@@ -59,6 +59,13 @@ body[data-screen="home"][data-from="settings"] .screen { animation-name: screen-
 }
 .home__title { font-size: clamp(2rem, 11vw, 3.2rem); line-height: 1; color: var(--gold); text-shadow: 0 3px 0 var(--gold-deep), 0 0 28px color-mix(in srgb, var(--gold) 45%, transparent); }
 .game-bar__title { text-transform: uppercase; letter-spacing: 0.06em; font-weight: 900; font-size: var(--fs-sm); }
+/* Narrow phones (360 px): the scenario title must not be cut in the middle of a word, so the status goes to its own row. */
+@media (max-width: 420px) {
+  .game-bar { grid-template-columns: auto 1fr; }
+  .game-bar__title { overflow-wrap: break-word; letter-spacing: 0.03em; }
+  .game-bar__meta { grid-column: 1 / -1; text-align: center; }
+  .game-bar__meta:empty { display: none; }
+}
 .panel__title { font-weight: 900; }
 .item-card__name { letter-spacing: 0.01em; }
 
