@@ -1,0 +1,157 @@
+{
+  "id": "supereroe",
+  "title": "Crea il tuo supereroe",
+  "shortTitle": "Supereroe",
+  "emoji": "🦸",
+  "description": "La città ha bisogno di un eroe. Chi si costruisce il paladino più formidabile?",
+  "theme": {
+    "accent": "#e63946"
+  },
+  "items": [
+    {
+      "id": "mantello",
+      "name": "Mantello rosso",
+      "description": "Fa tanto eroe, vola al vento e nasconde il pancino.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kid's_Superhero_Cape_(15075538845).jpg?width=400",
+      "emoji": "🦸",
+      "score": 3
+    },
+    {
+      "id": "maschera",
+      "name": "Maschera da supereroe",
+      "description": "Ti protegge l'identità. Più o meno.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Domino_mask.jpg?width=400",
+      "emoji": "🎭",
+      "score": 2
+    },
+    {
+      "id": "meteorite",
+      "name": "Frammento di meteorite alieno",
+      "description": "Brilla di una strana luce verde. Meglio non toccarlo troppo.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Iron_meteorite._Hammersley_Range,_Australia-8911.jpg?width=400",
+      "emoji": "☄️",
+      "score": 7
+    },
+    {
+      "id": "jetpack",
+      "name": "Jetpack",
+      "description": "Per volare sopra i grattacieli senza chiedere un passaggio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Jet_pack_Strobl.jpg?width=400",
+      "emoji": "🚀",
+      "score": 8
+    },
+    {
+      "id": "supercomputer",
+      "name": "Supercomputer",
+      "description": "Analizza minacce, calcola traiettorie e trova la pizzeria più vicina.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oak_Ridge_-_Kraken_(Cray_XT5).JPG?width=400",
+      "emoji": "🖥️",
+      "score": 7
+    },
+    {
+      "id": "scudo",
+      "name": "Scudo rotondo",
+      "description": "Para pugni, raggi laser e anche i pallonate dei bambini.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Buckler_b_(PSF).jpg?width=400",
+      "emoji": "🛡️",
+      "score": 5
+    },
+    {
+      "id": "moto",
+      "name": "Moto da inseguimento",
+      "description": "Rombo di motore e un po' di fumo: arrivi sempre in scena.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Honda_CB650R_Motorcycle_2021.jpg?width=400",
+      "emoji": "🏍️",
+      "score": 5
+    },
+    {
+      "id": "gatto",
+      "name": "Gatto fedele",
+      "description": "Come aiutante è pigro, ma ti guarda con sguardo da eroe.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cat_November_2010-1a.jpg?width=400",
+      "emoji": "🐈",
+      "score": 2
+    },
+    {
+      "id": "pantofole",
+      "name": "Pantofole pelose",
+      "description": "Comodissime. Un po' meno quando devi inseguire un ladro.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/02022_0056_Fur_slippers_in_Silesia.jpg?width=400",
+      "emoji": "🥿",
+      "score": -4
+    },
+    {
+      "id": "cartellino",
+      "name": "Cartellino col tuo nome",
+      "description": "\"Ciao, sono Mario Rossi\". Addio mistero.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/HELLO-I-AM-Name-Tag-2023.png?width=400",
+      "emoji": "🏷️",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "mantello",
+        "maschera"
+      ],
+      "score": 4,
+      "label": "Look iconico",
+      "description": "Il classico completo da eroe: la gente capisce subito che stai salvando il mondo, non andando a una festa."
+    },
+    {
+      "items": [
+        "meteorite",
+        "supercomputer"
+      ],
+      "score": 7,
+      "label": "Origine dei poteri",
+      "description": "Il computer analizza il frammento alieno e ne ricava un'energia pulita che alimenta tutta la tua armatura."
+    },
+    {
+      "items": [
+        "scudo",
+        "meteorite"
+      ],
+      "score": 5,
+      "label": "Lega aliena",
+      "description": "Fuso con il metallo del meteorite, lo scudo rimbalza ogni attacco, compresi quelli del cognato."
+    },
+    {
+      "items": [
+        "gatto",
+        "moto"
+      ],
+      "score": 3,
+      "label": "Sidekick nel sidecar",
+      "description": "Il gatto sul sidecar fa da mascotte e da navigatore. Non sa dove andare, ma lo fa con stile."
+    },
+    {
+      "items": [
+        "mantello",
+        "jetpack"
+      ],
+      "score": -6,
+      "label": "Mantello nel getto",
+      "description": "Il mantello finisce nel getto del jetpack: decolli, poi prendi fuoco. Scena poco eroica."
+    },
+    {
+      "items": [
+        "jetpack",
+        "moto"
+      ],
+      "score": -4,
+      "label": "Doppia mobilità",
+      "description": "Se voli col jetpack, la moto resta parcheggiata a prendere polvere: due mezzi per lo stesso scopo."
+    },
+    {
+      "items": [
+        "cartellino",
+        "maschera"
+      ],
+      "score": -5,
+      "label": "Identità segreta?",
+      "description": "Che senso ha la maschera se poi porti il cartellino con nome e cognome? Il vicino ti ha già riconosciuto."
+    }
+  ]
+}

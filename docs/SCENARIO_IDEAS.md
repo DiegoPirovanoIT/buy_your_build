@@ -16,14 +16,14 @@
 | 9 | primo-appuntamento | Il primo appuntamento 💘 | 🟡 | T11 |
 | 10 | casa-dei-sogni | La casa dei sogni 🏡 | 🟡 | T11 |
 | 11 | squadra-di-calcio | La squadra di calcio 5 contro 5 ⚽ | 🟡 | T11 |
-| 12 | supereroe | Crea il tuo supereroe 🦸 | 🟡 | T12 |
-| 13 | rapina-in-banca | Il colpo in banca 💰 | 🟡 | T12 |
-| 14 | campeggio | Weekend in campeggio ⛺ | 🟡 | T12 |
-| 15 | matrimonio | Il matrimonio perfetto 💍 | 🟡 | T12 |
-| 16 | gelato | La coppa gelato 🍨 | 🟡 | T12 |
-| 17 | stazione-spaziale | Missione su Marte 🚀 | 🟡 | T12 |
-| 18 | castello-medievale | Difendi il castello 🏰 | 🟡 | T12 |
-| 19 | setup-gaming | La postazione gaming 🎮 | 🟡 | T12 |
+| 12 | supereroe | Crea il tuo supereroe 🦸 | ✅ | T12 |
+| 13 | rapina-in-banca | Il colpo in banca 💰 | ✅ | T12 |
+| 14 | campeggio | Weekend in campeggio ⛺ | ✅ | T12 |
+| 15 | matrimonio | Il matrimonio perfetto 💍 | ✅ | T12 |
+| 16 | gelato | La coppa gelato 🍨 | ✅ | T12 |
+| 17 | stazione-spaziale | Missione su Marte 🚀 | ✅ | T12 |
+| 18 | castello-medievale | Difendi il castello 🏰 | ✅ | T12 |
+| 19 | setup-gaming | La postazione gaming 🎮 | ✅ | T12 |
 | 20 | ristorante | Apri il tuo ristorante 🍽️ | ⬜ | |
 | 21 | band-musicale | Forma una band rock 🎸 | ⬜ | |
 | 22 | colazione | La colazione dei campioni 🥞 | ⬜ | |

@@ -1,0 +1,166 @@
+{
+  "id": "gelato",
+  "title": "La coppa gelato",
+  "shortTitle": "Coppa gelato",
+  "emoji": "🍨",
+  "description": "Una gelateria, una coppa vuota e tanta fantasia. Chi compone la coppa più golosa (o più folle)?",
+  "theme": {
+    "accent": "#f4a261"
+  },
+  "items": [
+    {
+      "id": "cioccolato",
+      "name": "Gelato al cioccolato fondente",
+      "description": "Intenso, cremoso e un po' peccaminoso.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chocolate_Ice_cream.jpg?width=400",
+      "emoji": "🍫",
+      "score": 8
+    },
+    {
+      "id": "pistacchio",
+      "name": "Gelato al pistacchio",
+      "description": "Verde, dolce e vera passione dei siciliani.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pistachio_ice_cream.jpg?width=400",
+      "emoji": "🥜",
+      "score": 7
+    },
+    {
+      "id": "panna",
+      "name": "Panna montata",
+      "description": "Soffice come una nuvola, ma altrettanto leggera... non proprio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Whipped_Cream.jpg?width=400",
+      "emoji": "🥛",
+      "score": 6
+    },
+    {
+      "id": "ciliegia",
+      "name": "Ciliegina sul gelato",
+      "description": "Piccola, rossa e proprio dove deve stare: in cima.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maraschino_cherries.jpg?width=400",
+      "emoji": "🍒",
+      "score": 5
+    },
+    {
+      "id": "fragola",
+      "name": "Fragole fresche",
+      "description": "Dolci e profumate, ma si schiacciano al primo cucchiaio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg?width=400",
+      "emoji": "🍓",
+      "score": 4
+    },
+    {
+      "id": "nocciole",
+      "name": "Granella di nocciole",
+      "description": "Croccante e tostata, dà carattere a ogni cucchiaio.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hazelnuts.jpg?width=400",
+      "emoji": "🌰",
+      "score": 4
+    },
+    {
+      "id": "wafer",
+      "name": "Cialda wafer",
+      "description": "Un tocco croccante da sgranocchiare mentre si scioglie tutto.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ice-cream-wafer-cone.jpeg?width=400",
+      "emoji": "🍦",
+      "score": 3
+    },
+    {
+      "id": "acciughe",
+      "name": "Acciughe sotto sale",
+      "description": "Il gelataio ti guarda e pensa che sia uno scherzo. Non lo è.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Anchovy_closeup.jpg?width=400",
+      "emoji": "🐟",
+      "score": -5
+    },
+    {
+      "id": "cipolla",
+      "name": "Cipolla cruda",
+      "description": "Per chi vuole piangere mentre mangia il dolce.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mixed_onions.jpg?width=400",
+      "emoji": "🧅",
+      "score": -4
+    },
+    {
+      "id": "wasabi",
+      "name": "Wasabi fresco",
+      "description": "Il gelato sale in un attimo al naso, e non in senso buono.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fresh_wasabi_rhizomes.jpg?width=400",
+      "emoji": "🌿",
+      "score": -3
+    }
+  ],
+  "combos": [
+    {
+      "items": [
+        "cioccolato",
+        "nocciole"
+      ],
+      "score": 6,
+      "label": "Gianduia",
+      "description": "Cioccolato e nocciole sono la coppia classica da gelateria: cremosità e croccantezza in ogni cucchiaio."
+    },
+    {
+      "items": [
+        "panna",
+        "ciliegia"
+      ],
+      "score": 4,
+      "label": "La ciliegina",
+      "description": "La ciliegia sulla panna è il tocco finale che fa sembrare la coppa uscita da una vetrina."
+    },
+    {
+      "items": [
+        "pistacchio",
+        "panna"
+      ],
+      "score": 4,
+      "label": "Cremosità verde",
+      "description": "Il pistacchio ha un gusto intenso che la panna ammorbidisce senza coprirlo."
+    },
+    {
+      "items": [
+        "wafer",
+        "cioccolato"
+      ],
+      "score": 3,
+      "label": "Croccante e fondente",
+      "description": "Il wafer dà una nota croccante che spezza la cremosità del cioccolato fondente."
+    },
+    {
+      "items": [
+        "acciughe",
+        "pistacchio"
+      ],
+      "score": -6,
+      "label": "Mare e monti",
+      "description": "Acciughe salate sul pistacchio dolce: il gelataio chiama un collega per avere un secondo parere."
+    },
+    {
+      "items": [
+        "cipolla",
+        "panna"
+      ],
+      "score": -5,
+      "label": "Pianto assicurato",
+      "description": "La cipolla sulla panna ti fa lacrimare prima ancora di assaggiare. Non per l'emozione."
+    },
+    {
+      "items": [
+        "wasabi",
+        "fragola"
+      ],
+      "score": -4,
+      "label": "Esplosione piccante",
+      "description": "Il wasabi sale al naso e copre la dolcezza della fragola: ti ritrovi con gli occhi lucidi."
+    },
+    {
+      "items": [
+        "fragola",
+        "ciliegia"
+      ],
+      "score": -3,
+      "label": "Troppa frutta rossa",
+      "description": "Due frutti rossi dolci e simili: la coppa suona una nota sola e il secondo frutto non aggiunge niente."
+    }
+  ]
+}
