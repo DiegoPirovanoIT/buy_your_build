@@ -21,6 +21,7 @@ let musicBus = null;
 let music = null;
 let unavailable = false;
 let nextStart = 0;          // queue cursor (ctx time) to keep effects of one burst of events from piling up
+let drumrollAt = -1e9;
 let revealIndex = 0;        // judge:reveal counter within one verdict
 let preview = null;         // unsaved settings being tried out on the settings screen
 let muteButton = null;
@@ -156,18 +157,20 @@ const HANDLERS = {
   'item:reveal': () => play('reveal'),
   'offer:made': ({ by, to, amount, isCounter }) => play(by !== to ? 'give' : 'offer', { amount, isCounter }),
   'offer:accepted': () => play('accept'),
-  'item:assigned': ({ owner, payer, gifted }) => {
+  'item:assigned': ({ owner, payer, gift }) => {
     play('gavel');
-    play((gifted ?? owner !== payer) ? 'trapGift' : 'itemGot'); // `gifted` flag if the UI provides it, else derived
+    play((gift ?? owner !== payer) ? 'trapGift' : 'itemGot'); // `gift` flag, derived if missing
   },
   'money:change': ({ from, to }) => play('coins', { amount: from - to }),
-  'judge:verdict': () => { revealIndex = 0; play('drumroll', { dur: 1.1 }); },
+  'turn:change': ({ player, opening }) => { if (!opening) play('turn', { player }); }, // opening turn is already marked by the reveal sound
+  'judge:drumroll': () => { revealIndex = 0; drumrollAt = performance.now(); play('drumroll', { dur: 1.1 }); },
+  'judge:verdict': () => { revealIndex = 0; if (performance.now() - drumrollAt > 3000) play('drumroll', { dur: 1.1 }); }, // fallback if no drumroll event came
   'judge:reveal': () => {
     if (revealIndex === 0) play('crash');
     play('revealPop', { index: revealIndex++ });
   },
-  'round:end': ({ winner, source }) => {
-    if (source === 'auto') play('drumroll', { dur: 0.8 }); // the verdict is computed: build a little suspense
+  'round:end': ({ winner, source, tieBreak }) => {
+    if (source === 'auto' && tieBreak !== null) play('drumroll', { dur: 0.8 }); // the verdict is computed: build a little suspense
     play(isPlayer(winner) ? 'roundEnd' : 'draw');
   },
   'game:end': ({ winner }) => play(isPlayer(winner) ? 'fanfare' : 'draw'),
@@ -183,6 +186,8 @@ const isMuted = () => !settings().sfxOn && !settings().musicOn;
 function updateMuteButton() {
   if (!muteButton) return;
   const muted = isMuted();
+  if (muteButton.dataset.muted === String(muted)) return; // do not rebuild the icon mid-tap: the click would be lost
+  muteButton.dataset.muted = String(muted);
   muteButton.setAttribute('aria-pressed', String(muted));
   muteButton.setAttribute('aria-label', muted ? 'Audio disattivato: tocca per riattivare' : 'Audio attivo: tocca per disattivare');
   muteButton.title = muted ? 'Audio disattivato' : 'Audio attivo';

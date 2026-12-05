@@ -107,6 +107,12 @@ export const SFX = {
   } },
 
   // Item revealed: a short whoosh and a two-note sparkle.
+  // Soft "your turn" ping, higher for p2 so that the two players can tell the turns apart by ear.
+  turn: { gap: 0.12, play(ctx, out, t, { player = 'p1' } = {}) {
+    const f = NOTE(player === 'p2' ? 84 : 79);
+    tone(ctx, out, t, { freq: f, dur: 0.16, peak: 0.07, filter: 3000 });
+    return 0.2;
+  } },
   reveal: { gap: 0.22, play(ctx, out, t) {
     noise(ctx, out, t, { freq: 500, to: 3200, q: 1.2, dur: 0.22, peak: 0.07, attack: 0.05 });
     tone(ctx, out, t + 0.1, { freq: NOTE(79), type: 'triangle', dur: 0.2, peak: 0.12 });

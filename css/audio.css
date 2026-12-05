@@ -23,3 +23,5 @@
 @media (max-width: 600px) {
   .game-bar { padding-right: 2.9rem; }
 }
+
+.audio-toggle svg { pointer-events: none; }
