@@ -5,8 +5,7 @@ import { createGame, gameSummary } from '../engine/game.js';
 import { createRng } from '../engine/rng.js';
 import { effectiveScenarioIds } from '../settings.js';
 import { loadScenario } from '../scenarios.js';
-import { countUp } from '../fx/countUp.js';
-import { launchConfetti } from '../fx/confetti.js';
+import { playFinale } from '../fx/finale.js';
 
 export default { mount, unmount };
 
@@ -55,7 +54,7 @@ function run(screen, scenarios, ctx, isCurrent) {
   const card = (id) => {
     const value = el('span', { class: 'final__score-value' }, '0');
     scoreValues[id] = value;
-    return el('div', { class: `final__card final__card--${id}${summary.winner === id ? ' is-winner' : ''}` },
+    return el('div', { class: `final__card final__card--${id}${summary.winner === id ? ' is-winner' : ''}`, 'data-stage': '2' },
       el('span', { class: 'final__name' }, names[id]),
       el('span', { class: 'final__label' }, 'Round vinti'),
       el('span', { class: 'final__rounds' }, summary.roundsWon[id]),
@@ -119,31 +118,27 @@ function run(screen, scenarios, ctx, isCurrent) {
   };
 
   const message = el('p', { class: 'screen__message', role: 'alert', hidden: true });
+  const detailsBtn = createButton('Come sono stati calcolati i punteggi', { kind: 'secondary', block: true, onClick: openDetails });
+  detailsBtn.dataset.stage = '3';
 
   screen.replaceChildren(
     el('div', { class: `final__hero${summary.winner ? ` final__hero--${summary.winner}` : ''}` },
-      el('p', { class: 'final__trophy', 'aria-hidden': 'true' }, summary.winner ? '🏆' : '🤝'),
-      el('h1', { class: 'final__title' }, outcome.title),
-      el('p', { class: 'muted final__reason' }, outcome.reason)),
+      el('p', { class: 'final__suspense', 'aria-hidden': 'true' }, 'E il vincitore è…'),
+      el('p', { class: 'final__trophy', 'aria-hidden': 'true', 'data-stage': '1' }, summary.winner ? '🏆' : '🤝'),
+      el('h1', { class: 'final__title', 'data-stage': '1' }, outcome.title),
+      el('p', { class: 'muted final__reason', 'data-stage': '2' }, outcome.reason)),
     el('div', { class: 'final__cards' }, card('p1'), card('p2')),
-    el('section', { class: 'panel' },
+    el('section', { class: 'panel', 'data-stage': '3' },
       el('h2', { class: 'panel__title' }, 'Round per round'),
       roundsList),
     message,
-    createButton('Come sono stati calcolati i punteggi', { kind: 'secondary', block: true, onClick: openDetails }),
-    el('div', { class: 'final__actions' },
+    detailsBtn,
+    el('div', { class: 'final__actions', 'data-stage': '3' },
       createButton('Rivincita', { onClick: rematch }),
       createButton('Home', { kind: 'secondary', onClick: home })));
 
-  // Counter effect on the totals, then confetti for a winner.
-  let pending = 2;
-  const done = () => {
-    pending -= 1;
-    if (pending === 0 && summary.winner && isCurrent()) cleanup.push(launchConfetti());
-  };
-  for (const id of ['p1', 'p2']) {
-    cleanup.push(countUp(scoreValues[id], 0, summary.totalScore[id], { onDone: done }));
-  }
+  // Staged reveal (fx/finale.js): suspense, winner, counters, confetti. A tap skips it.
+  cleanup.push(playFinale(screen, { totals: summary.totalScore, scoreValues, hasWinner: !!summary.winner, isCurrent }));
   events.emit('game:end', { winner: summary.winner, summary });
 }
 

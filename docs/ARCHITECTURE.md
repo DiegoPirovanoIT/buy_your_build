@@ -21,6 +21,7 @@ css/
   base.css                 # reset, tipografia, layout generale
   components.css           # pulsanti, card, miniature, modale, cursore offerta
   screens.css              # stili specifici delle schermate
+  fx.css                   # direzione artistica e animazioni CSS (T8): luci di scena, transizioni, lampadine, finale a stadi, reduced-motion
   audio.css                # pulsante muto (posseduto da T9)
 js/
   main.js                  # bootstrap: carica impostazioni e indice scenari, avvia il router
@@ -41,7 +42,12 @@ js/
                            # form: createField(), createTextField(), createStepper(), createToggle(), createSegmented(), createRangeField()
     home.js  settings.js  intro.js  auction.js  judge.js  roundResult.js  final.js
   fx/
-    transitions.js  confetti.js  countUp.js  animations.js
+    animations.js          # initFx(): iscrive tutti i moduli fx al bus eventi (chiamato da main.js)
+    transitions.js         # screen:change -> body[data-screen], luci di scena (setStageAccent)
+    auctionFx.js           # item:reveal, turn:change, offer:made, offer:accepted, item:assigned, money:change
+    judgeFx.js             # playSuspense()/cancelSuspense() e judge:reveal
+    finale.js              # playFinale() (schermata finale a stadi) e round:end (contatori + coriandoli)
+    util.js  confetti.js  countUp.js
   audio/
     audio.js  sfx.js  music.js
 assets/
@@ -215,7 +221,7 @@ on(name, handler) → unsubscribe;  emit(name, payload)
 | `item:assigned` | `{ item, owner, payer, paid, auto, index, gift }` | ui/auction (dopo `applyAuction`); `gift` = `owner !== payer` ("trappola regalata": paga uno, l'oggetto va all'altro) |
 | `money:change` | `{ player, from, to }` | ui/auction (solo se `paid > 0`; `player` = chi paga) |
 | `judge:reveal` | `{ side, itemId, owner }` | ui/judge: dopo la conferma del verdetto, uno per ogni oggetto delle due build (`side` = `left`/`right`, `owner` = `p1`/`p2`, svelato solo ora) |
-| `judge:drumroll` | `{ side, shuffled }` | ui/judge: al tocco su "Conferma", PRIMA di registrare il verdetto e prima di `judge:verdict` (rullo di tamburi). Oggi non c'è pausa tra i due eventi: T8 può inserirla. `side` = `left`/`right`; il vincitore (`p1`/`p2`) non è incluso apposta |
+| `judge:drumroll` | `{ side, shuffled }` | ui/judge: al tocco su "Conferma", PRIMA di registrare il verdetto e prima di `judge:verdict` (rullo di tamburi). Tra i due eventi c'è ora una pausa di suspense (T8): subito dopo l'emit, `ui/judge.js` fa `await playSuspense()` (`fx/judgeFx.js`, max 1,4 s, un tocco la salta, nessuna pausa con `prefers-reduced-motion`); i controlli restano bloccati (`busy`) e se la schermata viene lasciata nel frattempo il verdetto non viene registrato. `side` = `left`/`right`; il vincitore (`p1`/`p2`) non è incluso apposta |
 | `judge:verdict` | `{ winner, side, shuffled }` | ui/judge: verdetto registrato, subito prima dei `judge:reveal` |
 | `round:end` | `{ roundIndex, winner, source, tieBreak, scores? }` | ui/roundResult (quando il risultato è mostrato; `scores` `{ p1, p2 }` solo in modalità auto; `roundIndex` 0-based; `tieBreak` = `"score"`/`"money"`/`"draw"` in modalità auto, `null` col giudice umano: ha deciso lui) |
 | `game:end` | `{ winner, summary }` | ui/final (`summary` = `gameSummary`) |
@@ -232,7 +238,8 @@ Gli handler di fx/audio non devono mai lanciare errori verso la UI: `events.js` 
 - Tutti i colori, i font e le durate stanno in `tokens.css` come custom properties (`--p1`, `--p2`, `--gold`, `--pos`, `--neg`, `--accent`, `--dur-fast`, …).
 - Il colore dello scenario si applica con `style="--accent: …"` sul contenitore della schermata.
 - Classi in stile BEM leggero: `.item-card`, `.item-card__img`, `.item-card--small`.
-- `@media (prefers-reduced-motion: reduce)` in `tokens.css` azzera le durate.
+- `@media (prefers-reduced-motion: reduce)` in `tokens.css` azzera le durate; `fx.css` spegne animazioni e loop (restano solo fade di schermate e dialoghi) e i moduli `fx/` non animano né lanciano coriandoli (`util.animate` restituisce `null`).
+- Direzione artistica (T8): `fx.css` contiene tutto l'aspetto "game show" e le animazioni CSS; si anima solo `transform` e `opacity`. Lo sfondo (`.stage`, in `index.html`) è un livello fisso con due fasci di luce, tinto dall'accento dello scenario via `--stage-accent` su `<html>` (impostato da `applyScenarioTheme` tramite `fx/transitions.js`). Il finale usa le classi `is-staging`/`stage-1..3` sulla schermata e `data-stage="N"` sugli elementi (pilotate da `fx/finale.js`). Gli hook DOM usati dagli effetti: `data-side` sulle `.build`, `data-item-id` sui `.build__item`, `data-mode` (`take`/`give`/`free`/`none`) su `.offer`.
 - Mobile-first, a partire da una larghezza di 360 px.
 
 ## 9. Immagini
@@ -258,7 +265,7 @@ Gli handler di fx/audio non devono mai lanciare errori verso la UI: `events.js` 
 | T5 | `js/main.js`, `router.js`, `store.js`, `settings.js`, `scenarios.js`, `events.js` (spostato da T6), `ui/home.js`, `ui/settings.js`, `tests/settings.test.mjs`, in `css/screens.css` le sezioni home/impostazioni/generiche, in `ui/components.js` e `css/components.css` i controlli del form |
 | T6 | `ui/intro.js`, `ui/auction.js`, `ui/judge.js`, `ui/roundResult.js`, `css/screens.css` (aggiunge le sue sezioni sotto quelle di T5) |
 | T7 | `ui/final.js` |
-| T8 | `js/fx/*`, ritocchi a tutti i CSS e a `ui/*` (solo presentazione) |
+| T8 | `js/fx/*`, `css/fx.css`, ritocchi a tutti i CSS e a `ui/*` (solo presentazione) |
 | T9 | `js/audio/*`, `assets/audio/*`, `css/audio.css`, `CREDITS.md`, campi audio in `ui/settings.js` |
 
 Per modificare un file posseduto da un altro task in corso, coordinarsi: annotarlo in [PROGRESS.md](PROGRESS.md).

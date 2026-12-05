@@ -3,6 +3,7 @@ import * as store from './store.js';
 import * as router from './router.js';
 import * as settings from './settings.js';
 import * as events from './events.js';
+import { initFx } from './fx/animations.js';
 import { confirmLeave } from './ui/components.js';
 import { loadIndex } from './scenarios.js';
 import * as audio from './audio/audio.js';
@@ -52,6 +53,7 @@ async function boot() {
   audio.init();
   router.configure(root, SCREENS);
   guardBackButton();
+  initFx(); // visual effects: subscribes to the event bus
 
   try {
     const scenarioIndex = await loadIndex();

@@ -16,9 +16,9 @@
 | T5 | Router, Home, Impostazioni | ✅ | task/T5-app-shell | unito a main |
 | T6 | Flusso del round (intro, asta, giudice, risultato) | ✅ | task/T6-T7-game-screens | unito a main |
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
-| T8 | Grafica e animazioni | 🟡 | task/T8-visuals | in corso |
-| T9 | Audio | ✅ (da ascoltare) | task/T9-audio | tutto sintetizzato; non ascoltato da nessuno, verificato solo a livello di eventi/errori |
-| T10 | QA e rilascio | ⬜ | | dipende da T8, T9 |
+| T8 | Grafica e animazioni | ✅ | task/T8-visuals | unito a main; resta da provare su telefono vero e Lighthouse |
+| T9 | Audio | ✅ (da ascoltare) | task/T9-audio | unito a main; tutto sintetizzato, non ascoltato da nessuno |
+| T10 | QA e rilascio | 🟡 | task/T10-qa | in corso |
 | T11 | Pacchetto scenari temi 4–11 | 🟡 | task/T11-scenarios | in corso |
 | T12 | Pacchetto scenari temi 12–19 | 🟡 | task/T12-scenarios | in corso |
 | T13+ | Altri pacchetti fino a 50 | ⬜ | | |
@@ -59,6 +59,15 @@ Scenari pubblicati: **3 / 50**
 - Corretti i punti 1–11 di `docs/REVIEW_PHASE2-3.md`: blocco doppio tap nel giudizio; `round:end.tieBreak` = `null` col giudice umano; tasto indietro (pushState/popstate -> conferma di abbandono, in `main.js`); modale con focus trap e ripristino del focus; router senza import dalla UI; contatore `mountId` per montaggio; pulizia del modale in `final`; `events.js` cattura le promise rifiutate; rivincita da una sola fonte (`game.settings`); impostazioni salvabili anche se `index.json` non si carica.
 - Nuovi eventi (ARCHITECTURE §6): `turn:change { player, index, opening }`, `judge:drumroll { side, shuffled }` (prima di `judge:verdict`, nessuna pausa: T8 può aggiungerla), `item:assigned.gift`. Nuovo test `tests/events.test.mjs`.
 - Per T8/T9: agganciarsi a questi eventi; `confirmLeave(ctx)` è esportata da `ui/components.js`.
+
+### 2026-12-05 — T8 Grafica e animazioni (branch task/T8-visuals, non unito)
+- Nuovo `css/fx.css` (caricato prima di `audio.css`) + `js/fx/` (`animations.js` = `initFx()` chiamato da `main.js`, `transitions.js`, `auctionFx.js`, `judgeFx.js`, `finale.js`, `util.js`). Ritocchi: `tokens.css` (font display, `--gold-deep`, `--ease-back`), `base.css` (sfondo spostato nel livello fisso `.stage` di `index.html`: niente `background-attachment: fixed`), `.btn` in `components.css`, `components.js` (`applyScenarioTheme` tinge anche le luci; `data-mode` e rimbalzo sul cursore; `item-card marquee`), `judge.js` (hook `data-side`/`data-item-id`, suspense), `final.js` (finale a stadi).
+- **Suspense del giudice**: `judge.js` emette `judge:drumroll`, poi `await playSuspense()` (1,4 s max, tocco per saltare, nessuna con reduced-motion), poi registra il verdetto. Controlli bloccati con `busy`, controllo `mountId` dopo l'attesa. L'audio (T9) può quindi far durare il rullo fino a `judge:verdict`.
+- Finale (~3,6 s, tocco per saltare): "E il vincitore è…" -> nome sotto il faro -> carte con contatori -> coriandoli + resto. Con reduced-motion tutto subito, niente coriandoli.
+- Il tema per scenario esisteva già (`theme.accent`, `scenarioAccent`): ora tinge anche le luci di scena e i titoli dell'intro.
+- Verificato con Playwright (porta 8180): partite complete auto e giudice umano a 375x760 e 1280x800, anche con `reducedMotion: reduce`, zero errori/avvisi in console; screenshot guardati per home, intro, asta (apertura, controfferta, martelletto, volo, risultato), giudizio (suspense, rivelazione, verdetto), risultato, finale a tutte le fasi, dettaglio punteggi. Prova di salto con tocco per suspense e finale. `npm test` 150 verdi, `npm run validate` ok.
+- **Non verificato**: fluidità su telefono vero, Lighthouse (obiettivo ≥ 90 di ROADMAP), regolazione dei tempi a orecchio insieme all'audio. Conflitti di merge probabili ma piccoli con T9 in `main.js` (una riga di import + `initFx()`) e `index.html` (link a `fx.css`, div `.stage`).
+- Note per chi viene dopo: i testi "LO PRENDO" / "LO DO ALL'ALTRO" / "GRATIS" sopra il riepilogo dell'offerta sono in `fx.css` (`::before`). `dev/components.html` non carica `fx.css`.
 
 ## Problemi aperti / domande per l'utente
 - Nessuno ha ancora ascoltato l'audio né provato il gioco su un telefono vero: serve una prova umana.

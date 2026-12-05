@@ -10,8 +10,7 @@ body {
   font-size: var(--fs-md);
   line-height: 1.4;
   color: var(--text);
-  background: radial-gradient(120% 80% at 50% 0%, var(--bg-glow), var(--bg) 70%) var(--bg);
-  background-attachment: fixed;
+  background: var(--bg); /* the stage lights live in .stage (css/fx.css): a fixed gradient background repaints on scroll */
 }
 
 h1, h2, h3 { font-family: var(--font-display); margin: 0 0 var(--sp-2); line-height: 1.15; }
@@ -26,7 +25,7 @@ button { touch-action: manipulation; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-#app { width: 100%; max-width: var(--content-w); margin: 0 auto; padding: var(--sp-3); }
+#app { position: relative; width: 100%; max-width: var(--content-w); margin: 0 auto; padding: var(--sp-3); }
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;

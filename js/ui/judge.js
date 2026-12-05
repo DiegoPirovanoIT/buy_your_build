@@ -3,6 +3,7 @@ import { el, createButton, createItemImage, createGameBar, applyScenarioTheme, p
 import { finishRound } from '../engine/game.js';
 import { createRng } from '../engine/rng.js';
 import { loadScenario } from '../scenarios.js';
+import { playSuspense, cancelSuspense } from '../fx/judgeFx.js';
 
 export default { mount, unmount };
 
@@ -51,12 +52,12 @@ function run(root, screen, scenario, ctx) {
     const heading = el('h2', { class: 'build__title' }, sideLabel[side]);
     headings[side] = heading;
     const list = el('ul', { class: 'build__items' }, owned.length
-      ? owned.map((it) => el('li', { class: 'build__item' },
+      ? owned.map((it) => el('li', { class: 'build__item', 'data-item-id': it.id },
         el('span', { class: 'build__img' }, createItemImage(it)),
         el('span', { class: 'build__name' }, it.name)))
       : el('li', { class: 'build__empty muted' }, 'Nessun oggetto'));
     const card = el('div', {
-      role: 'button', tabindex: '0', class: `build build--${shuffle ? 'anon' : sides[side]}`, 'aria-pressed': 'false',
+      role: 'button', tabindex: '0', class: `build build--${shuffle ? 'anon' : sides[side]}`, 'aria-pressed': 'false', 'data-side': side,
       'aria-label': `Scegli ${sideLabel[side]}`,
     }, heading, list);
     card.addEventListener('click', () => select(side));
@@ -73,7 +74,7 @@ function run(root, screen, scenario, ctx) {
   const verdict = el('p', { class: 'judge__verdict', 'aria-live': 'polite', hidden: true });
 
   function select(side) {
-    if (confirmed) return;
+    if (confirmed || busy) return;
     selected = side;
     for (const s of ['left', 'right']) {
       cards[s].classList.toggle('is-selected', s === side);
@@ -84,11 +85,15 @@ function run(root, screen, scenario, ctx) {
     hint.textContent = 'Puoi cambiare idea finché non confermi.';
   }
 
-  function confirm() {
+  async function confirm() {
     if (confirmed || busy || !selected) return;
     busy = true;
     const winner = sides[selected];
+    const myMount = mountId;
     events.emit('judge:drumroll', { side: selected, shuffled: shuffle });
+    // Short suspense (fx/judgeFx.js, about 1.4 s, skippable with a tap, none with reduced motion) before the verdict.
+    await playSuspense();
+    if (myMount !== mountId) return; // the screen was left during the suspense
     try {
       store.update((s) => ({ ...s, game: finishRound(s.game, scenario, { winner }) }));
     } catch (error) {
@@ -135,4 +140,5 @@ function run(root, screen, scenario, ctx) {
 
 export function unmount() {
   mountId += 1;
+  cancelSuspense();
 }

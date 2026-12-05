@@ -3,6 +3,8 @@
 // Colors and durations come from css/tokens.css. Buttons emit `ui:click` { kind } on the event bus
 // (ARCHITECTURE §6) before calling their own onClick.
 import { emit } from '../events.js';
+import { pop } from '../fx/util.js';
+import { setStageAccent } from '../fx/transitions.js';
 
 /** Tiny DOM helper: el('div', { class: 'x', 'aria-label': 'y' }, child, 'text', ...). */
 export function el(tag, attrs = {}, ...children) {
@@ -65,7 +67,7 @@ export function createItemImage(item) {
 
 /** Big card for the item on auction. item = { name, description, image?, emoji }. */
 export function createItemCard(item) {
-  return el('article', { class: 'item-card' },
+  return el('article', { class: 'item-card marquee' },
     el('div', { class: 'item-card__media' }, createItemImage(item)),
     el('div', { class: 'item-card__body' },
       el('h2', { class: 'item-card__name' }, item.name),
@@ -190,6 +192,7 @@ export function createOfferSlider(options) {
     range.value = blocked ? 0 : value;
     range.disabled = blocked || lo === hi;
     root.classList.toggle('offer--blocked', blocked);
+    root.dataset.mode = blocked ? 'none' : value > 0 ? 'take' : value < 0 ? 'give' : 'free';
     summary.textContent = blocked ? 'Nessuna offerta possibile' : describeOffer(value, player.name, other.name);
     zeroLabel.textContent = isLegal(0) ? 'Gratis' : ''; // "free" only when 0 is a legal value
     endLeft.textContent = give ? `Lo do a ${other.name}` : '';
@@ -205,8 +208,10 @@ export function createOfferSlider(options) {
     return null;
   }
   function setValue(v) {
+    const before = value;
     value = v;
     render();
+    if (value !== before) pop(summary, { scale: 1.06, duration: 240 });
     if (onChange) onChange(root.getValue(), root.getOffer());
   }
 
@@ -487,6 +492,7 @@ export function applyScenarioTheme(container, scenario) {
   const accent = scenarioAccent(scenario);
   container.style.setProperty('--accent', accent);
   container.style.setProperty('--on-accent', luminance(accent) > 0.35 ? '#12081f' : '#ffffff');
+  setStageAccent(accent); // tint the background lights
 }
 
 /** Player names of a game: { p1, p2 }. */
