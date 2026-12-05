@@ -61,6 +61,7 @@ export function mount(root, params, ctx) {
     el('header', { class: 'home__hero' },
       el('p', { class: 'home__badge', 'aria-hidden': 'true' }, icon('gavel')),
       el('h1', { class: 'home__title' }, el('span', {}, 'Buy Your '), el('span', {}, 'Build')),
+      el('p', { class: 'home__byline' }, 'un gioco di ', el('strong', {}, 'Diego Pirovano')),
       el('p', { class: 'home__tagline' }, 'Asta a due: compra gli oggetti giusti e costruisci la build migliore.')),
     (scenarioIndexError || blocked)
       ? el('p', { class: 'screen__message', role: 'alert' }, 'Non riesco a caricare gli scenari. Controlla la connessione e ricarica la pagina.')
