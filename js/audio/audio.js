@@ -163,7 +163,13 @@ const HANDLERS = {
   },
   'money:change': ({ from, to }) => play('coins', { amount: from - to }),
   'turn:change': ({ player, opening }) => { if (!opening) play('turn', { player }); }, // opening turn is already marked by the reveal sound
-  'judge:drumroll': () => { revealIndex = 0; drumrollAt = performance.now(); play('drumroll', { dur: 1.1 }); },
+  'judge:drumroll': () => {
+    revealIndex = 0;
+    drumrollAt = performance.now();
+    // With reduced motion the screen has no suspense: the verdict comes at once, a drum roll would just overlap the crash.
+    if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    play('drumroll', { dur: 1.1 });
+  },
   'judge:verdict': () => { revealIndex = 0; if (performance.now() - drumrollAt > 3000) play('drumroll', { dur: 1.1 }); }, // fallback if no drumroll event came
   'judge:reveal': () => {
     if (revealIndex === 0) play('crash');

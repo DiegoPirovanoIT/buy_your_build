@@ -18,7 +18,7 @@
 | T7 | Schermata finale funzionale | ✅ | task/T6-T7-game-screens | unito a main |
 | T8 | Grafica e animazioni | ✅ | task/T8-visuals | unito a main; resta da provare su telefono vero e Lighthouse |
 | T9 | Audio | ✅ (da ascoltare) | task/T9-audio | unito a main; tutto sintetizzato, non ascoltato da nessuno |
-| T10 | QA e rilascio | 🟡 | task/T10-qa | in corso |
+| T10 | QA e rilascio | ✅ (da provare su telefono vero) | task/T10-qa | non unito; vedi note T10 |
 | T11 | Pacchetto scenari temi 4–11 | ✅ | task/T11-scenarios | 8 scenari, unito a main |
 | T12 | Pacchetto scenari temi 12–19 | ✅ | task/T12-scenarios | 8 scenari, unito a main |
 | T13+ | Altri pacchetti fino a 50 | ⬜ | | |
@@ -69,6 +69,9 @@ Scenari pubblicati: **19 / 50**
 - **Non verificato**: fluidità su telefono vero, Lighthouse (obiettivo ≥ 90 di ROADMAP), regolazione dei tempi a orecchio insieme all'audio. Conflitti di merge probabili ma piccoli con T9 in `main.js` (una riga di import + `initFx()`) e `index.html` (link a `fx.css`, div `.stage`).
 - Note per chi viene dopo: i testi "LO PRENDO" / "LO DO ALL'ALTRO" / "GRATIS" sopra il riepilogo dell'offerta sono in `fx.css` (`::before`). `dev/components.html` non carica `fx.css`.
 
+### 2026-12-05 — T10 QA (branch task/T10-qa, non unito)
+Vedi "Note T10" in fondo.
+
 ## Problemi aperti / domande per l'utente
 - Nessuno ha ancora ascoltato l'audio né provato il gioco su un telefono vero: serve una prova umana.
 
@@ -78,3 +81,11 @@ Scenari pubblicati: **19 / 50**
 - Muto = sfxOn e musicOn insieme, persistito. Anteprima in tempo reale nelle impostazioni. `?audiodebug` espone `window.__bybAudio` / `__bybAudioLog`.
 - Bug trovato: ricostruire l'icona del pulsante muto durante il pointerdown annullava il click; corretto.
 - Da ascoltare: bilanciamento volumi, gradevolezza dopo 30 minuti, musica, rullo e fanfara.
+
+## Note T10 (QA)
+- **Provato con Playwright** (porta 8190, script in `/tmp/byb-pw/t10/`, fuori dal repo): 16 partite complete su 375/360/1280 con giudice auto/umano, mescola on/off, budget 5/20/200, 1 e 3 round, audio on/off e strategie diverse (accetta, casuale, regali, spendi tutto), 1 partita con reduced-motion, 19 partite da 1 round (una per scenario, 360 px, giudice umano). Dettaglio punteggi finale confrontato con i JSON degli scenari da un calcolo indipendente (oggetti, combo, descrizioni, totali): nessuna differenza. Nessun errore o avviso in console, nessun overflow orizzontale persistente.
+- **D16 verificata**: round 1 apre G1, round 2 G2, round 3 G1; dentro il round si alterna; rivincita da G1.
+- **Casi scomodi provati, tutti ok**: ricarica a meta' partita (torna alla home, la partita non si salva: scelta nota, non e' un bug), tasto indietro piu' volte e piu' partite di fila, tripli tap su ogni pulsante di passaggio, tap durante la suspense, impostazioni corrotte (JSON rotto, tipi sbagliati, valori enormi, HTML nei nomi), localStorage che lancia eccezioni, scenario 404 / JSON rotto / forma sbagliata (messaggio + "Riprova"), index.json 404 / rotto, immagini tutte bloccate (emoji di ripiego), nomi da 20 caratteri e con HTML (niente iniezione), tastiera, reduced-motion.
+- **Bug corretti**: (1) doppio tap su "Rivincita" saltava l'intro (l'intro appare subito sotto il dito se lo scenario e' in cache): blocco di 400 ms su "Inizia asta" in `ui/intro.js`; (2) `index.json` con forma sbagliata dava un pulsante disabilitato senza spiegazione: ora `ui/home.js` mostra il messaggio; (3) a 360 px il titolo dello scenario nella barra in alto si spezzava a meta' parola (`css/fx.css`: lo stato va su una riga sotto); (4) nei pannelli giocatore "Giocatore 2" si spezzava a meta' parola (`css/components.css`); (5) dopo ogni offerta il focus finiva sul body per chi usa la tastiera (`ui/auction.js` lo rimette su slider/pulsante); (6) con reduced-motion il rullo di tamburi si sovrapponeva al crash del verdetto (`audio/audio.js`: niente rullo se non c'e' suspense); (7) favicon 404 in console (icona inline in `index.html`) e `<main>` come contenitore (accessibilita'). README aggiornato.
+- **Lighthouse mobile** (Chromium di Playwright, `lighthouse` in `/tmp/byb-lh`, localhost, simulazione standard): Performance 96, Accessibilita' 100, Best practices 100 (FCP 1,6 s, LCP 2,6 s, TBT 0, CLS 0). Misura su localhost: sul sito pubblico le immagini Wikimedia pesano in piu'.
+- **Aperti / da provare a un umano**: audio mai ascoltato (volumi, rullo 1,1 s contro suspense 1,4 s: restano 0,3 s di silenzio prima del crash; se si salta la suspense con un tap il rullo continua); fluidita' su telefono vero; una crescita lenta di ~37 nodi staccati e 2 listener per partita (misurata con CDP, DOM vivo stabile, heap +0,1 MB a partita: trascurabile, non diagnosticata, se si vuole indagare serve `code-reviewer`); lo schermo cambia senza spostare il focus (tastiera/screen reader ripartono dall'inizio pagina); con localStorage bloccato le impostazioni non si salvano e non c'e' nessun avviso; sul sito pubblicato la partita completa non e' stata provata (non unito/pubblicato).

@@ -61,7 +61,7 @@ export function mount(root, params, ctx) {
       el('p', { class: 'home__emoji', 'aria-hidden': 'true' }, '🔨'),
       el('h1', { class: 'home__title' }, 'Buy Your Build'),
       el('p', { class: 'home__tagline' }, 'Asta a due: compra gli oggetti giusti e costruisci la build migliore.')),
-    scenarioIndexError
+    (scenarioIndexError || blocked)
       ? el('p', { class: 'screen__message', role: 'alert' }, 'Non riesco a caricare gli scenari. Controlla la connessione e ricarica la pagina.')
       : null,
     message,

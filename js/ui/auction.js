@@ -121,7 +121,9 @@ function run(root, screen, scenario, ctx) {
       onOffer: onOffer,
       onAccept: onAccept,
     });
+    const hadFocus = actionSlot.contains(document.activeElement); // keyboard user: do not drop the focus on <body>
     actionSlot.replaceChildren(slider);
+    if (hadFocus) slider.querySelector('.offer__range, .offer__actions .btn')?.focus({ preventScroll: true });
   }
 
   function recover(error) {
@@ -185,6 +187,7 @@ function run(root, screen, scenario, ctx) {
     const nextLabel = !over ? 'Prossimo oggetto' : game().settings.judgeMode === 'human' ? 'Vai al giudizio' : 'Vedi il risultato';
     status.textContent = '';
     status.className = 'auction__current';
+    const hadFocus = actionSlot.contains(document.activeElement);
     actionSlot.replaceChildren(el('section', { class: `auction__result auction__result--${owner}`, 'aria-live': 'polite' },
       el('p', { class: 'auction__result-title' }, 'Aggiudicato!'),
       el('p', { class: 'auction__result-text' }, describeOutcome(a.result, item.name, names)),
@@ -192,6 +195,7 @@ function run(root, screen, scenario, ctx) {
         ? `${names[a.turn]} non aveva abbastanza soldi per controbattere: offerta accettata in automatico.`
         : `${names[a.turn]} ha accettato l'offerta.`),
       createButton(nextLabel, { block: true, onClick: onNext })));
+    if (hadFocus) actionSlot.querySelector('.btn')?.focus({ preventScroll: true });
   }
 
   function onNext() {

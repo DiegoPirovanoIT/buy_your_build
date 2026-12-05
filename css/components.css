@@ -78,8 +78,8 @@
   transition: box-shadow var(--dur) var(--ease), border-color var(--dur);
 }
 .player-panel--p2 { --pc: var(--p2); }
-.player-panel__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); }
-.player-panel__name { font-weight: 800; color: var(--pc); overflow-wrap: anywhere; }
+.player-panel__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--sp-2); }
+.player-panel__name { font-weight: 800; color: var(--pc); overflow-wrap: break-word; min-width: 0; }
 .player-panel__money { font-weight: 800; font-size: var(--fs-lg); color: var(--gold); white-space: nowrap; }
 .player-panel__turn {
   display: none; margin-top: var(--sp-1); font-size: var(--fs-sm); font-weight: 700; color: var(--pc);
