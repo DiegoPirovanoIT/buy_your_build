@@ -38,10 +38,10 @@
   --on-accent: #1d140c;
 
   /* Surfaces and text. Green baize (the table) and ivory paper (tickets, dialogs). */
-  --bg: #0b2824;
+  --bg: #0d302b;
   --bg-glow: #12413a;
-  --surface: #11362f;
-  --surface-2: #0a1f1b;  /* recessed: inputs, scoreboards */
+  --surface: #14403a;
+  --surface-2: #0a221e;  /* recessed: inputs, scoreboards */
   --border: #2f6a5e;
   --edge: #04120f;       /* the hard outline and shadow color of everything */
   --overlay: rgba(3, 14, 12, 0.82);

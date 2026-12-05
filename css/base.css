@@ -28,7 +28,7 @@ button { touch-action: manipulation; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-#app { position: relative; width: 100%; max-width: var(--content-w); margin: 0 auto; padding: var(--sp-3); }
+#app { position: relative; width: 100%; max-width: var(--content-w); margin: 0 auto; padding: 2.4rem var(--sp-3) var(--sp-3); } /* the top clears the valance of the set */
 
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;

@@ -71,6 +71,15 @@ Scenari pubblicati: **19 / 50**
 - **Non verificato**: fluidità su telefono vero, Lighthouse (obiettivo ≥ 90 di ROADMAP), regolazione dei tempi a orecchio insieme all'audio. Conflitti di merge probabili ma piccoli con T9 in `main.js` (una riga di import + `initFx()`) e `index.html` (link a `fx.css`, div `.stage`).
 - Note per chi viene dopo: i testi "LO PRENDO" / "LO DO ALL'ALTRO" / "GRATIS" sopra il riepilogo dell'offerta sono in `fx.css` (`::before`). `dev/components.html` non carica `fx.css`.
 
+### 2026-12-05 — Ridisegno grafico (branch task/visual-redesign, non unito)
+- Richiesta dell'utente (D18): meno "fatto da IA", font nuovi, icone al posto delle emoji, stesso spirito game show. Direzione in GAME_DESIGN 8.7: panno verde + avorio + ottone, vermiglio/azzurro per i giocatori, Alfa Slab One + Atkinson Hyperlegible, ombre piene e contorni netti, cifre ambra su tabellone nero.
+- File nuovi: `css/icons.css`, `js/ui/icons.js` (`icon(name)`), `assets/fonts/*.woff2` (54 KB in tutto, due precaricati in `index.html`). Riscritti `tokens.css`, `components.css`, `screens.css`, `fx.css`. Tolti i fasci di luce di `.stage` (ora fascia con lampadine + pieghe di sipario) e i relativi span in `index.html`.
+- JS toccato (solo presentazione): icone nei pulsanti (`home`, `intro`, `final`, `components`: chiudi, esci, meno/più, frecce di "Lo do a / Lo prendo"), trofeo/stretta di mano, martelletto in `fx/auctionFx.js`, coriandoli con la nuova palette, titoli senza emoji dello scenario, `createItemImage` con fallback generico (`.item-fallback`, niente più `.item-emoji`). Nessun evento, regola o formato cambiato; `js/audio/` e `css/audio.css` intatti.
+- Il nuovo controllo offerta (`createOfferStepper`, già su main) è stilizzato solo da CSS: il campo è un display ambra con anello nel colore del giocatore.
+- Le sovrapposizioni "carta" (cartellini, modali, intro, esito asta) ridefiniscono i token (`--text`, `--p1`, `--p2`, ...) in `tokens.css`: sulle superfici chiare non usare `--accent` come colore del testo (l'accento dello scenario è arbitrario), solo come fondo con `--on-accent`.
+- **Emoji rimaste**: nei dati degli scenari (`emoji` di scenario e oggetti, richieste dal validatore e dai test) ma non più disegnate. Proposta: se si vogliono icone per scenario, aggiungere un campo opzionale `icon` (nome tra quelli di `ICON_NAMES`) e un'icona generica per oggetto; per ora non serve e non è stato fatto.
+- Non verificato: Lighthouse e fluidità su telefono vero (nessun cambiamento alle animazioni: sempre solo transform/opacity; il filo di lampadine della fascia è statico).
+
 ### 2026-12-05 — T10 QA (branch task/T10-qa, non unito)
 Vedi "Note T10" in fondo.
 
